@@ -1481,7 +1481,7 @@
     },
     {
       "id": "read-aloud-android",
-      "feature": "Read Aloud narrates English EPUB books with the on-device Kokoro TTS voice, no account and no cloud (six voices, one-time voice download; Android 12 or later with enough memory)",
+      "feature": "Read Aloud narrates English EPUB books with the on-device Kokoro TTS voice, no account and no cloud (six voices, one-time voice download; Android 12 or later with at least 4 GB of RAM)",
       "platform": "android",
       "tier": "free",
       "server_requirement": "Not applicable (runs on the device)",
