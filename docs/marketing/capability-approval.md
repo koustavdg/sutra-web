@@ -47,6 +47,6 @@ Owner: Koustav. Evidence: the owner's instruction in this task to "add read alou
 
 ### Scope recorded
 
-Eight rows are added to `content/product.json` as owner-attested, with `approved_at` 2026-12-09 and reviewer Koustav: `read-aloud-ios` and `read-aloud-android` (English EPUB, tier format-dependent), `read-aloud-mobi-ios` and `read-aloud-mobi-android` (DRM-free MOBI needs Pro), `pronunciation-fixes-ios` and `pronunciation-fixes-android`, `pronunciation-sync-ios` (iCloud, with a Privacy & Data switch) and `pronunciation-local-android` (device only, shared only as a pack).
+Eight rows are added to `content/product.json` as owner-attested, with `approved_at` 2026-12-09 and reviewer Koustav: `read-aloud-ios` and `read-aloud-android` (English EPUB, free), `read-aloud-mobi-ios` and `read-aloud-mobi-android` (DRM-free MOBI needs Pro), `pronunciation-fixes-ios` and `pronunciation-fixes-android`, `pronunciation-sync-ios` (iCloud, with a Privacy & Data switch) and `pronunciation-local-android` (device only, shared only as a pack).
 
-Evidence is owner attestation and app-repository text only. No device test or store listing check was supplied, and the apps were not yet live. `current_releases` in `product.json` is not changed until the builds are live. The tier for Read Aloud itself (free for EPUB) is inferred from the MOBI Pro rule in the app FAQ and was not stated separately; correct the rows if that is wrong.
+Evidence is owner attestation and app-repository text only. No device test or store listing check was supplied, and the apps were not yet live. `current_releases` in `product.json` is not changed until the builds are live. The owner confirmed on 2026-12-09 that Read Aloud is free for EPUB and requires Sutra Pro for MOBI.
