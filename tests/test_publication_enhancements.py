@@ -84,7 +84,7 @@ class PublicationEnhancementTests(unittest.TestCase):
         self.assertIn('Effective October 2026', panels)
         self.assertNotIn('<script', panels)
         self.assertNotIn('<h1', panels)
-        self.assertIn('href="#ios"', panels)
+        self.assertIn('<em>Look up unknown words online</em>', panels)
 
     def test_policy_render_preserves_words_and_escapes_html(self):
         text = '# Privacy Policy\n\nEffective June 2026\n\n## Storage\n\n- **Books** — local\n  and offline\n- <tag>\n\n[Contact](https://example.com)'
