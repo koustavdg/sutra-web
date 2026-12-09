@@ -1038,28 +1038,22 @@
       </div>
     </div>
     <div class="version-list" id="lane-next">
-      <div class="version" data-top="KOReader support">
-        <div><div class="version-num label">KOReader</div><span class="version-status">Upcoming</span></div>
+      <div class="version" data-top="KOReader Sync">
+        <div><div class="version-num label">KOReader Sync</div><span class="version-status">Upcoming</span></div>
         <ul>
-          <li>KOReader support, on iOS and Android together</li>
-        </ul>
-      </div>
-      <div class="version" data-top="Panel improvements, comics and manga">
-        <div><div class="version-num label">Panels</div><span class="version-status">Upcoming</span></div>
-        <ul>
-          <li>Panel improvements for comics and manga, on iOS and Android together</li>
-        </ul>
-      </div>
-      <div class="version" data-top="KOSync support">
-        <div><div class="version-num label">KOSync</div><span class="version-status">Upcoming</span></div>
-        <ul>
-          <li>KOSync support, on iOS and Android together</li>
+          <li>KOReader Sync, on iOS and Android together</li>
         </ul>
       </div>
       <div class="version" data-top="Localization">
         <div><div class="version-num label">Localization</div><span class="version-status">Upcoming</span></div>
         <ul>
           <li>Localization, on iOS and Android together</li>
+        </ul>
+      </div>
+      <div class="version" data-top="Panel updates, comics and manga">
+        <div><div class="version-num label">Panel Updates</div><span class="version-status">Upcoming</span></div>
+        <ul>
+          <li>Panel updates for comics and manga, on iOS and Android together</li>
         </ul>
       </div>
     </div>
@@ -1333,7 +1327,7 @@
   var vlist = document.getElementById('rm-vlist');
   function startDate(s){ var m = s.match(/([A-Za-z]{3}) (\d{1,2})[^,]*, (\d{4})/); return m ? Date.parse(m[1]+' '+m[2]+', '+m[3]) : Number.MAX_SAFE_INTEGER; }
   var shipped = ios.concat(post, and, [parity], parity2 ? [parity2] : []).sort(function(a,b){ return startDate(b.date) - startDate(a.date); });
-  var order = shipped.concat(next.slice().reverse());
+  var order = shipped.concat(next);
   vlist.innerHTML = order.map(function(d,k){
     var cls = d.kind==='merge' ? 'merge' : d.kind==='next' ? 'next' : d.plat;
     return '<li class="rm-vitem '+cls+'"><button type="button" class="rm-vbtn" aria-expanded="false">'+
