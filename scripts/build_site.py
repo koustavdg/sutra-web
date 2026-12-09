@@ -15,7 +15,7 @@ from site_enhancements import enhance_page, privacy_panels, entitlement_rows, re
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
 PUBLIC_FILES = [
-    "index.html", "help.html", "iphone-duo.html", "changelog.html", "feedback.html",
+    "index.html", "help.html", "iphone-duo.html", "read-aloud.html", "changelog.html", "feedback.html",
     "privacy.html", "drm-free.html", "about.html", "llms.txt", "llms-full.txt", "CNAME", "BingSiteAuth.xml",
     "7967774caec5b198d5114f406735e218.txt",
 ]
@@ -36,6 +36,9 @@ PUBLIC_ASSETS = [
     "assets/screenshots/android/hero-library.webp", "assets/captions/panel-reading-en.vtt",
     "assets/demos/reading-demo-ios.mp4", "assets/demos/reading-demo-ios.jpg",
     "assets/demos/reading-demo-ios.vtt",
+    "assets/read-aloud/read-aloud-demo.mp4", "assets/read-aloud/read-aloud-demo-poster.jpg",
+    "assets/read-aloud/reader.webp", "assets/read-aloud/player.webp", "assets/read-aloud/voices.webp",
+    "assets/read-aloud/fix-name.webp", "assets/read-aloud/promo.webp",
 ]
 STORE_IOS = ""
 STORE_ANDROID = ""
@@ -165,7 +168,7 @@ def main() -> None:
     robots = "\n\n".join(f"User-agent: {agent}\nAllow: /" for agent in agents)
     (OUT / "robots.txt").write_text(robots + f"\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
 
-    urls = ["/", "/help.html", "/iphone-duo.html", "/changelog.html", "/feedback.html", "/privacy.html", "/drm-free.html", "/about.html"]
+    urls = ["/", "/help.html", "/iphone-duo.html", "/read-aloud.html", "/changelog.html", "/feedback.html", "/privacy.html", "/drm-free.html", "/about.html"]
     urls.extend(f"/{slug}.html" for slug in page_data)
     urls.extend(f"/{slug}.html" for slug in comparison_slugs)
     entries = "\n".join(f"  <url><loc>{SITE_URL}{path}</loc></url>" for path in urls)
