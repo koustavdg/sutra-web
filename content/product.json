@@ -14,7 +14,8 @@
     "sync_status": "Reading-progress sync through KOSync and cross-platform highlights and notes sync are being developed together for iOS and Android. Annotation-sync provider and interoperability details will be documented at launch.",
     "duo_release": "2.5.0",
     "tablet_layout": "Two-page side-by-side layouts are available on iPad and Android tablets in landscape.",
-    "comic_spread_status": "Improved comic-spread detection and page pairing are in development; these enhancements are distinct from the two-page layouts already available."
+    "comic_spread_status": "Improved comic-spread detection and page pairing are in development; these enhancements are distinct from the two-page layouts already available.",
+    "read_aloud_release": "Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android"
   },
   "current_releases": {
     "ios": "2.5.0",
@@ -86,6 +87,18 @@
     {
       "label": "iPhone Duo support",
       "note": "iOS only. Two-page reading and fold-aware layout in Sutra {{product.duo_release}} or later",
+      "free": "Included",
+      "pro": "Included"
+    },
+    {
+      "label": "Read Aloud",
+      "note": "Kokoro TTS voices that run on your device, for English EPUB. iOS 2.7.0 or later (iOS 18+) and Android 1.5.0 or later. DRM-free MOBI needs Pro",
+      "free": "Included",
+      "pro": "Included"
+    },
+    {
+      "label": "Fix Pronunciations",
+      "note": "Correct names and places for Read Aloud, and share pronunciation packs",
       "free": "Included",
       "pro": "Included"
     },
@@ -1415,7 +1428,7 @@
     },
     {
       "id": "read-aloud-ios",
-      "feature": "Read Aloud narrates English EPUB books with the on-device Kokoro TTS voice, no account and no cloud (six voices, one-time voice download; iOS 18 or later)",
+      "feature": "Read Aloud narrates English EPUB books with the on-device Kokoro TTS voice, no account and no cloud (six voices, one-time voice download; iOS 18 or later on iPhone, iPad and iPhone Duo)",
       "platform": "ios",
       "tier": "free",
       "server_requirement": "Not applicable (runs on the device)",
