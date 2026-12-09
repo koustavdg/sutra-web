@@ -10,7 +10,7 @@
     "pro_formats": "Full CBZ and DRM-free MOBI reading require Sutra Pro.",
     "komga_access": "Komga access currently requires Sutra Pro.",
     "cbr_status": "CBR/RAR comic support is in development and planned for Pro.",
-    "read_aloud_status": "Kokoro Read Aloud is in development for iOS and Android.",
+    "read_aloud_status": "Read Aloud with the on-device Kokoro voice is available in Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android.",
     "sync_status": "Reading-progress sync through KOSync and cross-platform highlights and notes sync are being developed together for iOS and Android. Annotation-sync provider and interoperability details will be documented at launch.",
     "duo_release": "2.5.0",
     "tablet_layout": "Two-page side-by-side layouts are available on iPad and Android tablets in landscape.",
@@ -18,9 +18,9 @@
     "read_aloud_release": "Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android"
   },
   "current_releases": {
-    "ios": "2.5.0",
-    "android": "1.3.0",
-    "verified_at": "2026-11-26",
+    "ios": "2.7.0",
+    "android": "1.5.0",
+    "verified_at": "2026-12-09",
     "verified_by": "owner"
   },
   "stores": {

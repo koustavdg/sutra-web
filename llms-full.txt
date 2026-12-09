@@ -93,7 +93,7 @@ A server must be reachable from the device, whether over a local network or an a
 
 These are selected historical highlights, not a claim of complete feature parity or a substitute for the full changelog.
 
-### iOS 2.7.0 and Android 1.5.0 -- release pending
+### iOS 2.7.0 and Android 1.5.0 -- released Dec 2026
 
 - [Sutra Read Aloud](https://sutra-reader.com/read-aloud.html): Screenshots, a demo video, and answers about the on-device voice, pronunciation fixes and privacy.
 - Read Aloud: listen to English EPUB books (DRM-free MOBI with Pro) in a Kokoro TTS voice that runs on the device, with six voices, listening that continues with the screen off, and a page that turns with the spoken word. No account and no cloud.
