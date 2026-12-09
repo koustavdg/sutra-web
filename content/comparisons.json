@@ -49,7 +49,7 @@
       "intro": "Choosing between Sutra and Readest? Start with where you read, how you access your library and which sync features you need. Both offer free reading and optional paid features; the right fit depends on your workflow.",
       "fit_summary": [
         ["Consider Sutra", "For ebooks and panel-by-panel comics on iOS and Android, supported personal servers, no app analytics and an optional one-time Pro purchase."],
-        ["Consider Readest", "For desktop and web reading alongside mobile, cloud annotation sync and Read Aloud available today. Features and limits depend on the plan [R1]."]
+        ["Consider Readest", "For desktop and web reading alongside mobile, cloud annotation sync. Features and limits depend on the plan [R1]."]
       ],
       "lead_title": "Choose Sutra for a mobile library of books and comics",
       "lead": "Read an EPUB, open a PDF, then move through a comic panel by panel on your phone. Sutra combines these reading styles with direct access to supported personal libraries on iOS and Android. EPUB and PDF stay free; full CBZ and DRM-free MOBI require Pro. Supported ZIP comic archives use the comic workflow.",
