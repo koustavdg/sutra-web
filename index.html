@@ -830,6 +830,27 @@
         </ul>
       </div>
     </div>
+    <div class="version-list" id="lane-parity-2">
+      <div class="version" data-top="Read Aloud|Fix Pronunciations|Natural pacing">
+        <div><div class="version-num">iOS 2.7.0 / Android 1.5.0</div><span class="version-status">In review</span></div>
+        <ul>
+          <li>Read Aloud: listen to English EPUB and MOBI books with a natural Kokoro voice that runs on your device, with no account and no cloud</li>
+          <li>Six voices, listening that continues with the screen off or the device locked, and a page that turns with the spoken word</li>
+          <li>Runs on iPhone and iPad with iOS 18 or later, iPhone Duo, and Android phones and tablets with Android 12 or later and at least 4 GB of RAM</li>
+          <li>Fix Pronunciations: scan a book for names, accept a suggestion or type your own respelling, and apply fixes across books, series and authors</li>
+          <li>Import and export pronunciation packs, with iCloud sync on iOS</li>
+          <li>Natural pacing: pauses at clause boundaries, longer pauses between paragraphs and at scene breaks, and shorter pauses at faster speeds</li>
+          <li>Browse while it reads, then tap Return to Narration, with two-page spreads on iPad, iPhone Duo and tablets in landscape</li>
+          <li>Better search: results grouped by chapter, a match bar such as "3 of 12", and Match case and Whole words</li>
+          <li>Privacy switches together in Settings, and accessibility support for VoiceOver, Switch Control and TalkBack</li>
+          <li>Tidier Settings, with long explanations behind an (i) button</li>
+          <li>Gutenberg maintenance notice, honest server status, and Kavita series that sort in the right order</li>
+          <li>Downloads that stay put offline, large comic archives that open, and Kavita PDFs that stay where you jump</li>
+          <li>Books stay private: pages in a book can no longer load images, fonts or scripts from the internet</li>
+          <li>Safer connections, safer streaming and imports, and faster, lighter large books and comics</li>
+        </ul>
+      </div>
+    </div>
     <div class="version-list" id="lane-ios-post">
       <div class="version" data-top="Made for iPhone Duo|Every format, both screens|Follows the fold">
         <div><div class="version-num">2.5.0</div><span class="version-status">Nov 3, 2026</span></div>
@@ -1027,6 +1048,18 @@
         <div><div class="version-num label">Panels</div><span class="version-status">Upcoming</span></div>
         <ul>
           <li>Panel improvements for comics and manga, on iOS and Android together</li>
+        </ul>
+      </div>
+      <div class="version" data-top="KOSync support">
+        <div><div class="version-num label">KOSync</div><span class="version-status">Upcoming</span></div>
+        <ul>
+          <li>KOSync support, on iOS and Android together</li>
+        </ul>
+      </div>
+      <div class="version" data-top="Localization">
+        <div><div class="version-num label">Localization</div><span class="version-status">Upcoming</span></div>
+        <ul>
+          <li>Localization, on iOS and Android together</li>
         </ul>
       </div>
     </div>
@@ -1234,11 +1267,12 @@
     }).reverse();
   }
   var ios = read('lane-ios','ios'), post = read('lane-ios-post','ios'), and = read('lane-android','and'),
-      parity = read('lane-parity','merge','merge')[0], next = read('lane-next','next','next').reverse();
+      parity = read('lane-parity','merge','merge')[0], parity2 = read('lane-parity-2','merge','merge')[0],
+      next = read('lane-next','next','next').reverse();
   var CW = 150, X0 = 90, YI = 250, YA = 342, H = 530;
   var xi = function(i){ return X0 + i*CW; };
   var mergeCol = ios.length, andStart = mergeCol - and.length;
-  var nextCol = mergeCol + 1 + post.length;
+  var nextCol = mergeCol + 1 + post.length + (parity2 ? 1 : 0);
   var W = xi(nextCol + next.length) + 140;
   var track = document.getElementById('rm-track'); track.style.width = W + 'px';
   var xm = xi(mergeCol), xa0 = xi(andStart) - 30, xs = xi(nextCol - 1);
@@ -1264,12 +1298,13 @@
   and.forEach(function(d,i){ node(d, xi(andStart+i), YA, 'and', true); });
   node(parity, xm, YI, 'merge', false);
   post.forEach(function(d,i){ node(d, xi(mergeCol+1+i), YI, 'ios', false); });
+  if (parity2) node(parity2, xi(mergeCol+1+post.length), YI, 'merge', false);
   next.forEach(function(d,i){ node(d, xi(nextCol+i), YI, 'next', false); });
   html += '<span class="rm-lane-name" style="left:'+(xi(0)-30)+'px;top:'+(YI+26)+'px;color:#2B1B46">iOS</span>'+
           '<span class="rm-lane-name" style="left:'+xa0+'px;top:'+(YA-34)+'px;color:#2F6B4F">Android</span>';
   track.innerHTML = html;
 
-  var latest = all.indexOf(post.length ? post[post.length-1] : parity);
+  var latest = all.indexOf(parity2 || (post.length ? post[post.length-1] : parity));
   var detail = document.getElementById('rm-detail'), nodes = track.querySelectorAll('.rm-node'), cards = track.querySelectorAll('.rm-card');
   function chips(d){
     if (d.kind==='merge') return '<span class="chip ios"><i class="dot"></i>iOS</span><span class="chip and"><i class="dot"></i>Android</span>';
@@ -1280,7 +1315,7 @@
     var d = all[i];
     [].forEach.call(nodes, function(b){ b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
     [].forEach.call(cards, function(c){ c.classList.toggle('on', +c.dataset.i === i); });
-    detail.innerHTML = '<div class="rm-detail-head">'+chips(d)+(i===latest?'<span class="chip both">Latest</span>':'')+
+    detail.innerHTML = '<div class="rm-detail-head">'+chips(d)+(i===latest&&d.date!=='In review'?'<span class="chip both">Latest</span>':'')+
       '<span class="version-num'+(d.kind==='next'?' label':'')+'">'+title(d)+'</span><span class="version-status">'+(d.kind==='next'?'Upcoming':d.date)+'</span></div><ul>'+
       d.items.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul>';
     if (scroll) nodes[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
@@ -1296,8 +1331,8 @@
   });
 
   var vlist = document.getElementById('rm-vlist');
-  function startDate(s){ var m = s.match(/([A-Za-z]{3}) (\d{1,2})[^,]*, (\d{4})/); return m ? Date.parse(m[1]+' '+m[2]+', '+m[3]) : 0; }
-  var shipped = ios.concat(post, and, [parity]).sort(function(a,b){ return startDate(b.date) - startDate(a.date); });
+  function startDate(s){ var m = s.match(/([A-Za-z]{3}) (\d{1,2})[^,]*, (\d{4})/); return m ? Date.parse(m[1]+' '+m[2]+', '+m[3]) : Number.MAX_SAFE_INTEGER; }
+  var shipped = ios.concat(post, and, [parity], parity2 ? [parity2] : []).sort(function(a,b){ return startDate(b.date) - startDate(a.date); });
   var order = shipped.concat(next.slice().reverse());
   vlist.innerHTML = order.map(function(d,k){
     var cls = d.kind==='merge' ? 'merge' : d.kind==='next' ? 'next' : d.plat;

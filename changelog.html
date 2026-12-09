@@ -220,6 +220,50 @@
     <div class="version-list">
 
       <div class="version" data-p="ios">
+        <div><div class="version-num">2.7.0</div><span class="version-status">In review</span><span class="chip ios">iOS</span></div>
+        <ul>
+          <li><strong>Read Aloud.</strong> Listen to English EPUB and MOBI books with a natural Kokoro voice that runs on your iPhone, iPad or iPhone Duo: no account, no cloud. Pick from six voices, keep listening when you close the reader or lock the phone, and see the page turn with the spoken word. It needs iOS 18 or later.</li>
+          <li><strong>Fix Pronunciations.</strong> Scan a book for names, then accept a suggestion or type your own respelling. Fixes can apply across books, series and authors, are saved in a list, synced through iCloud, and can be imported and exported as packs. You can also type a name to fix yourself, even while a scan is still running.</li>
+          <li><strong>Natural pacing.</strong> Narration now breaks sentences at clause boundaries, leaves a longer pause between paragraphs and at scene breaks, and shortens the pauses at faster speeds. A few small touches soften unstressed words and lengthen the end of a statement.</li>
+          <li><strong>Browse while it reads.</strong> Page ahead or back without stopping the narration, then tap Return to Narration. On iPad and iPhone Duo, two-page spreads turn like a book.</li>
+          <li><strong>Better search.</strong> Results are grouped by chapter, a match bar shows "3 of 12", and Match case and Whole words narrow what you find.</li>
+          <li><strong>Privacy and polish.</strong> The developer collects no reading data, and the new privacy switches sit together in Settings. VoiceOver and Switch Control work in the reader menus and player.</li>
+          <li><strong>Tidier Settings.</strong> Library, Reading and Sync now share one section, and long explanations sit behind an (i) button next to the setting. The iCloud pronunciation switch moved to Privacy &amp; Data.</li>
+          <li><strong>Gutenberg maintenance notice.</strong> When Project Gutenberg is down for maintenance, Sutra now says so instead of leaving covers blank and downloads failing.</li>
+          <li><strong>Honest server status.</strong> A server whose proxy answers with a gateway error (502, 503 or 504) now shows as offline instead of a green dot while its books fail to load.</li>
+          <li><strong>Series in the right order.</strong> Kavita volumes and issues without a series number now sort by the number in the title, so Issue 2 comes before Issue 10.</li>
+          <li><strong>Downloads stay put offline.</strong> Downloaded books remain in the Library when their server is unreachable.</li>
+          <li><strong>Big comics open.</strong> A CBZ whose pages add up to more than 1 GB no longer fails with "file may be incomplete".</li>
+          <li><strong>Two pages on iPad.</strong> Two-Panel Reading now shows facing pages for comics (CBZ, comic PDF and comic EPUB) in landscape, not only for regular books.</li>
+          <li><strong>Kavita PDFs stay where you jump.</strong> A slow server can no longer pull you back to your old page after you use the table of contents or the page slider.</li>
+          <li><strong>Fuller Kavita libraries.</strong> Feeds that time out during a library sync are retried, and a sync that still missed some is tried again on the next refresh.</li>
+          <li><strong>Books stay private.</strong> Pages in a book can no longer load images, fonts or scripts from the internet, so opening a book never contacts a third party.</li>
+          <li><strong>Safer connections.</strong> Server responses have a size limit, a pinned server certificate can no longer be swapped for another trusted one, and sign-in is kept when a server redirects to another page on the same address.</li>
+          <li><strong>Faster, lighter.</strong> Large imported EPUBs and comic pages use less memory, and Komga catalog refreshes now reuse what they already have.</li>
+        </ul>
+      </div>
+
+      <div class="version" data-p="android">
+        <div><div class="version-num">1.5.0</div><span class="version-status">In review</span><span class="chip and">Android</span></div>
+        <ul>
+          <li><strong>Read Aloud.</strong> Listen to English EPUB and MOBI books with a natural Kokoro voice that runs on your phone or tablet: no account, no cloud. Pick from six voices, keep listening with the screen off, and watch the page turn with the spoken word. It needs Android 12 or later and at least 4 GB of RAM; devices that cannot run the voice do not show Read Aloud.</li>
+          <li><strong>Fix Pronunciations.</strong> Scan a book for names, then accept a suggestion or type your own respelling. Fixes can apply across books, series and authors, are saved in a list, and can be imported and exported as packs. You can also type a name to fix yourself, even while a scan is still running.</li>
+          <li><strong>Natural pacing.</strong> Narration now breaks sentences at clause boundaries, leaves a longer pause between paragraphs and at scene breaks, and shortens the pauses at faster speeds. A few small touches soften unstressed words and lengthen the end of a statement.</li>
+          <li><strong>Browse while it reads.</strong> Page ahead or back without stopping the narration, then tap Return to Narration. On tablets in landscape, two-page spreads turn like a book.</li>
+          <li><strong>Better search.</strong> Results are grouped by chapter, a match bar shows "3 of 12", and Match case and Whole words narrow what you find.</li>
+          <li><strong>Privacy and polish.</strong> The developer collects no reading data, and the new privacy switches sit together in Settings. TalkBack reads the reader buttons and the legal screens by section.</li>
+          <li><strong>Tidier Settings.</strong> Library and Reading now share one section, and the long explanation for Stack series in grid sits behind an (i) button.</li>
+          <li><strong>Gutenberg maintenance notice.</strong> When Project Gutenberg is down for maintenance, the library now shows "Under maintenance" instead of leaving covers blank and downloads failing.</li>
+          <li><strong>Page turns like a book on tablets.</strong> With Two-Panel Reading on, in landscape, a page turn in an EPUB, MOBI, PDF or comic now lifts one page from the middle, like the iPhone Duo and iPad. Comics, including ones streamed from a server, and fixed-layout books turn the same way, and PDFs now keep the cover alone with pairs after it. Comics now show two pages side by side too, with the cover alone and a Two-Panel Reading switch in the comic's reading menu. The page curl is now on by default for new installs, like the iPhone; Disable Flip Animation in Settings turns it off.</li>
+          <li><strong>Large comic archives open.</strong> A CBZ whose pages add up to more than 1 GB, such as a long volume of high-resolution JPEGs, is no longer rejected as unsafe.</li>
+          <li><strong>Sync with self-signed servers.</strong> Reading progress now syncs with Kavita and Komga servers whose certificate you chose to trust, and a server you pinned no longer accepts a different certificate for sync.</li>
+          <li><strong>Books stay private.</strong> Pages in a book can no longer load images, fonts or scripts from the internet, so opening a book never contacts a third party.</li>
+          <li><strong>Safer streaming and imports.</strong> Streamed comic pages have a size limit, and checking a MOBI book no longer loads the whole file into memory.</li>
+          <li><strong>Reader crash fixed.</strong> Opening a book and leaving the app or locking the phone before it finished loading could close the reader with an error. The book now finishes opening when you come back.</li>
+        </ul>
+      </div>
+
+      <div class="version" data-p="ios">
         <div><div class="version-num">2.5.0</div><span class="version-status">Nov 3, 2026</span><span class="chip ios">iOS</span></div>
         <ul>
           <li><strong>Made for iPhone Duo</strong> — Open a book across the inner display and it becomes a real two-page spread, with a page curl that follows your finger and text that stays clear of the hinge. Fold the Duo to the outer display and you get one clean page.</li>
