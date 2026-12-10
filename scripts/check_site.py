@@ -110,6 +110,8 @@ def check(site: Path) -> None:
             errors.append(f"{path.name}: meta description duplicates {descriptions[parser.description_text[0]]}")
         else:
             descriptions[parser.description_text[0]] = path.name
+            if not 25 <= len(parser.description_text[0]) <= 160:
+                errors.append(f"{path.name}: meta description is {len(parser.description_text[0])} characters; keep it between 25 and 160")
         if parser.h1 != 1:
             errors.append(f"{path.name}: expected exactly one H1, found {parser.h1}")
         if parser.noindex:
