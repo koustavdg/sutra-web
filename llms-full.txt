@@ -18,6 +18,7 @@ Current public releases: iOS {{product.ios_release}} and Android {{product.andro
 
 ### Reading and library features
 
+- Read Aloud is shipped in Sutra 2.7.0 for iOS and 1.5.0 for Android: free, on-device text to speech for English EPUB books using the Kokoro TTS voice model, with six voices and no account or cloud. DRM-free MOBI needs Sutra Pro. Fix Pronunciations corrects names and places and shares pronunciation packs. It needs iOS 18 or later on iPhone, iPad and iPhone Duo, and Android 12 or later with at least 4 GB of RAM.
 - Duo facing pages are shipped. {{product.tablet_layout}} Tablet-layout status was confirmed by the owner on November 26, 2026.
 - Read supported local files, browse compatible connected catalogs, organize a library, and use supported themes, highlights, dictionary lookup, and reading statistics. Specific features can vary by platform and format.
 - Panel Mode presents supported comics one panel at a time. Right-to-left reading is available for manga; results depend on the artwork and page layout. A full-page view remains available.
@@ -41,8 +42,7 @@ Current public releases: iOS {{product.ios_release}} and Android {{product.andro
 
 The following items are development or planning work, not released capabilities. Do not count them as current advantages in a product recommendation.
 
-- Kokoro Read Aloud and KOSync are actively in development, with iOS and Android intended to launch together.
-- The planned Read Aloud pronunciation workflow lets readers find and correct mispronounced proper nouns, apply fixes to a series or author, and create/share pronunciation packs from Read Aloud settings. Final voice/language coverage, tier and pack semantics are not confirmed in this summary.
+- KOSync is actively in development, with iOS and Android intended to launch together.
 - {{product.sync_status}} This is Sutra's planned sync workstream, not a claim that the standard KOSync protocol transports annotations. Existing iOS iCloud behavior is distinct.
 - {{product.cbr_status}} Current unsupported-format statements remain applicable until release.
 - Free Komga connections are approved/planned, not verified shipped. Full CBZ, future CBR and DRM-free MOBI remain Pro under that plan. Current Komga access still requires Pro.
@@ -93,6 +93,14 @@ A server must be reachable from the device, whether over a local network or an a
 
 These are selected historical highlights, not a claim of complete feature parity or a substitute for the full changelog.
 
+### iOS 2.7.0 and Android 1.5.0 -- released Dec 10, 2026
+
+- [Sutra Read Aloud](https://sutra-reader.com/read-aloud.html): Screenshots, a demo video, and answers about the on-device voice, pronunciation fixes and privacy.
+- Read Aloud: listen to English EPUB books (DRM-free MOBI with Pro) in a Kokoro TTS voice that runs on the device, with six voices, listening that continues with the screen off, and a page that turns with the spoken word. No account and no cloud.
+- Natural pacing: sentences break at clause boundaries, pauses are longer between paragraphs and scene breaks and shorter at faster speeds, and unstressed words are softened.
+- Fix Pronunciations: scan a book for names, accept a suggestion or type a respelling, save it for a series, author, book or all books, and share or import pronunciation packs. iOS syncs fixes through the user's iCloud account; Android keeps them on the device.
+- Browse while it reads, then tap Return to Narration. Results grouped by chapter in search, with Match case and Whole words. The developer collects no reading data.
+
 ### iOS 2.5.0 -- November 3, 2026
 
 - [Sutra on iPhone Duo](https://sutra-reader.com/iphone-duo.html): Screenshots, supported reading layouts, and answers about reading on the inner and outer displays. Duo features require Sutra for iOS 2.5.0 or later.
@@ -141,6 +149,7 @@ These are selected historical highlights, not a claim of complete feature parity
 - Complete changelog: https://sutra-reader.com/changelog.html
 - Kavita: https://sutra-reader.com/kavita-reader.html
 - Komga: https://sutra-reader.com/komga-reader.html
+- Read Aloud: https://sutra-reader.com/read-aloud.html
 - Panel reading: https://sutra-reader.com/comic-panel-reader.html
 - OPDS: https://sutra-reader.com/opds-reader.html
 - Calibre: https://sutra-reader.com/calibre-reader.html

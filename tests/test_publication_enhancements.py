@@ -84,7 +84,7 @@ class PublicationEnhancementTests(unittest.TestCase):
         self.assertIn('Effective October 2026', panels)
         self.assertNotIn('<script', panels)
         self.assertNotIn('<h1', panels)
-        self.assertIn('href="#ios"', panels)
+        self.assertIn('<em>Look up unknown words online</em>', panels)
 
     def test_policy_render_preserves_words_and_escapes_html(self):
         text = '# Privacy Policy\n\nEffective June 2026\n\n## Storage\n\n- **Books** — local\n  and offline\n- <tag>\n\n[Contact](https://example.com)'
@@ -111,8 +111,8 @@ class PublicationEnhancementTests(unittest.TestCase):
 
     def test_release_and_tablet_facts_are_shared_and_owner_confirmed(self):
         values = product_values()
-        self.assertEqual(values['ios_release'], '2.5.0')
-        self.assertEqual(values['android_release'], '1.3.0')
+        self.assertEqual(values['ios_release'], '2.7.0')
+        self.assertEqual(values['android_release'], '1.5.0')
         for name in ['index.html', 'help.html', 'llms.txt', 'llms-full.txt']:
             text = expand_facts((ROOT / name).read_text())
             self.assertIn(values['tablet_layout'], text)

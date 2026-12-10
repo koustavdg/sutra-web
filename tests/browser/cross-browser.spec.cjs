@@ -141,7 +141,7 @@ test('failed media requests retain the manual fallback', async ({ page }) => {
 });
 
 test('home and key pages preserve layout, images and navigation', async ({ page }, testInfo) => {
-  for (const url of ['/', '/iphone-duo.html', '/help.html', '/compare-readers.html', '/kavita-reader.html', '/komga-reader.html']) {
+  for (const url of ['/', '/iphone-duo.html', '/read-aloud.html', '/help.html', '/compare-readers.html', '/kavita-reader.html', '/komga-reader.html']) {
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toBeVisible();

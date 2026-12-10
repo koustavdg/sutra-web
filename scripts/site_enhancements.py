@@ -57,7 +57,8 @@ def inline(text):
     text = html.escape(text)
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
                   lambda m: f'<a href="{m[2]}">{m[1]}</a>', text)
-    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    return re.sub(r'\*(.+?)\*', r'<em>\1</em>', text)
 
 
 def policy_html(markdown):

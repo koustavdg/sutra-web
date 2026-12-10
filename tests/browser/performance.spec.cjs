@@ -8,7 +8,7 @@ test('local fonts and responsive images load and follow platform switches', asyn
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('600 20px Spectral'))).toBe(true);
   expect(externalFonts).toEqual([]);
-  await expect(page.locator('#current-releases')).toContainText('iOS 2.5.0 · Android 1.3.0');
+  await expect(page.locator('#current-releases')).toContainText('iOS 2.7.0 · Android 1.5.0');
   for (const platform of ['android', 'ios']) {
     await page.locator(`[data-plat="${platform}"]`).first().click();
     const image = page.locator('#shot-lib');

@@ -49,7 +49,7 @@
       "intro": "Choosing between Sutra and Readest? Start with where you read, how you access your library and which sync features you need. Both offer free reading and optional paid features; the right fit depends on your workflow.",
       "fit_summary": [
         ["Consider Sutra", "For ebooks and panel-by-panel comics on iOS and Android, supported personal servers, no app analytics and an optional one-time Pro purchase."],
-        ["Consider Readest", "For desktop and web reading alongside mobile, cloud annotation sync and Read Aloud available today. Features and limits depend on the plan [R1]."]
+        ["Consider Readest", "For desktop and web reading alongside mobile, cloud annotation sync. Features and limits depend on the plan [R1]."]
       ],
       "lead_title": "Choose Sutra for a mobile library of books and comics",
       "lead": "Read an EPUB, open a PDF, then move through a comic panel by panel on your phone. Sutra combines these reading styles with direct access to supported personal libraries on iOS and Android. EPUB and PDF stay free; full CBZ and DRM-free MOBI require Pro. Supported ZIP comic archives use the comic workflow.",
@@ -67,8 +67,8 @@
         ["Library access", "Supported server integrations, WebDAV and OPDS", "OPDS catalogs and Calibre plugin [R3]"],
         ["Comic page streaming", "Supported Kavita/Komga endpoints with Pro", "OPDS-PSE streaming documented; compatible catalog required [R3]"],
         ["Sync", "iCloud on iOS; Android export; native Kavita/Komga progress. Cross-platform progress, highlights and notes sync in development", "Cloud library/progress/annotation sync and paid third-party cloud options [R1]"],
-        ["Read Aloud", "Kokoro is in development on both platforms", "Read Aloud already offered; benefits vary by plan [R1]"],
-        ["Pronunciation workflow", "Series/author fixes and shareable packs in development", "TTS-only replacement rules with selection, book or library scope [R2]"]
+        ["Read Aloud", "Free on-device Kokoro voices for English EPUB on iOS and Android; DRM-free MOBI needs Pro", "Read Aloud already offered; benefits vary by plan [R1]"],
+        ["Pronunciation workflow", "Series, author, book and all-books fixes, with shareable packs", "TTS-only replacement rules with selection, book or library scope [R2]"]
       ],
       "table_note": "Readest does not require a subscription for ordinary reading. A one-time Readest pack does not include all subscription services. Prices and entitlements should be checked for your storefront and needs. Sources checked November 21, 2026.",
       "choose_title": "When Readest may fit you better",
@@ -110,7 +110,7 @@
       "table_note": "Panels has a one-time purchase option as well as subscriptions. Its listing says the one-time purchase unlocks the current major version's features. App Store privacy disclosures are supplied by the developer, not independently verified by Apple. Checked November 21, 2026.",
       "choose_title": "When Panels may fit you better",
       "choose": "If your collection is mainly comics and you need CBR today or a Mac reader, Panels may fit better. Guided reading and OPDS are shared capabilities, not Sutra exclusives. This comparison explains product fit; we have not established that Sutra detects panels more accurately or renders pages better.",
-      "caveat": "Sutra's CBR, Kokoro Read Aloud and KOSync are development work, not available reasons to switch today. {{product.tablet_layout}} {{product.comic_spread_status}} Current Komga access is Pro; making the connection free is planned separately.",
+      "caveat": "Sutra's CBR and KOSync are development work, not available reasons to switch today. Read Aloud is available. {{product.tablet_layout}} {{product.comic_spread_status}} Current Komga access is Pro; making the connection free is planned separately.",
       "proof_title": "A small screen can still suit a big comic",
       "proof": "Watch Sutra's existing panel-reading demonstration. Full CBZ reading requires Pro; compare the experience with your own authorized files and the devices you use.",
       "sources": ["P1"]
