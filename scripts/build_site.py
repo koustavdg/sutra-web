@@ -21,7 +21,7 @@ PUBLIC_FILES = [
 ]
 PUBLIC_ASSETS = [
     "assets/social-card.png", "assets/optimized/ios-hero.webp", "assets/optimized/ios-library.webp",
-    "assets/optimized/ios-pro.webp", "assets/optimized/iphone-duo.webp", "assets/optimized/ios-autoscroll.jpg",
+    "assets/optimized/ios-pro.webp", "assets/optimized/ios-read-aloud.webp", "assets/optimized/iphone-duo.webp", "assets/optimized/ios-autoscroll.jpg",
     "assets/optimized/android-autoscroll.jpg", "assets/optimized/android-comics.jpg",
     "assets/iphone-duo-two-page.png", "assets/iphone-duo-outer-display.png", "assets/iphone-duo-composite.png",
     "assets/app-icon.png", "assets/badge-appstore.svg", "assets/badge-googleplay.png",
@@ -32,7 +32,7 @@ PUBLIC_ASSETS = [
     "assets/screenshots/05-comics-muted.mp4", "assets/screenshots/05-comics-poster.jpg",
     "assets/screenshots/06-autoscroll.mp4", "assets/screenshots/07-pro.png",
     "assets/screenshots/hero.png", "assets/screenshots/android/05-comics.mp4",
-    "assets/screenshots/android/06-autoscroll.mp4", "assets/screenshots/android/07-pro.webp",
+    "assets/screenshots/android/06-autoscroll.mp4", "assets/screenshots/android/07-pro.webp", "assets/screenshots/android/08-read-aloud.webp",
     "assets/screenshots/android/hero-library.webp", "assets/captions/panel-reading-en.vtt",
     "assets/demos/reading-demo-ios.mp4", "assets/demos/reading-demo-ios.jpg",
     "assets/demos/reading-demo-ios.vtt",

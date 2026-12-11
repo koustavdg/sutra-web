@@ -239,7 +239,7 @@
   .strip-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:10px; }
   .strip-head h2{ font-size:26px; }
   .strip-head .tag{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft); }
-  .strip-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .strip-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
   .strip-row .phone{ width:100%; height:auto; aspect-ratio:9/18.5; border-radius:22px; border-width:5px; }
   .strip-row .phone .notch{ width:80px; height:16px; border-radius:0 0 10px 10px; }
   .strip-row .phone video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -520,6 +520,7 @@
     .hero-grid{ grid-template-columns:1fr; }
     .phone-stage{ margin-top:20px; }
     .strip-row{ grid-template-columns:repeat(2,1fr); }
+    .strip-row > div:nth-child(5){ grid-column:1 / -1; justify-self:center; width:calc(50% - 10px); }
     .res-grid{ grid-template-columns:1fr; }
     .card-grid{ grid-template-columns:repeat(2,1fr); }
     .pro-wrap{ grid-template-columns:1fr; }
@@ -671,6 +672,13 @@
                onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',innerHTML:'<span>07-pro.png</span>'}))">
         </div>
         <div class="strip-cap">04 · Sutra Pro</div>
+      </div>
+      <div>
+        <div class="phone"><div class="notch"></div>
+          <img id="shot-ra" src="assets/optimized/ios-read-aloud.webp" loading="lazy" alt="Read Aloud highlighting the spoken sentence in a book, with the Listening mini-player"
+               onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder',innerHTML:'<span>08-read-aloud.png</span>'}))">
+        </div>
+        <div class="strip-cap">05 · Read Aloud</div>
       </div>
     </div>
     <div class="shots-cap" id="shots-cap"><span class="chip ios"><i class="dot"></i>iOS</span> iPhone and iPad</div>
@@ -1152,8 +1160,8 @@
   var PLAY_URL = '{{android_store}}';
   var RESPONSIVE_IMAGES = {{responsive_images}};
   var MEDIA = {
-    ios: { video: 'assets/sutra-preview-ios.mp4?v=sketch-20261029', poster: 'assets/sutra-preview-ios-poster.jpg', back: 'assets/optimized/ios-hero.webp', lib: 'assets/optimized/ios-library.webp', pro: 'assets/optimized/ios-pro.webp', comics: 'assets/screenshots/05-comics.mp4', comicsPoster: 'assets/screenshots/05-comics-poster.jpg', scroll: 'assets/screenshots/06-autoscroll.mp4', scrollPoster: 'assets/optimized/ios-autoscroll.jpg', cap: '<span class="chip ios"><i class="dot"></i>iOS</span> iPhone and iPad' },
-    android: { video: 'assets/sutra-preview-android.mp4?v=sketch-20261029', poster: 'assets/sutra-preview-android-poster.jpg', back: 'assets/screenshots/android/hero-library.webp', lib: 'assets/screenshots/android/hero-library.webp', pro: 'assets/screenshots/android/07-pro.webp', comics: 'assets/screenshots/android/05-comics.mp4', comicsPoster: 'assets/optimized/android-comics.jpg', scroll: 'assets/screenshots/android/06-autoscroll.mp4', scrollPoster: 'assets/optimized/android-autoscroll.jpg', cap: '<span class="chip and"><i class="dot"></i>Android</span> Phones, tablets, and e-ink display mode' }
+    ios: { video: 'assets/sutra-preview-ios.mp4?v=sketch-20261029', poster: 'assets/sutra-preview-ios-poster.jpg', back: 'assets/optimized/ios-hero.webp', lib: 'assets/optimized/ios-library.webp', pro: 'assets/optimized/ios-pro.webp', ra: 'assets/optimized/ios-read-aloud.webp', comics: 'assets/screenshots/05-comics.mp4', comicsPoster: 'assets/screenshots/05-comics-poster.jpg', scroll: 'assets/screenshots/06-autoscroll.mp4', scrollPoster: 'assets/optimized/ios-autoscroll.jpg', cap: '<span class="chip ios"><i class="dot"></i>iOS</span> iPhone and iPad' },
+    android: { video: 'assets/sutra-preview-android.mp4?v=sketch-20261029', poster: 'assets/sutra-preview-android-poster.jpg', back: 'assets/screenshots/android/hero-library.webp', lib: 'assets/screenshots/android/hero-library.webp', pro: 'assets/screenshots/android/07-pro.webp', ra: 'assets/screenshots/android/08-read-aloud.webp', comics: 'assets/screenshots/android/05-comics.mp4', comicsPoster: 'assets/optimized/android-comics.jpg', scroll: 'assets/screenshots/android/06-autoscroll.mp4', scrollPoster: 'assets/optimized/android-autoscroll.jpg', cap: '<span class="chip and"><i class="dot"></i>Android</span> Phones, tablets, and e-ink display mode' }
   };
   var plat = null;
   var visibleVideos = new Set();
@@ -1235,7 +1243,7 @@
     var back = document.querySelector('.stage .phone.back');
     back.hidden = !m.back;
     if (m.back) setImg('hero-back', m.back);
-    setImg('shot-lib', m.lib); setImg('shot-pro', m.pro);
+    setImg('shot-lib', m.lib); setImg('shot-pro', m.pro); setImg('shot-ra', m.ra);
     setVideo('shot-comics', m.comics, m.comicsPoster); setVideo('shot-scroll', m.scroll, m.scrollPoster);
     document.getElementById('shots-cap').innerHTML = m.cap;
     document.querySelectorAll('.phone').forEach(function(ph){ ph.classList.toggle('android', p === 'android'); });
