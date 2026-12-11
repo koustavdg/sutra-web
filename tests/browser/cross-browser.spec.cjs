@@ -27,11 +27,18 @@ test.beforeEach(async ({ page }) => {
         autoplay: v.autoplay, controls: v.controls, inputEvents,
         error: v.error && `${v.error.code}: ${v.error.message}` }));
     }), 100);
-    document.addEventListener('DOMContentLoaded', () => {
-      if (location.hash.startsWith('#test-')) {
-        document.getElementById(location.hash.slice(6))?.closest('video')?.scrollIntoView({ behavior: 'instant', block: 'center' });
-      }
-    });
+    // The browser scrolls to a #fragment once. Late fonts or images can then shift the
+    // layout and leave the video offscreen, so it never plays. Keep centring the target
+    // video (page-side, so no user activation is granted) until it has been in view once.
+    const hashId = location.hash.startsWith('#test-') ? location.hash.slice(6) : location.hash.slice(1);
+    const centre = setInterval(() => {
+      const video = hashId && document.getElementById(hashId)?.closest('video');
+      if (!video) { if (document.readyState !== 'loading') clearInterval(centre); return; }
+      const rect = video.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+      if (visible >= rect.height * 0.2) return clearInterval(centre);
+      video.scrollIntoView({ behavior: 'instant', block: 'center' });
+    }, 100);
   });
 });
 
