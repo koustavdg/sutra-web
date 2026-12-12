@@ -579,10 +579,10 @@
   <div class="wrap hero-grid">
     <div>
       <div class="icon-tile"><img src="assets/app-icon.png" alt="Sutra app icon"></div>
-      <div class="eyebrow">EPUB · COMICS · OPDS · WEBDAV · iOS · ANDROID</div>
+      <div class="eyebrow">EPUB · COMICS · OPDS · READ ALOUD · iOS&nbsp;·&nbsp;ANDROID</div>
       <h1>Sutra</h1>
       <div class="tagline">A thread that binds your books</div>
-      <p class="lede">Sutra — a reader for your DRM-free books and comics. Connect your <em>Kavita, Calibre, Komga, or WebDAV</em> server, or a supported OPDS catalog. Load local files, read manga and comics panel by panel, track your reading stats, and auto-scroll through long reads.</p>
+      <p class="lede">Sutra — a reader for your DRM-free books and comics. Connect your <em>Kavita, Calibre, Komga, or WebDAV</em> server, or a supported OPDS catalog. Load local files, read manga and comics panel by panel, and track your reading stats. Read Aloud brings natural on-device voices to your EPUBs, free. Happy reading, and now, happy listening as well!</p>
       <div class="cta-row">
         <div class="badge-row">
           <a href="{{ios_store}}" class="badge-store">
@@ -856,7 +856,7 @@
     </div>
     <div class="version-list" id="lane-parity-2">
       <div class="version" data-top="Read Aloud|Fix Pronunciations|Natural pacing">
-        <div><div class="version-num">iOS 2.7.0 / Android 1.5.0</div><span class="version-status">Dec 10, 2026</span></div>
+        <div><div class="version-num">iOS 2.7.0 / Android 1.5.0</div><span class="version-status">Android Dec 10 · iOS in review</span></div>
         <ul>
           <li>Read Aloud: listen to English EPUB and MOBI books with a natural Kokoro voice that runs on your device, with no account and no cloud</li>
           <li>Six voices, listening that continues with the screen off or the device locked, and a page that turns with the spoken word</li>
@@ -1333,7 +1333,7 @@
     var d = all[i];
     [].forEach.call(nodes, function(b){ b.setAttribute('aria-pressed', String(+b.dataset.i === i)); });
     [].forEach.call(cards, function(c){ c.classList.toggle('on', +c.dataset.i === i); });
-    detail.innerHTML = '<div class="rm-detail-head">'+chips(d)+(i===latest&&d.date!=='In review'?'<span class="chip both">Latest</span>':'')+
+    detail.innerHTML = '<div class="rm-detail-head">'+chips(d)+(i===latest&&!/review/i.test(d.date)?'<span class="chip both">Latest</span>':'')+
       '<span class="version-num'+(d.kind==='next'?' label':'')+'">'+title(d)+'</span><span class="version-status">'+(d.kind==='next'?'Upcoming':d.date)+'</span></div><ul>'+
       d.items.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul>';
     if (scroll) nodes[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
