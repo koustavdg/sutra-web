@@ -15,7 +15,8 @@ def product_values():
         raise ValueError('Expected one shared, verified USD Pro price')
     return {**product['publication_facts'], 'pro_price_usd': offers[0]['amount'],
             'ios_release': product['current_releases']['ios'],
-            'android_release': product['current_releases']['android']}
+            'android_release': product['current_releases']['android'],
+            'release_verified_at': product['current_releases']['verified_at']}
 
 
 def expand_facts(text):

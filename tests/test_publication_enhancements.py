@@ -12,6 +12,41 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PublicationEnhancementTests(unittest.TestCase):
+    def test_read_aloud_launch_copy_is_consistent(self):
+        for slug in ('compare-readers', 'sutra-vs-readest', 'sutra-vs-panels'):
+            source = (ROOT / '_site' / (slug + '.html')).read_text()
+            self.assertIn('Read Aloud with pronunciation fixes.', source)
+            self.assertIn('Available now', source)
+            self.assertIn('In development &middot; not available yet', source)
+            self.assertNotIn('The planned workflow includes proper-noun', source)
+            self.assertNotIn('final access rules will be documented at launch', source)
+            self.assertIn('href="read-aloud.html"', source)
+        date = json.loads((ROOT / 'content/product.json').read_text())['current_releases']['verified_at']
+        for name in ('llms.txt', 'llms-full.txt'):
+            source = (ROOT / '_site' / name).read_text()
+            self.assertIn('release facts verified ' + date, source)
+            self.assertNotIn('owner-confirmed November 26', source)
+
+    def test_narration_privacy_schema_matches_visible_answer(self):
+        for name in ('help.html', 'read-aloud.html'):
+            source = (ROOT / '_site' / name).read_text()
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+            def questions(node):
+                if isinstance(node, dict):
+                    if node.get('@type') == 'Question':
+                        yield node
+                    for value in node.values():
+                        yield from questions(value)
+                elif isinstance(node, list):
+                    for item in node:
+                        yield from questions(item)
+            answer = next(q['acceptedAnswer']['text'] for block in blocks
+                          for q in questions(json.loads(block))
+                          if q['name'] == 'Does Read Aloud send my books anywhere?')
+            self.assertIn(answer, source)
+            self.assertIn('Other app features can use the network separately', answer)
+            self.assertNotIn('The only network request', source)
+
     def test_guides_have_matching_page_identity_and_breadcrumbs(self):
         for path in (ROOT / 'content/landing').glob('*.json'):
             data = json.loads(path.read_text())

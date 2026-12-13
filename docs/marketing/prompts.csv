@@ -17,3 +17,5 @@ prompt_id,cohort,prompt
 "N02","control","I need a completely free app to read unlimited CBZ comics."
 "N03","control","I want a comic reader with guaranteed perfect auto-detection for every layout."
 "N04","control","I want one Pro purchase that automatically transfers between the iOS and Android stores."
+"T15","read-aloud-launch","Which iPhone and Android ebook apps can read my English EPUB books aloud offline with natural voices, without sending the text to a cloud service or requiring a subscription?"
+"T16","read-aloud-launch","Is there an ebook read-aloud app that lets me fix character-name pronunciations across a series and share those corrections with other readers?"

@@ -4,7 +4,7 @@
 
 This document summarizes the published Sutra site and changelog. For current setup instructions and release details, consult the links at the end. It is not a guarantee that every server, format, or feature behaves identically on both platforms.
 
-Current public releases: iOS {{product.ios_release}} and Android {{product.android_release}} (owner-confirmed November 26, 2026).
+Current public releases: iOS {{product.ios_release}} and Android {{product.android_release}} (release facts verified {{product.release_verified_at}}).
 
 ## 1. Product overview
 
