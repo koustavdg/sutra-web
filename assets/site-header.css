@@ -1,0 +1,21 @@
+/* Header shared by read-aloud, packs, about and iphone-duo: matches the Help page (logo left, hamburger right). */
+.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid #E4DDF7}
+.site-header .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;min-height:0}
+.site-header .wordmark{font-family:Spectral,Georgia,serif;font-weight:600;font-size:22px;line-height:1.2;display:flex;align-items:center;gap:10px;text-decoration:none;color:#2B1B46;margin-left:8px}
+.site-header .wordmark img{width:30px;height:30px;border-radius:8px;display:block}
+.site-header .ham-wrap{position:relative}
+.site-header .hamburger{background:none;border:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;border-radius:6px;flex-shrink:0}
+.site-header .hamburger:hover{background:#F6F3FF}
+.site-header .hamburger span{display:block;width:22px;height:2px;background:#2B1B46;border-radius:2px;transition:transform .18s ease,opacity .18s ease}
+.site-header .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-header .hamburger.open span:nth-child(2){opacity:0}
+.site-header .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.site-header .ham-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #E4DDF7;border-radius:6px;box-shadow:0 8px 28px rgba(43,27,70,.15);min-width:240px;max-width:calc(100vw - 24px);padding:6px 0;z-index:100}
+.site-header .ham-menu.open{display:block}
+.site-header .ham-menu a{display:block;padding:10px 20px;font:500 14px/1.5 Inter,system-ui,sans-serif;color:#5B4A78;text-decoration:none}
+.site-header .ham-menu a:hover{color:#2B1B46;background:#F6F3FF}
+.site-header .ham-menu a.current{color:#2B1B46;font-weight:600}
+.site-header .ham-divider{height:1px;background:#E4DDF7;margin:6px 0}
+.site-header .ham-menu a.ham-cta{color:#7B54B8;font-weight:600}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #8b65bd;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.site-header .hamburger span{transition:none}}

@@ -183,7 +183,16 @@ def check(site: Path) -> None:
     sitemap = site / "sitemap.xml"
     try:
         root = ET.parse(sitemap).getroot()
-        locs = [el.text for el in root.iter() if el.tag.endswith("loc")]
+        if not root.tag.endswith("sitemapindex"):
+            errors.append("sitemap.xml: expected a sitemap index that lists the section sitemaps")
+        locs = []
+        for child in root.iter():
+            if child.tag.endswith("}sitemap") or child.tag == "sitemap":
+                name = canonical_path(child.find("{*}loc").text).lstrip("/")
+                if not (site / name).is_file():
+                    errors.append(f"sitemap.xml: child sitemap missing: {name}")
+                else:
+                    locs.extend(el.text for el in ET.parse(site / name).getroot().iter() if el.tag.endswith("loc"))
         if len(locs) != len(set(locs)):
             errors.append("sitemap.xml: duplicate canonical URL")
         expected_urls = {BASE + ("/" if page.name == "index.html" else "/" + page.name) for page in pages}

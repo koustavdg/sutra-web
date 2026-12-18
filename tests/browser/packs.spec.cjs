@@ -177,3 +177,27 @@ for (const width of [320, 1280]) {
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
   });
 }
+
+for (const [name, width] of [['read-aloud.html', 320], ['read-aloud.html', 390], ['packs.html', 320], ['packs.html', 390], ['about.html', 390], ['iphone-duo.html', 390]]) {
+  test(`${name} header is one row with a working hamburger at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/' + name);
+    const header = page.locator('header.site-header');
+    expect((await header.boundingBox()).height).toBeLessThan(80); // no wrapped nav links
+    const menu = page.locator('#ham-menu');
+    await expect(menu).toBeHidden();
+    await page.locator('#hamburger').click();
+    await expect(menu).toBeVisible();
+    await expect(page.locator('#hamburger')).toHaveAttribute('aria-expanded', 'true');
+    await expect(menu.getByRole('link', { name: 'Pronunciation Packs' })).toBeVisible();
+    await expect(menu.locator('a[aria-current="page"]')).toHaveCount(1);
+    const box = await menu.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await page.locator('#hamburger').click();
+    await page.mouse.click(5, 600);
+    await expect(menu).toBeHidden();
+  });
+}
