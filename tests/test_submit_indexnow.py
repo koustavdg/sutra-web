@@ -24,6 +24,21 @@ class IndexNowSitemapTests(unittest.TestCase):
             with self.subTest(urls=urls), self.assertRaises(ValueError):
                 self.parse(urls)
 
+    def test_follows_a_sitemap_index_and_still_compares_with_a_flat_sitemap(self):
+        ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            (d / "sitemap-a.xml").write_text(f'<urlset {ns}><url><loc>https://sutra-reader.com/</loc></url></urlset>')
+            (d / "sitemap-b.xml").write_text(f'<urlset {ns}><url><loc>https://sutra-reader.com/packs.html</loc></url></urlset>')
+            (d / "sitemap.xml").write_text(f'<sitemapindex {ns}><sitemap><loc>https://sutra-reader.com/sitemap-a.xml</loc></sitemap><sitemap><loc>https://sutra-reader.com/sitemap-b.xml</loc></sitemap></sitemapindex>')
+            self.assertEqual(sitemap_urls(d / "sitemap.xml"), ["https://sutra-reader.com/", "https://sutra-reader.com/packs.html"])
+            (d / "sitemap-b.xml").write_text(f'<urlset {ns}><url><loc>https://sutra-reader.com/</loc></url></urlset>')
+            with self.assertRaises(ValueError):  # the same URL in two sections
+                sitemap_urls(d / "sitemap.xml")
+            (d / "sitemap.xml").write_text(f'<sitemapindex {ns}><sitemap><loc>https://sutra-reader.com/x/../sitemap-a.xml</loc></sitemap></sitemapindex>')
+            with self.assertRaises(ValueError):  # children must sit next to the index
+                sitemap_urls(d / "sitemap.xml")
+
 
 class IndexNowChangeTests(unittest.TestCase):
     def setUp(self):

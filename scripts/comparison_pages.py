@@ -140,7 +140,7 @@ def render_comparisons(out, preview=False):
         for key,value in tokens.items():
             if isinstance(value,str):
                 rendered = rendered.replace('{{' + key + '}}',value if key in raw else esc(value))
-        if '{{' in rendered:
+        if '{{' in rendered.replace('{{site_header}}', ''):
             raise ValueError('Unresolved token in ' + slug)
         rendered = rendered.replace('/_site/', '/_site/' if preview else '/')
         (out / (slug + '.html')).write_text(rendered)

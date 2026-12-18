@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 from comparison_pages import render_comparisons
 from product_facts import expand_facts
+from site_header import render_header
 from site_enhancements import enhance_page, privacy_panels, entitlement_rows, responsive_media
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +21,7 @@ PUBLIC_FILES = [
     "7967774caec5b198d5114f406735e218.txt",
 ]
 PUBLIC_ASSETS = [
-    "assets/packs.js",
+    "assets/packs.js", "assets/site-header.css", "assets/site-header.js",
     "assets/social-card.png", "assets/optimized/ios-hero.webp", "assets/optimized/ios-library.webp",
     "assets/optimized/ios-pro.webp", "assets/optimized/ios-read-aloud.webp", "assets/optimized/iphone-duo.webp", "assets/optimized/ios-autoscroll.jpg",
     "assets/optimized/android-autoscroll.jpg", "assets/optimized/android-comics.jpg",
@@ -99,7 +100,7 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
     }
     for key, value in substitutions.items():
         template = template.replace("{{" + key + "}}", value)
-    if "{{" in template:
+    if "{{" in template.replace("{{site_header}}", ""):
         raise ValueError(f"Unresolved template token in {slug}")
     return template
 
@@ -162,6 +163,11 @@ def main() -> None:
         (OUT / f'{data["slug"]}.html').write_text(render_page(data, template, page_data), encoding="utf-8")
 
     comparison_slugs = render_comparisons(OUT)
+    for path in OUT.glob("*.html"):  # the one site header, rendered per page so it can mark the current page
+        source = path.read_text(encoding="utf-8")
+        if "{{site_header}}" not in source:
+            raise ValueError(f"{path.name} has no {{{{site_header}}}} placeholder")
+        path.write_text(source.replace("{{site_header}}", render_header(path.name, STORE_IOS, STORE_ANDROID)), encoding="utf-8")
 
     for path in OUT.glob('*.html'):
         source = path.read_text(encoding='utf-8').replace('{{home_entitlements}}', entitlement_rows())
@@ -177,14 +183,22 @@ def main() -> None:
     robots = "\n\n".join(f"User-agent: {agent}\nAllow: /" for agent in agents)
     (OUT / "robots.txt").write_text(robots + f"\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
 
-    urls = ["/", "/help.html", "/iphone-duo.html", "/read-aloud.html", "/packs.html", "/changelog.html", "/feedback.html", "/privacy.html", "/drm-free.html", "/about.html"]
-    urls.extend(f"/{slug}.html" for slug in page_data)
-    urls.extend(f"/{slug}.html" for slug in comparison_slugs)
-    entries = "\n".join(f"  <url><loc>{SITE_URL}{path}</loc></url>" for path in urls)
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + \
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + \
-        '\n</urlset>\n'
-    (OUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    # /sitemap.xml is an index; each section of the site has its own child sitemap, in site order.
+    sections = [
+        ("sitemap-pages.xml", ["/", "/about.html", "/help.html", "/changelog.html", "/feedback.html", "/privacy.html", "/drm-free.html"]),
+        ("sitemap-features.xml", ["/read-aloud.html", "/packs.html", "/iphone-duo.html"]),
+        ("sitemap-guides.xml", [f"/{slug}.html" for slug in page_data]),
+        ("sitemap-comparisons.xml", [f"/{slug}.html" for slug in comparison_slugs]),
+    ]
+    urls = [path for _, paths in sections for path in paths]
+    published = {"/" if p.name == "index.html" else f"/{p.name}" for p in OUT.glob("*.html")}
+    if len(urls) != len(set(urls)) or set(urls) != published:
+        raise ValueError(f"Every public page must be in exactly one sitemap section; missing {sorted(published - set(urls))}, unknown {sorted(set(urls) - published)}")
+    for name, paths in sections:
+        entries = "\n".join(f"  <url><loc>{SITE_URL}{path}</loc></url>" for path in paths)
+        (OUT / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '\n</urlset>\n', encoding="utf-8")
+    index = "\n".join(f"  <sitemap><loc>{SITE_URL}/{name}</loc></sitemap>" for name, _ in sections)
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + index + '\n</sitemapindex>\n', encoding="utf-8")
     print(f"Built {len(urls)} canonical pages to {OUT.relative_to(ROOT)} ({date.today().isoformat()}).")
 
 

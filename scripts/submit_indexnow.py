@@ -23,8 +23,20 @@ SITEMAP = Path(__file__).resolve().parents[1] / "_site" / "sitemap.xml"
 ROOT = SITEMAP.parent.parent
 
 
+def sitemap_urls_error():
+    raise ValueError("Sitemap must contain unique canonical URLs")
+
+
 def sitemap_urls(path: Path) -> list[str]:
     root = ET.parse(path).getroot()
+    if root.tag.endswith("sitemapindex"):  # follow each child sitemap that lives next to the index
+        urls = []
+        for node in root.findall("{*}sitemap/{*}loc"):
+            name = urllib.parse.urlsplit(node.text.strip()).path.lstrip("/")
+            if not name or "/" in name:
+                raise ValueError(f"Unexpected child sitemap: {node.text}")
+            urls.extend(sitemap_urls(path.parent / name))
+        return urls if urls and len(urls) == len(set(urls)) else sitemap_urls_error()
     urls = [node.text.strip() for node in root.findall("{*}url/{*}loc") if node.text]
     if not urls or len(urls) != len(set(urls)):
         raise ValueError("Sitemap must contain unique canonical URLs")

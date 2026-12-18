@@ -177,3 +177,58 @@ for (const width of [320, 1280]) {
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
   });
 }
+
+const HEADER_PAGES = ['index.html', 'help.html', 'read-aloud.html', 'packs.html', 'about.html', 'iphone-duo.html', 'changelog.html', 'privacy.html', 'kavita-reader.html', 'compare-readers.html', 'sutra-vs-panels.html'];
+for (const name of HEADER_PAGES) {
+  for (const [width, height] of [[320, 568], [390, 800]]) {
+    test(`${name}: one-row header and a grouped, reachable menu at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/' + name);
+      const header = page.locator('header.site-header');
+      expect((await header.boundingBox()).height).toBeLessThan(80); // no wrapped nav links
+      const menu = page.locator('#ham-menu');
+      await expect(menu).toBeHidden();
+      await page.locator('#hamburger').click();
+      await expect(menu).toBeVisible();
+      await expect(page.locator('#hamburger')).toHaveAttribute('aria-expanded', 'true');
+      await expect(menu.locator('.ham-label')).toHaveText(['Sutra', 'Help', 'Updates', 'About']);
+      await expect(menu.getByRole('link', { name: 'Pronunciation Packs' })).toBeVisible();
+      await expect(menu.getByRole('link', { name: 'Home', exact: true })).toHaveCount(0);
+      await expect(menu.getByRole('link', { name: 'Sutra Pro' })).toHaveCount(name === 'index.html' ? 1 : 0);
+      await expect(menu.getByRole('link', { name: 'Roadmap' })).toHaveCount(name === 'index.html' ? 1 : 0);
+      const box = await menu.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(box.y + box.height).toBeLessThanOrEqual(height); // fits the screen; long menus scroll inside themselves
+      await expect(menu.getByRole('link', { name: /Get the app/ })).toHaveCSS('color', 'rgb(255, 255, 255)'); // legacy page CSS must not recolour it
+      await menu.getByRole('link', { name: /Get the app/ }).scrollIntoViewIfNeeded();
+      await expect(menu.getByRole('link', { name: /Get the app/ })).toBeInViewport();
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await page.locator('#hamburger').click();
+      await page.mouse.click(5, height - 20);
+      await expect(menu).toBeHidden();
+    });
+  }
+}
+
+test('the menu marks the current page, and the newsletter link says it is external', async ({ page }) => {
+  await page.goto('/read-aloud.html');
+  await page.locator('#hamburger').click();
+  await expect(page.locator('#ham-menu a[aria-current="page"]')).toHaveText('Read Aloud');
+  await expect(page.locator('#ham-menu a[href^="https://newsletter"]')).toContainText('external site');
+  await page.goto('/sutra-vs-panels.html');
+  await page.locator('#hamburger').click();
+  await expect(page.locator('#ham-menu a[aria-current="page"]')).toHaveText('Compare readers');
+});
+
+for (const name of ['index.html', 'help.html', 'packs.html']) {
+  test(`${name}: the open menu passes axe (contrast, labels, roles)`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto('/' + name);
+    await page.locator('#hamburger').click();
+    await expect(page.locator('#ham-menu')).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include('header.site-header').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
+  });
+}
