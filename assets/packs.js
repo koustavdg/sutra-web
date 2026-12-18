@@ -57,6 +57,8 @@ function card(p) {
   const panel = h("div", { class: "details", hidden: true, id: `d-${p.id}` });
   toggle.setAttribute("aria-controls", panel.id);
   toggle.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); });
+  const share = h("button", { class: "button secondary", type: "button" }, "Share");
+  share.addEventListener("click", () => sharePack(p, status));
   const report = `https://github.com/${cfg.repo}/issues/new?title=${encodeURIComponent("Report pack " + p.id)}&body=${encodeURIComponent("Pack ID: " + p.id + "\nWhat is wrong with it?\n")}`;
   panel.append(
     h("dl", {},
@@ -72,7 +74,7 @@ function card(p) {
     h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
     h("h3", {}, p.title), h("p", { class: "by" }, byline(p)),
     h("ul", { class: "meta" }, h("li", {}, plural(p.entryCount, "entry", "entries")), h("li", {}, `Updated ${dateFmt.format(new Date(p.updatedAt || p.submittedAt))}`)),
-    h("div", { class: "links" }, dl, toggle), status, panel);
+    h("div", { class: "links" }, dl, share, toggle), status, panel);
 }
 
 function render() {
@@ -84,6 +86,18 @@ function render() {
   if (!packs.length) box.append(h("div", { class: "notice" }, h("h3", {}, "No packs yet"), h("p", {}, "Be the first to share one. Export your pronunciations from Sutra and add them below.")));
   else if (!list.length) box.append(h("div", { class: "notice" }, h("h3", {}, "No packs match"), h("p", {}, "Try a different spelling, or clear the search. Missing a favourite author? Share a pack of your own.")));
   $("count").textContent = packs.length ? `${plural(list.length, "pack", "packs")}${list.length === packs.length ? "" : ` of ${packs.length}`}` : "";
+}
+
+// Share the public link to this pack (not the file): native share sheet where there is one, else copy the link.
+async function sharePack(p, status) {
+  const url = `${location.origin}${location.pathname}#pack-${p.id}`;
+  try {
+    if (navigator.share) await navigator.share({ title: `${p.title}: pronunciation pack for Sutra`, text: `Pronunciation pack for Sutra Read Aloud: ${p.title}`, url });
+    else { await navigator.clipboard.writeText(url); status.replaceChildren("Link copied. Anyone can open it to download this pack."); }
+  } catch (e) {
+    if (e && e.name === "AbortError") return; // closed the share sheet
+    status.replaceChildren(["Could not share automatically. Copy this link: ", h("a", { href: url }, url)]);
+  }
 }
 
 async function download(p, button, status) {
@@ -106,7 +120,11 @@ async function download(p, button, status) {
 async function init() {
   $("grid").replaceChildren(...[1, 2, 3].map(() => h("li", { class: "skeleton", "aria-hidden": "true" })));
   $("count").textContent = "Loading packs…";
-  try { packs = await loadCatalog(); render(); }
+  try {
+    packs = await loadCatalog(); render();
+    const target = /^#pack-/.test(location.hash) && document.getElementById(location.hash.slice(1)); // opened from a shared link
+    if (target) { target.classList.add("fresh"); target.scrollIntoView(); target.focus({ preventScroll: true }); }
+  }
   catch {
     $("grid").replaceChildren(); $("count").textContent = "";
     const retry = h("button", { class: "button", type: "button" }, "Try again"); retry.addEventListener("click", init);
