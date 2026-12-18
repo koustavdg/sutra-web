@@ -26,16 +26,18 @@ async function stub(page, { packs = [entry(ID1, 'P. G. Wodehouse'), entry(ID2, '
   await page.route(`${RAW}packs/*.sutrapack`, (r) => r.fulfill({ body: BYTES, contentType: 'text/plain' }));
   await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', (r) => r.fulfill({ contentType: 'text/javascript',
     body: 'window.turnstile={render(s,o){setTimeout(()=>o.callback("tok"),0);return 1},reset(){window.__reset=(window.__reset||0)+1}}' }));
+  // The tests set workerUrl themselves, so they pass whatever content/packs.json holds.
+  const base = worker ? WORKER : '';
   if (worker) {
     await page.route(`${WORKER}/catalog`, (r) => r.fulfill({ json: catalog(packs || []), headers: { 'access-control-allow-origin': '*' } }));
     await page.route(`${WORKER}/submit`, (r) => submit(r));
-    await page.route('**/packs.html', async (r) => {
-      const res = await r.fetch();
-      let body = await res.text();
-      body = body.replace('"workerUrl": ""', `"workerUrl": "${WORKER}"`).replace("connect-src 'self' https://raw.githubusercontent.com", `connect-src 'self' https://raw.githubusercontent.com ${WORKER}`);
-      await r.fulfill({ response: res, body });
-    });
   }
+  await page.route('**/packs.html', async (r) => {
+    const res = await r.fetch();
+    let body = await res.text();
+    body = body.replace(/"workerUrl": "[^"]*"/, `"workerUrl": "${base}"`).replace(/(connect-src 'self' https:\/\/raw\.githubusercontent\.com)[^;]*/, `$1 ${base}`);
+    await r.fulfill({ response: res, body });
+  });
   return csp;
 }
 const cors = { 'access-control-allow-origin': '*' };
