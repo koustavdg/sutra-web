@@ -65,9 +65,9 @@ jobs:
           retention-days: 30
 
   cross-browser:
-    # Layout, images and navigation in Chromium, Firefox and WebKit on every change. Linux runners are always
-    # available (the macOS runner below was cancelled after waiting 15 minutes for a machine in ~1 run in 4).
-    # Tests tagged @media need real video codecs, so they run in the macOS job instead.
+    # Layout, images and navigation in Chromium, Firefox and WebKit on every change. Tests tagged @media need
+    # real video codecs and are run locally on a Mac with `npm run check:media` (see docs/browser-testing.md);
+    # GitHub's macOS runners are scarce and count against the free-plan minutes at a 10x rate.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -87,35 +87,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cross-browser-report-linux
-          path: |
-            playwright-report/
-            test-results/
-            output/browser-preview/
-          retention-days: 14
-
-  cross-browser-media:
-    # WebKit media codecs differ by OS. macOS gives the closest Playwright approximation of Safari's native MP4
-    # playback (not real iPhone testing). Weekly and on demand only: a scarce runner must not block pull requests.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: macos-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm ci --no-audit --no-fund
-      - run: npx playwright install chromium firefox webkit
-      - name: Verify desktop and mobile-size rendering and video playback
-        run: npm run check:cross-browser
-      - name: Upload browser report, screenshots and failure traces
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: cross-browser-report-macos
           path: |
             playwright-report/
             test-results/

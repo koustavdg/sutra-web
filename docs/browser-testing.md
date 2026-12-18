@@ -56,15 +56,24 @@ each media set before a platform-button click could authorize playback.
 
 ## CI and limits
 
-The site-quality workflow runs the cross-browser matrix in two jobs. The `cross-browser`
-job runs on Linux for every pull request and push: layout, images and navigation in
-Chromium, Firefox and WebKit (everything except tests tagged `@media`). The
-`cross-browser-media` job runs the full spec, including the `@media` video-autoplay
-tests, on macOS so WebKit uses native MP4 support; it runs weekly and on demand
-(Actions > Site quality > Run workflow) because GitHub's macOS runners are scarce and a
-pull request should not wait on one. Both preserve reports, screenshots and failure
-traces for 14 days. Original Chromium checks and Lighthouse stay in the `build-and-check` job.
-Run `npm run check:cross-browser` locally on a Mac before changing media playback code.
+The site-quality workflow's `cross-browser` job runs on Linux for every pull request and push:
+layout, images and navigation in Chromium, Firefox and WebKit, covering everything in
+`tests/browser/cross-browser.spec.cjs` except tests tagged `@media`. It preserves reports,
+screenshots and failure traces for 14 days. Original Chromium checks and Lighthouse stay in
+the `build-and-check` job.
+
+The `@media` tests (video autoplay, reduced motion, poster and fallback behaviour) need real
+H.264 playback, so they run **locally on a Mac**, where WebKit uses native MP4 support. They are
+not in CI: GitHub's macOS runners are scarce (jobs were cancelled after waiting 15 minutes for a
+machine in about one run in four) and use free-plan minutes at ten times the Linux rate.
+
+Run them before releasing a change to media, video or autoplay code, and before a release:
+
+```bash
+npx playwright install chromium firefox webkit   # once
+npm run check:media                              # the @media tests, all browser setups (about 1 minute)
+npm run check:cross-browser                      # the whole cross-browser spec, media included
+```
 
 Playwright WebKit is not the branded Safari app; Playwright Firefox is a patched
 Firefox build, not Firefox for Android. Mobile profiles do not reproduce every
