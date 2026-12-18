@@ -37,6 +37,7 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 - [About Sutra](https://sutra-reader.com/about.html): Sutra's reading approach, supported content, and ways to get help or share feedback.
 - [iPhone Duo](https://sutra-reader.com/iphone-duo.html): Two-page spreads on the inner display, Panel Mode on every screen, and a layout that adapts as the Duo folds, in Sutra 2.5.0 for iOS.
 - [Read Aloud](https://sutra-reader.com/read-aloud.html): Free on-device text to speech with Kokoro TTS, natural pacing and Fix Pronunciations, in Sutra 2.7.0 for iOS and 1.5.0 for Android.
+- [Community Pronunciation Packs](https://sutra-reader.com/packs.html): Free, community-shared pronunciation packs (.sutrapack) for authors and series. Download and import them in Sutra Read Aloud (iOS 2.7.0+, Android 1.5.0+), or share your own. No account needed; packs are unverified.
 - [Sutra Homepage](https://sutra-reader.com/): Visual feature overview, cross-platform app store links, and pricing parameters.
 - [Help and FAQ](https://sutra-reader.com/help.html): Step-by-step local port configurations, remote connection diagnostics, and Tailscale/MagicDNS troubleshooting.
 - [Privacy Policy](https://sutra-reader.com/privacy.html): Platform-specific storage, permissions, server connections and optional sync-provider details.
