@@ -103,6 +103,12 @@ async function sharePack(p, status) {
 async function download(p, button, status) {
   button.disabled = true; status.replaceChildren("Downloading…");
   try {
+    if (worker) { // a real URL with Content-Disposition: the only way iOS keeps the .sutrapack name
+      const a = h("a", { href: `${worker}/pack/${p.id}/${fileName(p.title)}`, rel: "noopener" });
+      document.body.append(a); a.click(); a.remove();
+      status.replaceChildren(`Saved as ${fileName(p.title)}. Next: open Sutra › Settings › Read Aloud › Pronunciation Packs › Import a pack.`);
+      return;
+    }
     const r = await fetch(p.downloadUrl);
     if (!r.ok) throw new Error("http");
     const buf = await r.arrayBuffer();

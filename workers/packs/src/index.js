@@ -51,12 +51,24 @@ async function catalog(env, ctx) {
   return res;
 }
 
+// Browsers (iOS Safari especially) ignore the filename of a blob download, so serve the file from a real URL with
+// Content-Disposition. The bytes come straight from the packs repo; only UUID paths are accepted, nothing else is fetched.
+async function download(env, id, name) {
+  const r = await fetch(`https://raw.githubusercontent.com/${env.GITHUB_REPO}/main/packs/${id}.sutrapack`);
+  if (r.status === 404) return respond({ error: "notFound", message: "That pack was not found." }, 404, "*");
+  if (!r.ok) return respond({ error: "githubUnavailable", message: MESSAGES.githubUnavailable }, 502, "*");
+  return new Response(r.body, { headers: { "content-type": "application/vnd.sutra.pronunciation-pack+json", "content-disposition": `attachment; filename="${name}"`,
+    "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff", "access-control-allow-origin": "*" } });
+}
+
 export default {
   async fetch(request, env, ctx) {
     env = { GITHUB_REPO: "koustavdg/sutra-pronunciation-packs", ALLOWED_ORIGIN: "https://sutra-reader.com", ...env };
     const url = new URL(request.url);
     const origin = request.headers.get("origin") || "";
     if (request.method === "GET" && url.pathname === "/catalog") return catalog(env, ctx);
+    const pack = url.pathname.match(/^\/pack\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/([A-Za-z0-9._-]{1,80}\.sutrapack)$/);
+    if (request.method === "GET" && pack) return download(env, pack[1], pack[2]);
     if (request.method === "GET") return respond({ status: "ok", service: "sutra-packs-upload", uploads: env.UPLOADS_ENABLED !== "false" }, 200, "");
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: origin === env.ALLOWED_ORIGIN ? {
       "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type",
