@@ -55,13 +55,25 @@ class PacksPageTests(unittest.TestCase):
         self.assertIn("https://sutra-reader.com/packs.html", features)
         self.assertIn("Sitemap: https://sutra-reader.com/sitemap.xml", (SITE / "robots.txt").read_text(encoding="utf-8"))
 
-    def test_shared_header_is_a_hamburger_on_the_four_pages_that_use_it(self):
-        for name in ("read-aloud.html", "packs.html", "about.html", "iphone-duo.html"):
-            page = (SITE / name).read_text(encoding="utf-8")
-            self.assertIn('class="site-header"', page, name)
-            self.assertIn('id="hamburger"', page, name)
-            self.assertNotIn('class="nav-links"', page, name)
-            self.assertEqual(page.count('aria-current="page"'), 1, name)
+    def test_every_page_has_the_same_grouped_menu(self):
+        import re
+        labels = ["Sutra", "Help", "Updates", "About"]
+        for page in sorted(SITE.glob("*.html")):
+            source = page.read_text(encoding="utf-8")
+            self.assertEqual(source.count('class="site-header"'), 1, page.name)
+            self.assertEqual(source.count('id="hamburger"'), 1, page.name)
+            self.assertNotIn("getElementById('hamburger')", source, page.name)  # one script owns the menu
+            menu = re.search(r'<nav class="ham-menu".*?</nav>', source, re.S).group(0)
+            self.assertEqual(re.findall(r'class="ham-label"[^>]*>([^<]+)<', menu), labels, page.name)
+            links = re.findall(r'<a href="([^"]+)"', menu)
+            home = page.name == "index.html"
+            self.assertEqual(any(l.endswith("#pro") for l in links), home, page.name)      # Sutra Pro and Roadmap: home page only
+            self.assertEqual(any(l.endswith("#roadmap") for l in links), home, page.name)
+            self.assertEqual(len(links), 15 if home else 13, page.name)                   # 12 or 14 links plus the "Get the app" button
+            self.assertNotIn(">Home<", menu, page.name)
+        for name in ("read-aloud.html", "packs.html", "about.html", "iphone-duo.html", "help.html", "changelog.html", "drm-free.html", "feedback.html", "privacy.html"):
+            menu = re.search(r'<nav class="ham-menu".*?</nav>', (SITE / name).read_text(encoding="utf-8"), re.S).group(0)
+            self.assertEqual(menu.count('aria-current="page"'), 1, name)
         for asset in ("site-header.css", "site-header.js"):
             self.assertTrue((SITE / "assets" / asset).is_file())
 

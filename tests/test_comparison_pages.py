@@ -60,7 +60,8 @@ class ComparisonPublicationTests(unittest.TestCase):
                 self.assertEqual(page['name'], ' '.join(parser.title_text))
                 self.assertEqual(page['description'], parser.description_text[0])
                 self.assertNotIn('/_site/', source)
-                self.assertNotIn('{{', source)
+                self.assertEqual(source.count('{{site_header}}'), 1)  # injected by build_site.py after all pages exist
+                self.assertNotIn('{{', source.replace('{{site_header}}', ''))
                 for link in page['citation']:
                     self.assertIn(link, source)
                 self.assertFalse(any(n['@type'] in ('Review', 'AggregateRating') for n in graph))

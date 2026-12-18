@@ -186,32 +186,7 @@
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a href="index.html" class="wordmark"><img src="assets/app-icon.png" alt="">Sutra</a>
-    <div class="ham-wrap">
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="ham-menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="ham-menu" id="ham-menu" role="navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#features">Features</a>
-        <a href="index.html#pro">Sutra Pro</a>
-        <a href="index.html#roadmap">Roadmap</a>
-        <a href="https://newsletter.sutra-reader.com/">Newsletter</a>
-        <a href="packs.html">Pronunciation Packs</a>
-        <a href="help.html">Help and FAQ</a>
-        <div class="ham-divider"></div>
-        <a href="changelog.html">Changelog</a>
-        <a href="drm-free.html">Where to Legally Buy DRM-Free Books</a>
-        <a href="feedback.html">Feedback — Feature Requests &amp; Bugs</a>
-        <div class="ham-divider"></div>
-        <a href="privacy.html" class="current">Privacy</a>
-        <a href="{{ios_store}}" class="ham-cta" data-store>Get the app →</a>
-      </nav>
-    </div>
-  </div>
-</header>
+{{site_header}}
 
 <section class="intro">
   <div class="wrap">
@@ -262,15 +237,6 @@
 })();
 </script>
 <script>
-(function(){
-  var btn = document.getElementById('hamburger');
-  var menu = document.getElementById('ham-menu');
-  var wrap = btn.parentNode;
-  function close(){ menu.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
-  btn.addEventListener('click', function(e){ e.stopPropagation(); var open = menu.classList.toggle('open'); btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); });
-  document.addEventListener('click', function(e){ if (!wrap.contains(e.target)) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-})();
 
 (function(){
   function esc(s){

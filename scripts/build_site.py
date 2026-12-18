@@ -100,7 +100,7 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
     }
     for key, value in substitutions.items():
         template = template.replace("{{" + key + "}}", value)
-    if "{{" in template:
+    if "{{" in template.replace("{{site_header}}", ""):
         raise ValueError(f"Unresolved template token in {slug}")
     return template
 
@@ -132,7 +132,6 @@ def main() -> None:
     shutil.copy2(ROOT / "workers/packs/src/validate.js", OUT / "assets/packs-validate.js")
     for path in OUT.glob("*.html"):
         rendered = path.read_text(encoding="utf-8")
-        rendered = rendered.replace("{{site_header}}", render_header(path.name))
         rendered = rendered.replace("{{ios_store}}", esc(STORE_IOS))
         rendered = rendered.replace("{{android_store}}", esc(STORE_ANDROID))
         rendered = rendered.replace("{{pro_price_usd}}", usd_pro[0]["amount"])
@@ -164,6 +163,11 @@ def main() -> None:
         (OUT / f'{data["slug"]}.html').write_text(render_page(data, template, page_data), encoding="utf-8")
 
     comparison_slugs = render_comparisons(OUT)
+    for path in OUT.glob("*.html"):  # the one site header, rendered per page so it can mark the current page
+        source = path.read_text(encoding="utf-8")
+        if "{{site_header}}" not in source:
+            raise ValueError(f"{path.name} has no {{{{site_header}}}} placeholder")
+        path.write_text(source.replace("{{site_header}}", render_header(path.name, STORE_IOS, STORE_ANDROID)), encoding="utf-8")
 
     for path in OUT.glob('*.html'):
         source = path.read_text(encoding='utf-8').replace('{{home_entitlements}}', entitlement_rows())
