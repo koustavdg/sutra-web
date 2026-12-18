@@ -143,3 +143,18 @@ test("GET /pack/<id>/<name>.sutrapack serves the stored bytes as a named downloa
   globalThis.fetch = async () => new Response("", { status: 404 });
   assert.equal((await worker.fetch(new Request(`https://w.example/pack/${id}/a.sutrapack`), baseEnv())).status, 404);
 });
+
+test("download survives raw.githubusercontent refusing the Worker: retry, then authenticated API; honest errors otherwise", async () => {
+  const id = "2adca39f-d231-4cdc-9b1a-540da10040aa", path = `/pack/${id}/a.sutrapack`;
+  const get = () => worker.fetch(new Request("https://w.example" + path), baseEnv());
+  const calls = [];
+  globalThis.fetch = async (u, init) => { calls.push(String(u)); return String(u).startsWith("https://api.github.com") ? new Response(PACK) : new Response("", { status: 429 }); };
+  const res = await get();
+  assert.equal(res.status, 200);
+  assert.deepEqual(Buffer.from(await res.arrayBuffer()), PACK);
+  assert.equal(calls.length, 3); assert.match(calls[2], /api\.github\.com.*contents\/packs\//);
+  globalThis.fetch = async () => new Response("", { status: 503 });
+  const down = await get(); assert.equal(down.status, 502); assert.equal((await down.json()).error, "githubUnavailable");
+  globalThis.fetch = async () => new Response("", { status: 404 });
+  assert.equal((await get()).status, 404);
+});

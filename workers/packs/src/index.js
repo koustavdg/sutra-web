@@ -53,11 +53,30 @@ async function catalog(env, ctx) {
 
 // Browsers (iOS Safari especially) ignore the filename of a blob download, so serve the file from a real URL with
 // Content-Disposition. The bytes come straight from the packs repo; only UUID paths are accepted, nothing else is fetched.
-async function download(env, id, name) {
-  const r = await fetch(`https://raw.githubusercontent.com/${env.GITHUB_REPO}/main/packs/${id}.sutrapack`);
-  if (r.status === 404) return respond({ error: "notFound", message: "That pack was not found." }, 404, "*");
-  if (!r.ok) return respond({ error: "githubUnavailable", message: MESSAGES.githubUnavailable }, 502, "*");
-  return new Response(r.body, { headers: { "content-type": "application/vnd.sutra.pronunciation-pack+json", "content-disposition": `attachment; filename="${name}"`,
+async function download(env, id, name, ctx) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request(`https://download.invalid/${env.GITHUB_REPO}/${id}`);
+  let bytes = cache && (await cache.match(key))?.clone().body;
+  if (!bytes) {
+    // raw.githubusercontent.com sometimes refuses Cloudflare's shared egress IPs (429/5xx): retry, then use the authenticated API.
+    const sources = [
+      () => fetch(`https://raw.githubusercontent.com/${env.GITHUB_REPO}/main/packs/${id}.sutrapack`),
+      () => fetch(`https://raw.githubusercontent.com/${env.GITHUB_REPO}/main/packs/${id}.sutrapack`),
+      () => fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/contents/packs/${id}.sutrapack?ref=main`, { headers: { accept: "application/vnd.github.raw+json",
+        "user-agent": "sutra-packs-worker", "x-github-api-version": "2022-11-28", ...(env.GITHUB_WRITE_TOKEN ? { authorization: `Bearer ${env.GITHUB_WRITE_TOKEN}` } : {}) } }),
+    ];
+    let notFound = 0;
+    for (const get of sources) {
+      let r; try { r = await get(); } catch (e) { console.log("download_error", String(e)); continue; }
+      if (r.ok) { bytes = await r.arrayBuffer(); break; }
+      console.log("download_upstream", r.status);
+      if (r.status === 404 && ++notFound === 2) break;
+    }
+    if (!bytes && notFound) return respond({ error: "notFound", message: "That pack was not found." }, 404, "*");
+    if (!bytes) return respond({ error: "githubUnavailable", message: "The download is busy right now. Please try again in a moment." }, 502, "*");
+    if (cache) ctx?.waitUntil?.(cache.put(key, new Response(bytes, { headers: { "cache-control": "public, max-age=3600" } })));
+  }
+  return new Response(bytes, { headers: { "content-type": "application/vnd.sutra.pronunciation-pack+json", "content-disposition": `attachment; filename="${name}"`,
     "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff", "access-control-allow-origin": "*" } });
 }
 
@@ -68,7 +87,7 @@ export default {
     const origin = request.headers.get("origin") || "";
     if (request.method === "GET" && url.pathname === "/catalog") return catalog(env, ctx);
     const pack = url.pathname.match(/^\/pack\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/([A-Za-z0-9._-]{1,80}\.sutrapack)$/);
-    if (request.method === "GET" && pack) return download(env, pack[1], pack[2]);
+    if (request.method === "GET" && pack) return download(env, pack[1], pack[2], ctx);
     if (request.method === "GET") return respond({ status: "ok", service: "sutra-packs-upload", uploads: env.UPLOADS_ENABLED !== "false" }, 200, "");
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: origin === env.ALLOWED_ORIGIN ? {
       "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type",
