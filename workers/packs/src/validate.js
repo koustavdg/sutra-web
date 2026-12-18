@@ -122,6 +122,10 @@ export function validatePack(bytes, opts = {}) {
     const slot = [wordKey(e.word), e.scope, e.scope === "series" ? seriesKey(e.series) : "", "author" in e ? authorKey(e.author) : ""].join("\u0001");
     if (seen.has(slot)) {
       const first = seen.get(slot);
+      if (!slot.split("\u0001")[0]) { // empty word key = the word has a space (or digit/odd joiner): Sutra can only fix single words
+        const spaced = pack.entries.filter((x) => isObject(x) && typeof x.word === "string" && !wordKey(x.word)).length;
+        return fail("duplicateEntry", `${spaced} entries are more than one word (for example "${first.word}" and "${e.word}"). Sutra fixes one word at a time, so those entries can't be used and count as repeats. Remove them or list each word separately`);
+      }
       return fail("duplicateEntry", `"${first.word}" (entry ${first.n}) and "${e.word}" (entry ${n}), ${e.scope === "global" ? "every book" : e.scope + ": " + (e.series ? e.series + " / " : "") + e.author}`);
     }
     seen.set(slot, { word: e.word, n });
