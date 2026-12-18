@@ -95,6 +95,7 @@ These are selected historical highlights, not a claim of complete feature parity
 
 ### iOS 2.7.0 (released Dec 13, 2026) and Android 1.5.0 (released Dec 10, 2026)
 
+- [Community Pronunciation Packs](https://sutra-reader.com/packs.html): A free, searchable library of community-shared pronunciation packs (.sutrapack) for authors and series. Download a pack and import it in Sutra under Settings, Read Aloud, Pronunciation Packs, or share your own pack without an account. Packs hold words and respellings only and are not verified for accuracy.
 - [Sutra Read Aloud](https://sutra-reader.com/read-aloud.html): Screenshots, a demo video, and answers about the on-device voice, pronunciation fixes and privacy.
 - Read Aloud: listen to English EPUB books (DRM-free MOBI with Pro) in a Kokoro TTS voice that runs on the device, with six voices, listening that continues with the screen off, and a page that turns with the spoken word. No account and no cloud.
 - Natural pacing: sentences break at clause boundaries, pauses are longer between paragraphs and scene breaks and shorter at faster speeds, and unstressed words are softened.
@@ -150,6 +151,7 @@ These are selected historical highlights, not a claim of complete feature parity
 - Kavita: https://sutra-reader.com/kavita-reader.html
 - Komga: https://sutra-reader.com/komga-reader.html
 - Read Aloud: https://sutra-reader.com/read-aloud.html
+- Community Pronunciation Packs: https://sutra-reader.com/packs.html
 - Panel reading: https://sutra-reader.com/comic-panel-reader.html
 - OPDS: https://sutra-reader.com/opds-reader.html
 - Calibre: https://sutra-reader.com/calibre-reader.html
