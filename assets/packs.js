@@ -74,7 +74,7 @@ function card(p) {
     h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
     h("h3", {}, p.title), h("p", { class: "by" }, byline(p)),
     h("ul", { class: "meta" }, h("li", {}, plural(p.entryCount, "entry", "entries")), h("li", {}, `Updated ${dateFmt.format(new Date(p.updatedAt || p.submittedAt))}`)),
-    h("div", { class: "links" }, dl, share, toggle), status, panel);
+    h("div", { class: "links" }, dl, share), h("div", { class: "links more" }, toggle), status, panel);
 }
 
 function render() {
