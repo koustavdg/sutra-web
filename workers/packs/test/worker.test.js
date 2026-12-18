@@ -124,3 +124,22 @@ test("GET /catalog proxies catalog.json with a short cache; health check works",
   assert.equal((await res.json()).packs[0].id, "x");
   assert.equal((await (await worker.fetch(new Request("https://w.example/"), baseEnv())).json()).status, "ok");
 });
+
+test("GET /pack/<id>/<name>.sutrapack serves the stored bytes as a named download; other paths are refused", async () => {
+  const id = "2adca39f-d231-4cdc-9b1a-540da10040aa";
+  let fetched;
+  globalThis.fetch = async (u) => { fetched = String(u); return new Response(PACK, { status: 200 }); };
+  const res = await worker.fetch(new Request(`https://w.example/pack/${id}/P-G-Wodehouse.sutrapack`), baseEnv());
+  assert.equal(res.headers.get("content-disposition"), 'attachment; filename="P-G-Wodehouse.sutrapack"');
+  assert.equal(res.headers.get("content-type"), "application/vnd.sutra.pronunciation-pack+json");
+  assert.deepEqual(Buffer.from(await res.arrayBuffer()), PACK);
+  assert.equal(fetched, `https://raw.githubusercontent.com/koustavdg/sutra-pronunciation-packs/main/packs/${id}.sutrapack`);
+  fetched = null;
+  for (const bad of [`/pack/../../x/a.sutrapack`, `/pack/${id}/a.txt`, `/pack/${id}/..%2Fx.sutrapack`, `/pack/not-a-uuid/a.sutrapack`]) {
+    const r = await worker.fetch(new Request("https://w.example" + bad), baseEnv());
+    assert.notEqual(r.headers.get("content-disposition"), 'attachment; filename="a.sutrapack"');
+  }
+  assert.equal(fetched, null, "no upstream request for refused paths");
+  globalThis.fetch = async () => new Response("", { status: 404 });
+  assert.equal((await worker.fetch(new Request(`https://w.example/pack/${id}/a.sutrapack`), baseEnv())).status, 404);
+});

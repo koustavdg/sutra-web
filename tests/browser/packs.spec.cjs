@@ -87,6 +87,15 @@ test('without a share sheet the link is copied', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('#pack-' + ID1);
 });
 
+test('with the Worker configured, Download is a named attachment URL (keeps .sutrapack on iOS)', async ({ page }) => {
+  await stub(page, { worker: true, submit: () => {} });
+  await page.route(`${WORKER}/pack/*`, (r) => r.fulfill({ body: BYTES, headers: { 'content-disposition': 'attachment; filename="P-G-Wodehouse.sutrapack"', 'content-type': 'application/vnd.sutra.pronunciation-pack+json', ...cors } }));
+  await page.goto('/packs.html');
+  // The attachment header itself is asserted in the Worker tests; here we check the page navigates to that URL, not to a blob.
+  const [request] = await Promise.all([page.waitForRequest(`${WORKER}/pack/**`), page.locator('#grid .card').first().getByRole('button', { name: /Download/ }).click()]);
+  expect(request.url()).toBe(`${WORKER}/pack/${ID1}/P-G-Wodehouse.sutrapack`);
+});
+
 test('catalog text is never interpreted as HTML', async ({ page }) => {
   await stub(page, { packs: [entry(ID3, '<img src=x onerror=window.__pwned=1>', { authors: ['<b>x</b>'], sampleWords: ['<script>'] })] });
   await page.goto('/packs.html');
