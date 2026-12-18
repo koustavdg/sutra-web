@@ -77,3 +77,18 @@ test("content hash ignores order, title and formatting", async () => {
   const b = validatePack(enc({ ...BASE, title: "Other", entries: [{ ...ENTRY, word: "ripton", respelling: "rip-tun" }, ENTRY] }));
   assert.equal(await contentHash(a), await contentHash(b));
 });
+
+test("failures say which entries are at fault", () => {
+  const dup = validatePack(read("invalid/duplicate-entry.sutrapack"));
+  assert.equal(dup.code, "duplicateEntry");
+  assert.match(dup.detail, /"Gazeka" \(entry 1\) and "GAZEKA" \(entry 2\), every book/);
+  assert.match(validatePack(read("invalid/markup-in-word.sutrapack")).detail, /entry 1: "<b>x<\/b>"/);
+});
+
+test("multi-word entries get an explanation, not a bare 'duplicate'", () => {
+  const two = enc({ ...BASE, entries: [{ ...ENTRY, word: "Abu Simbel" }, { ...ENTRY, word: "Mon Dieu" }, ENTRY] });
+  const r = validatePack(two);
+  assert.equal(r.code, "duplicateEntry"); // same code the app's reference validator gives
+  assert.match(r.detail, /2 entries are more than one word.*"Abu Simbel" and "Mon Dieu".*one word at a time/);
+  assert.equal(validatePack(enc({ ...BASE, entries: [{ ...ENTRY, word: "Abu Simbel" }, ENTRY] })).ok, true); // a single spaced word passes, as in the app
+});

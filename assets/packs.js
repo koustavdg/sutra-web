@@ -171,7 +171,7 @@ async function handleFile(file) {
   if (file.size > cfg.maxUploadBytes) return fail(`This file is ${(file.size / 1024).toFixed(0)} KB. The limit is ${cfg.maxUploadBytes / 1024} KB.`);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const result = validatePack(bytes, { maxBytes: cfg.maxUploadBytes });
-  if (!result.ok) return fail(ERRORS[result.code] || "This is not a valid Sutra pronunciation pack.");
+  if (!result.ok) return fail((ERRORS[result.code] || "This is not a valid Sutra pronunciation pack.") + (result.detail ? ` Details: ${result.detail}.` : ""));
   if (!result.entries.length) return fail(ERRORS.empty);
   const s = summarize(result);
   current = { bytes, result, summary: s };

@@ -82,7 +82,7 @@ function nestingOk(raw) {
 
 const clean = (s, limit) => typeof s === "string" && len(s) > 0 && len(s) <= limit && !CONTROL_RE.test(s);
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const fail = (code) => ({ ok: false, code });
+const fail = (code, detail) => ({ ok: false, code, ...(detail ? { detail } : {}) });
 
 /** bytes: Uint8Array of the original file. opts.maxBytes lowers the contract's 1 MiB cap. */
 export function validatePack(bytes, opts = {}) {
@@ -102,24 +102,33 @@ export function validatePack(bytes, opts = {}) {
   if (pack.entries.length > LIMITS.entries) return fail("tooManyEntries");
   if (typeof pack.title !== "string" || len(pack.title) < 1 || len(pack.title) > LIMITS.title) return fail("schema");
   if (!clean(pack.title, LIMITS.title)) return fail("controlChars");
-  const entries = [], seen = new Set();
+  const entries = [], seen = new Map();
+  let n = 0;
   for (const e of pack.entries) {
-    if (!isObject(e)) return fail("schema");
+    n++;
+    if (!isObject(e)) return fail("schema", `entry ${n}`);
     const need = { global: [], author: ["author"], series: ["series", "author"] }[e.scope];
-    if (!SCOPES.includes(e.scope) || !need) return fail("schema");
+    if (!SCOPES.includes(e.scope) || !need) return fail("schema", `entry ${n}: unknown scope`);
     const want = ["word", "respelling", "scope", ...need].sort().join();
-    if (Object.keys(e).sort().join() !== want) return fail("schema");
-    if (!Object.values(e).every((v) => typeof v === "string")) return fail("schema");
+    if (Object.keys(e).sort().join() !== want) return fail("schema", `entry ${n}: wrong fields`);
+    if (!Object.values(e).every((v) => typeof v === "string")) return fail("schema", `entry ${n}: not text`);
     for (const [k, lim] of [["word", LIMITS.word], ["respelling", LIMITS.respelling], ["author", LIMITS.name], ["series", LIMITS.name]]) {
       if (k in e) {
-        if (len(e[k]) > lim || !e[k].trim()) return fail("schema");
-        if (!clean(e[k], lim)) return fail("controlChars");
+        if (len(e[k]) > lim || !e[k].trim()) return fail("schema", `entry ${n}: ${k} is empty or too long`);
+        if (!clean(e[k], lim)) return fail("controlChars", `entry ${n}`);
       }
     }
-    if (!WORD_RE.test(e.word) || !RESPELL_RE.test(e.respelling)) return fail("badCharacters");
+    if (!WORD_RE.test(e.word) || !RESPELL_RE.test(e.respelling)) return fail("badCharacters", `entry ${n}: "${e.word.slice(0, 40)}" / "${e.respelling.slice(0, 40)}"`);
     const slot = [wordKey(e.word), e.scope, e.scope === "series" ? seriesKey(e.series) : "", "author" in e ? authorKey(e.author) : ""].join("\u0001");
-    if (seen.has(slot)) return fail("duplicateEntry");
-    seen.add(slot);
+    if (seen.has(slot)) {
+      const first = seen.get(slot);
+      if (!slot.split("\u0001")[0]) { // empty word key = the word has a space (or digit/odd joiner): Sutra can only fix single words
+        const spaced = pack.entries.filter((x) => isObject(x) && typeof x.word === "string" && !wordKey(x.word)).length;
+        return fail("duplicateEntry", `${spaced} entries are more than one word (for example "${first.word}" and "${e.word}"). Sutra fixes one word at a time, so those entries can't be used and count as repeats. Remove them or list each word separately`);
+      }
+      return fail("duplicateEntry", `"${first.word}" (entry ${first.n}) and "${e.word}" (entry ${n}), ${e.scope === "global" ? "every book" : e.scope + ": " + (e.series ? e.series + " / " : "") + e.author}`);
+    }
+    seen.set(slot, { word: e.word, n });
     entries.push({ ...e, wordKey: slot.split("\u0001")[0], slot });
   }
   return { ok: true, title: pack.title, entries };
