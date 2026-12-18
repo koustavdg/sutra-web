@@ -37,6 +37,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test the pronunciation packs Worker and validator
+        run: npm test --prefix workers/packs
+      - name: Validate the packs page, navigation and CSP
+        run: python -m unittest discover -s tests -p 'test_packs_page.py'
       - name: Install pinned browser-test dependencies
         run: npm ci --no-audit --no-fund
       - name: Install Chromium

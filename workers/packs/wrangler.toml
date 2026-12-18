@@ -1,0 +1,19 @@
+name = "sutra-packs-upload"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://sutra-reader.com"
+GITHUB_REPO = "koustavdg/sutra-pronunciation-packs"
+TURNSTILE_HOSTNAME = "sutra-reader.com"
+# Kill switch: set to "false" (dashboard variable or redeploy) to refuse all uploads. Downloads and the catalog keep working.
+UPLOADS_ENABLED = "true"
+
+# Enforced per-IP limit, independent of CORS. Fails closed (503) if the binding is missing.
+[[ratelimits]]
+name = "UPLOAD_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60

@@ -15,11 +15,12 @@ from site_enhancements import enhance_page, privacy_panels, entitlement_rows, re
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
 PUBLIC_FILES = [
-    "index.html", "help.html", "iphone-duo.html", "read-aloud.html", "changelog.html", "feedback.html",
+    "index.html", "help.html", "iphone-duo.html", "read-aloud.html", "packs.html", "changelog.html", "feedback.html",
     "privacy.html", "drm-free.html", "about.html", "llms.txt", "llms-full.txt", "CNAME", "BingSiteAuth.xml",
     "7967774caec5b198d5114f406735e218.txt",
 ]
 PUBLIC_ASSETS = [
+    "assets/packs.js",
     "assets/social-card.png", "assets/optimized/ios-hero.webp", "assets/optimized/ios-library.webp",
     "assets/optimized/ios-pro.webp", "assets/optimized/ios-read-aloud.webp", "assets/optimized/iphone-duo.webp", "assets/optimized/ios-autoscroll.jpg",
     "assets/optimized/android-autoscroll.jpg", "assets/optimized/android-comics.jpg",
@@ -121,11 +122,19 @@ def main() -> None:
     global STORE_IOS, STORE_ANDROID
     STORE_IOS = stores["ios"]["url"]
     STORE_ANDROID = stores["android"]["url"]
+    packs = json.loads((ROOT / "content/packs.json").read_text(encoding="utf-8"))
+    packs = {k: v for k, v in packs.items() if not k.startswith("_")}
+    packs_config = json.dumps(packs, ensure_ascii=False).replace("<", "\\u003c")
+    packs_connect = " ".join(["'self'", "https://raw.githubusercontent.com"] + ([packs["workerUrl"].rstrip("/")] if packs["workerUrl"] else []))
+    # One validator for the Worker and the page: the browser checks files with the exact code the server runs.
+    (OUT / "assets").mkdir(exist_ok=True)
+    shutil.copy2(ROOT / "workers/packs/src/validate.js", OUT / "assets/packs-validate.js")
     for path in OUT.glob("*.html"):
         rendered = path.read_text(encoding="utf-8")
         rendered = rendered.replace("{{ios_store}}", esc(STORE_IOS))
         rendered = rendered.replace("{{android_store}}", esc(STORE_ANDROID))
         rendered = rendered.replace("{{pro_price_usd}}", usd_pro[0]["amount"])
+        rendered = rendered.replace("{{packs_config}}", packs_config).replace("{{packs_connect_src}}", packs_connect)
         path.write_text(rendered, encoding="utf-8")
     for relative in PUBLIC_ASSETS:
         source = ROOT / relative
@@ -168,7 +177,7 @@ def main() -> None:
     robots = "\n\n".join(f"User-agent: {agent}\nAllow: /" for agent in agents)
     (OUT / "robots.txt").write_text(robots + f"\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
 
-    urls = ["/", "/help.html", "/iphone-duo.html", "/read-aloud.html", "/changelog.html", "/feedback.html", "/privacy.html", "/drm-free.html", "/about.html"]
+    urls = ["/", "/help.html", "/iphone-duo.html", "/read-aloud.html", "/packs.html", "/changelog.html", "/feedback.html", "/privacy.html", "/drm-free.html", "/about.html"]
     urls.extend(f"/{slug}.html" for slug in page_data)
     urls.extend(f"/{slug}.html" for slug in comparison_slugs)
     entries = "\n".join(f"  <url><loc>{SITE_URL}{path}</loc></url>" for path in urls)

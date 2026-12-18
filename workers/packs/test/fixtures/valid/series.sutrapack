@@ -1,0 +1,21 @@
+{
+ "format": "sutra-pronunciation-pack",
+ "version": 1,
+ "title": "Earthsea names",
+ "entries": [
+  {
+   "word": "Ged",
+   "respelling": "GED",
+   "scope": "series",
+   "series": "The Earthsea Cycle",
+   "author": "Ursula K. Le Guin"
+  },
+  {
+   "word": "Osskil",
+   "respelling": "OSS-kil",
+   "scope": "series",
+   "series": "The Earthsea Cycle",
+   "author": "Le Guin, Ursula K."
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "workerUrl": "",
+  "turnstileSiteKey": "0x4AAAAAAG1dyIINNED-kJlM",
+  "repo": "koustavdg/sutra-pronunciation-packs",
+  "maxUploadBytes": 262144,
+  "_note": "workerUrl stays empty until the Worker is deployed (e.g. https://sutra-packs-upload.<account>.workers.dev). While empty, the page browses and downloads packs from GitHub and checks files locally, but sharing is shown as 'opening soon'."
+}
