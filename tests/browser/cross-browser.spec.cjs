@@ -59,7 +59,7 @@ async function screenshot(page, testInfo, name) {
 }
 
 for (const platform of ['ios', 'android']) {
-  test(`${platform}: videos autoplay without a gesture and resume on reentry`, async ({ page }, testInfo) => {
+  test(`${platform}: videos autoplay without a gesture and resume on reentry @media`, async ({ page }, testInfo) => {
     // Route the public HTML only to select either existing platform on first load.
     // Real video bytes, codecs, media APIs and browser autoplay policy remain untouched.
     await page.route('**/*', async route => {
@@ -96,7 +96,7 @@ for (const platform of ['ios', 'android']) {
   });
 }
 
-test('blocked autoplay keeps a poster and usable controls', async ({ page }) => {
+test('blocked autoplay keeps a poster and usable controls @media', async ({ page }) => {
   await page.addInitScript(() => {
     HTMLMediaElement.prototype.play = function() { return Promise.reject(new DOMException('User policy', 'NotAllowedError')); };
   });
@@ -107,7 +107,7 @@ test('blocked autoplay keeps a poster and usable controls', async ({ page }) => 
   await expect(hero).toHaveAttribute('poster', /poster/);
 });
 
-test('reduced motion disables all automatic playback, including platform switches', async ({ page }) => {
+test('reduced motion disables all automatic playback, including platform switches @media', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const hero = page.locator('#hero-video');
@@ -119,7 +119,7 @@ test('reduced motion disables all automatic playback, including platform switche
   }
 });
 
-test('changing reduced motion pauses and then resumes visible media', async ({ page }) => {
+test('changing reduced motion pauses and then resumes visible media @media', async ({ page }) => {
   await page.goto('/#hero-video');
   await advancing(page, 'hero-video');
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -128,14 +128,14 @@ test('changing reduced motion pauses and then resumes visible media', async ({ p
   await advancing(page, 'hero-video');
 });
 
-test('without visibility observer the poster and manual controls remain', async ({ page }) => {
+test('without visibility observer the poster and manual controls remain @media', async ({ page }) => {
   await page.addInitScript(() => { delete window.IntersectionObserver; });
   await page.goto('/#hero-video');
   await expect.poll(() => state(page, 'hero-video')).toMatchObject({ playing: false, autoplay: false, controls: true });
   await expect(page.locator('#hero-video')).toHaveAttribute('poster', /poster/);
 });
 
-test('failed media requests retain the manual fallback', async ({ page }) => {
+test('failed media requests retain the manual fallback @media', async ({ page }) => {
   let failedRequests = 0;
   page.on('requestfailed', request => { if (request.url().includes('.mp4')) failedRequests++; });
   await page.route('**/*.mp4*', route => route.abort());
