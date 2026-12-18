@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const slugs = ['compare-readers', 'sutra-vs-readest', 'sutra-vs-panels'];
+const reviewed = require('../../content/comparisons.json').reviewed; // the page must show the date the content file declares
 
 for (const width of [390, 1440]) {
   for (const slug of slugs) {
@@ -14,7 +15,7 @@ for (const width of [390, 1440]) {
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://sutra-reader.com/${slug}.html`);
       await expect(page.locator('meta[name=robots]')).not.toHaveAttribute('content', /noindex/);
       await expect(page.locator('main')).toContainText('Questions about this comparison');
-      await expect(page.locator('#sources')).toContainText('2026-11-21');
+      await expect(page.locator('#sources')).toContainText(reviewed);
       const faq = page.locator('#comparison-questions details').first();
       await faq.locator('summary').click();
       await expect(faq).toHaveAttribute('open', '');
