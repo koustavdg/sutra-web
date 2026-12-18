@@ -1,5 +1,5 @@
 {
-  "workerUrl": "",
+  "workerUrl": "https://sutra-packs-upload.koustav-2ad.workers.dev",
   "turnstileSiteKey": "0x4AAAAAAG1dyIINNED-kJlM",
   "repo": "koustavdg/sutra-pronunciation-packs",
   "maxUploadBytes": 262144,
