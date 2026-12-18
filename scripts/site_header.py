@@ -18,6 +18,7 @@ GROUPS = [
         ("help.html", "Help and FAQ", "help.html", False),
         ("compare-readers.html", "Compare readers", "compare-readers.html", False),
         ("drm-free.html", "DRM-free books", "drm-free.html", False),
+        ("https://www.reddit.com/r/SutraApp/", "Community", None, False),
     ]),
     ("Updates", [
         ("changelog.html", "Changelog", "changelog.html", False),

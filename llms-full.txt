@@ -159,4 +159,5 @@ These are selected historical highlights, not a claim of complete feature parity
 - Sutra vs Readest: https://sutra-reader.com/sutra-vs-readest.html
 - Sutra vs Panels: https://sutra-reader.com/sutra-vs-panels.html
 - Newsletter: https://newsletter.sutra-reader.com/
+- Community on Reddit (r/SutraApp): https://www.reddit.com/r/SutraApp/
 - Feedback: https://sutra-reader.com/feedback.html

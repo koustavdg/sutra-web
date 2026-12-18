@@ -61,4 +61,5 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 ## Community and Feedback
 
 - [Sutra Newsletter](https://newsletter.sutra-reader.com/): Development roadmap bulletins and feature announcements.
+- [Sutra community on Reddit](https://www.reddit.com/r/SutraApp/): Developer-run community (r/SutraApp) for questions, tips, release news and discussion with other readers.
 - [Feedback Portal](https://sutra-reader.com/feedback.html): Bug reporting channels and user feature request forms.

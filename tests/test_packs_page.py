@@ -69,13 +69,33 @@ class PacksPageTests(unittest.TestCase):
             home = page.name == "index.html"
             self.assertEqual(any(l.endswith("#pro") for l in links), home, page.name)      # Sutra Pro and Roadmap: home page only
             self.assertEqual(any(l.endswith("#roadmap") for l in links), home, page.name)
-            self.assertEqual(len(links), 15 if home else 13, page.name)                   # 12 or 14 links plus the "Get the app" button
+            self.assertEqual(len(links), 16 if home else 14, page.name)                   # 13 or 15 links plus the "Get the app" button
             self.assertNotIn(">Home<", menu, page.name)
         for name in ("read-aloud.html", "packs.html", "about.html", "iphone-duo.html", "help.html", "changelog.html", "drm-free.html", "feedback.html", "privacy.html"):
             menu = re.search(r'<nav class="ham-menu".*?</nav>', (SITE / name).read_text(encoding="utf-8"), re.S).group(0)
             self.assertEqual(menu.count('aria-current="page"'), 1, name)
         for asset in ("site-header.css", "site-header.js"):
             self.assertTrue((SITE / "assets" / asset).is_file())
+
+
+    def test_reddit_community_is_linked_everywhere_it_should_be(self):
+        import json, re
+        reddit = "https://www.reddit.com/r/SutraApp/"
+        for page in sorted(SITE.glob("*.html")):
+            source = page.read_text(encoding="utf-8")
+            menu = re.search(r'<nav class="ham-menu".*?</nav>', source, re.S).group(0)
+            footer = re.search(r"<footer.*?</footer>", source, re.S).group(0)
+            self.assertIn(f'href="{reddit}"', menu, page.name + " menu")
+            self.assertIn(f'href="{reddit}"', footer, page.name + " footer")
+            for m in re.finditer(r'<a [^>]*href="' + re.escape(reddit) + r'"[^>]*>', source):
+                if 'target="_blank"' in m.group(0):  # new-tab links must not hand over window.opener
+                    self.assertIn('rel="noopener"', m.group(0), page.name)
+        for name in ("help.html", "feedback.html"):
+            self.assertGreaterEqual((SITE / name).read_text(encoding="utf-8").count(reddit), 4 if name == "help.html" else 3, name)
+        org = next(json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (SITE / "index.html").read_text(encoding="utf-8"), re.S) if '"Organization"' in b)
+        self.assertEqual(org["sameAs"], [reddit])
+        for name in ("llms.txt", "llms-full.txt"):
+            self.assertIn(reddit, (SITE / name).read_text(encoding="utf-8"), name)
 
 
 if __name__ == "__main__":
