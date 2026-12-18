@@ -23,4 +23,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: workers/packs
+          # The action's default (3.90.0) silently drops the [[ratelimits]] binding, and the Worker then refuses all uploads.
+          wranglerVersion: '4.176.0'
           command: deploy
