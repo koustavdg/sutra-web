@@ -1,0 +1,28 @@
+{
+ "format": "sutra-pronunciation-pack",
+ "version": 1,
+ "title": "My fixes",
+ "entries": [
+  {
+   "word": "Gazeka",
+   "respelling": "guh-ZEE-kuh",
+   "scope": "global"
+  },
+  {
+   "word": "Khazad-dûm",
+   "respelling": "KAH-zad-doom",
+   "scope": "global"
+  },
+  {
+   "word": "Ripton",
+   "respelling": "RIP-tun",
+   "scope": "author",
+   "author": "Wodehouse, P. G."
+  },
+  {
+   "word": "O’Brien",
+   "respelling": "oh-BRY-en",
+   "scope": "global"
+  }
+ ]
+}

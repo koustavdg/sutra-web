@@ -1,0 +1,41 @@
+# kind	input	key
+word	Daenerys	daenerys
+word	  DAENERYS  	daenerys
+word	Daenerys’s	daenerys
+word	O’Brien	o'brien
+word	Jean-Luc	jean-luc
+word	Éowyn	éowyn
+word	"Gazeka,"	gazeka
+word	Mr. Smith	
+word	A B	
+word	Khazad-dûm	khazad-dûm
+word	KHAZAD‑DÛM	khazad-dûm
+word	-Khazad-dum-	khazad-dum
+word	a--b	
+word	x-	x
+word	Anglo-Saxon	anglo-saxon
+word	O'Brien's	o'brien
+word	D'Artagnan	d'artagnan
+word	o''b	
+word	a-'b	
+word	rock'n'roll	rock'n'roll
+author	J.R.R. Tolkien	j r r tolkien
+author	Tolkien, J.R.R.	j r r tolkien
+author	J. R. R. Tolkien	j r r tolkien
+author	j.r.r. tolkien	j r r tolkien
+author	Martin, George R. R.	george r r martin
+author	George R. R. Martin	george r r martin
+author	Brontë, Charlotte	charlotte bronte
+author	Charlotte Bronte	charlotte bronte
+author	O’Brian, Patrick	patrick o'brian
+author	Patrick O'Brian	patrick o'brian
+author	  Le Guin ,  Ursula K. 	ursula k le guin
+author	Wodehouse	wodehouse
+series	The Lord of the Rings	lord of the rings
+series	Lord of the Rings	lord of the rings
+series	the lord of the rings!	lord of the rings
+series	A Song of Ice and Fire	song of ice and fire
+series	Earthsea	earthsea
+series	Harry Potter, Book 1	harry potter book 1
+series	L'Assommoir	lassommoir
+series	  An   Unfinished Tale 	unfinished tale

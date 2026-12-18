@@ -1,0 +1,69 @@
+{
+ "empty.sutrapack": {
+  "entries": [],
+  "ok": true,
+  "skipped": [],
+  "title": "Empty"
+ },
+ "global-and-author.sutrapack": {
+  "entries": [
+   {
+    "phonemes": "ɡəzˈikə",
+    "respelling": "guh-ZEE-kuh",
+    "scope": "global",
+    "word": "Gazeka",
+    "wordKey": "gazeka"
+   },
+   {
+    "phonemes": "kˈɑzæddum",
+    "respelling": "KAH-zad-doom",
+    "scope": "global",
+    "word": "Khazad-dûm",
+    "wordKey": "khazad-dûm"
+   },
+   {
+    "author": "Wodehouse, P. G.",
+    "phonemes": "ɹˈɪptᵊn",
+    "respelling": "RIP-tun",
+    "scope": "author",
+    "word": "Ripton",
+    "wordKey": "ripton"
+   },
+   {
+    "phonemes": "Oˈbɹjɛn",
+    "respelling": "oh-BRY-en",
+    "scope": "global",
+    "word": "O’Brien",
+    "wordKey": "o'brien"
+   }
+  ],
+  "ok": true,
+  "skipped": [],
+  "title": "My fixes"
+ },
+ "series.sutrapack": {
+  "entries": [
+   {
+    "author": "Ursula K. Le Guin",
+    "phonemes": "ɡˈɛd",
+    "respelling": "GED",
+    "scope": "series",
+    "series": "The Earthsea Cycle",
+    "word": "Ged",
+    "wordKey": "ged"
+   },
+   {
+    "author": "Le Guin, Ursula K.",
+    "phonemes": "ˈɑsskɪl",
+    "respelling": "OSS-kil",
+    "scope": "series",
+    "series": "The Earthsea Cycle",
+    "word": "Osskil",
+    "wordKey": "osskil"
+   }
+  ],
+  "ok": true,
+  "skipped": [],
+  "title": "Earthsea names"
+ }
+}

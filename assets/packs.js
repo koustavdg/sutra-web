@@ -1,0 +1,208 @@
+// Community Pronunciation Packs page: browse, download, check and share .sutrapack files.
+// All text from files and the catalog is inserted with textContent (never innerHTML).
+import { validatePack, summarize, ERRORS, sha256Hex } from "./packs-validate.js";
+
+const cfg = JSON.parse(document.getElementById("packs-config").textContent);
+const $ = (id) => document.getElementById(id);
+const RAW = `https://raw.githubusercontent.com/${cfg.repo}/main/`;
+const worker = (cfg.workerUrl || "").replace(/\/$/, "");
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const dateFmt = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
+const SCOPE_LABEL = { global: "Every book", author: "Author", series: "Series" };
+
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) { if (v === false || v == null) continue; k === "class" ? (el.className = v) : el.setAttribute(k, v === true ? "" : v); }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const plural = (n, one, many) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+const fileName = (title) => (String(title).normalize("NFKD").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").slice(0, 60) || "pronunciation-pack") + ".sutrapack";
+
+// ---------------------------------------------------------------- catalog
+const arr = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
+const validEntry = (p) => p && typeof p === "object" && UUID.test(p.id) && typeof p.title === "string" && Number.isInteger(p.entryCount)
+  && arr(p.authors) && arr(p.series) && arr(p.sampleWords) && typeof p.downloadUrl === "string"
+  && p.downloadUrl === `${RAW}packs/${p.id}.sutrapack` && p.scopes && typeof p.scopes === "object";
+let packs = [];
+const fresh = new Set(); // packs this visitor just published: kept in the list even if a cached catalog lags
+const state = { q: "", scope: "", sort: "new" };
+
+async function loadCatalog() {
+  for (const url of [worker && `${worker}/catalog`, `${RAW}catalog.json`].filter(Boolean)) {
+    try {
+      const r = await fetch(url, { cache: "no-cache" });
+      const c = r.ok ? await r.json() : null;
+      if (c && c.version === 1 && Array.isArray(c.packs)) return c.packs.filter(validEntry);
+    } catch { /* try the next source */ }
+  }
+  throw new Error("catalog unavailable");
+}
+
+function byline(p) {
+  const bits = [];
+  if (p.authors.length) bits.push(p.authors.length > 2 ? `${p.authors.slice(0, 2).join(", ")} and ${p.authors.length - 2} more` : p.authors.join(" and "));
+  if (p.series.length) bits.push(`Series: ${p.series.slice(0, 2).join(", ")}${p.series.length > 2 ? ` and ${p.series.length - 2} more` : ""}`);
+  return bits.join(" · ") || "Names for every book";
+}
+const scopeSummary = (p) => [["author", "author"], ["series", "series"], ["global", "every-book"]]
+  .filter(([k]) => p.scopes[k]).map(([k, l]) => `${p.scopes[k]} ${l}`).join(", ");
+const haystack = (p) => [p.title, ...p.authors, ...p.series, p.contributor || "", ...p.sampleWords].join(" ").toLowerCase();
+
+function card(p) {
+  const status = h("p", { class: "by", role: "status", "aria-live": "polite" });
+  const dl = h("button", { class: "button", type: "button" }, "Download .sutrapack");
+  dl.addEventListener("click", () => download(p, dl, status));
+  const toggle = h("button", { class: "button secondary", type: "button", "aria-expanded": "false" }, "Details");
+  const panel = h("div", { class: "details", hidden: true, id: `d-${p.id}` });
+  toggle.setAttribute("aria-controls", panel.id);
+  toggle.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); });
+  const report = `https://github.com/${cfg.repo}/issues/new?title=${encodeURIComponent("Report pack " + p.id)}&body=${encodeURIComponent("Pack ID: " + p.id + "\nWhat is wrong with it?\n")}`;
+  panel.append(
+    h("dl", {},
+      h("dt", {}, "Scope"), h("dd", {}, scopeSummary(p) || "none"),
+      h("dt", {}, "Compatibility"), h("dd", {}, "Sutra for iOS 2.7.0 and Android 1.5.0 or later"),
+      h("dt", {}, "File"), h("dd", {}, `${(p.fileSize / 1024).toFixed(1)} KB`),
+      p.contributor ? [h("dt", {}, "Credit"), h("dd", {}, p.contributor)] : null,
+      h("dt", {}, "Pack ID"), h("dd", {}, p.id)),
+    h("p", {}, "Example words:"),
+    h("ul", { class: "words" }, p.sampleWords.map((w) => h("li", {}, w))),
+    h("p", {}, "Community pack, not checked for pronunciation accuracy. ", h("a", { href: report, rel: "noopener" }, "Report this pack")));
+  return h("li", { class: "card" + (fresh.has(p.id) ? " fresh" : ""), id: `pack-${p.id}`, tabindex: "-1" },
+    h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
+    h("h3", {}, p.title), h("p", { class: "by" }, byline(p)),
+    h("ul", { class: "meta" }, h("li", {}, plural(p.entryCount, "entry", "entries")), h("li", {}, `Updated ${dateFmt.format(new Date(p.updatedAt || p.submittedAt))}`)),
+    h("div", { class: "links" }, dl, toggle), status, panel);
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  const list = packs.filter((p) => (!state.scope || p.scopes[state.scope]) && (!q || haystack(p).includes(q)))
+    .sort((a, b) => state.sort === "title" ? a.title.localeCompare(b.title) : state.sort === "size" ? b.entryCount - a.entryCount : String(b.submittedAt).localeCompare(String(a.submittedAt)));
+  $("grid").replaceChildren(...list.map(card));
+  const box = $("catalog-state"); box.replaceChildren();
+  if (!packs.length) box.append(h("div", { class: "notice" }, h("h3", {}, "No packs yet"), h("p", {}, "Be the first to share one. Export your pronunciations from Sutra and add them below.")));
+  else if (!list.length) box.append(h("div", { class: "notice" }, h("h3", {}, "No packs match"), h("p", {}, "Try a different spelling, or clear the search. Missing a favourite author? Share a pack of your own.")));
+  $("count").textContent = packs.length ? `${plural(list.length, "pack", "packs")}${list.length === packs.length ? "" : ` of ${packs.length}`}` : "";
+}
+
+async function download(p, button, status) {
+  button.disabled = true; status.replaceChildren("Downloading…");
+  try {
+    const r = await fetch(p.downloadUrl);
+    if (!r.ok) throw new Error("http");
+    const buf = await r.arrayBuffer();
+    if (p.sha256 && await sha256Hex(buf) !== p.sha256) throw new Error("integrity");
+    const url = URL.createObjectURL(new Blob([buf], { type: "application/octet-stream" }));
+    const a = h("a", { href: url, download: fileName(p.title) });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    status.replaceChildren(`Saved as ${fileName(p.title)}. Next: open Sutra › Settings › Read Aloud › Pronunciation Packs › Import a pack.`);
+  } catch (e) {
+    status.replaceChildren(e.message === "integrity" ? "The file did not match its checksum, so it was not saved. Please try again later."
+      : ["Download failed. Check your connection and try again, or ", h("a", { href: p.downloadUrl, rel: "noopener" }, "open the file directly"), "."]);
+  } finally { button.disabled = false; }
+}
+
+async function init() {
+  $("grid").replaceChildren(...[1, 2, 3].map(() => h("li", { class: "skeleton", "aria-hidden": "true" })));
+  $("count").textContent = "Loading packs…";
+  try { packs = await loadCatalog(); render(); }
+  catch {
+    $("grid").replaceChildren(); $("count").textContent = "";
+    const retry = h("button", { class: "button", type: "button" }, "Try again"); retry.addEventListener("click", init);
+    $("catalog-state").replaceChildren(h("div", { class: "notice error" }, h("h3", {}, "The pack list is unavailable"), h("p", {}, "We could not reach the library just now. Your connection may be offline, or GitHub may be busy."), retry));
+  }
+}
+$("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+$("scope").addEventListener("change", (e) => { state.scope = e.target.value; render(); });
+$("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+$("filters-toggle").addEventListener("click", (e) => { const open = $("toolbar").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(open)); });
+
+// ---------------------------------------------------------------- sharing
+const uploadsOn = Boolean(worker);
+let current = null, token = "", widget = null, busy = false;
+const fmtScope = (e) => e.scope === "global" ? SCOPE_LABEL.global : e.scope === "author" ? `Author: ${e.author}` : `Series: ${e.series} (${e.author})`;
+
+function sync() { $("publish").disabled = !(uploadsOn && current && $("consent").checked && token && !busy); }
+function note(kind, title, ...body) { return h("div", { class: "notice " + kind }, h("h3", {}, title), ...body.map((b) => (b && b.nodeType ? b : h("p", {}, b)))); }
+
+function loadTurnstile() {
+  if (!uploadsOn || widget !== null) return;
+  const mount = () => { widget = window.turnstile.render("#ts-widget", { sitekey: cfg.turnstileSiteKey, callback: (t) => { token = t; sync(); },
+    "expired-callback": () => { token = ""; sync(); }, "error-callback": () => { token = ""; sync(); $("publish-status").textContent = "The human check could not load. Reload the page and try again."; } }); };
+  if (window.turnstile) return mount();
+  const s = h("script", { src: "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit", async: true });
+  s.addEventListener("load", mount); document.head.append(s);
+}
+
+function clearFile() {
+  current = null; $("preview").hidden = true; $("preview-rows").replaceChildren(); $("file-status").replaceChildren(); sync();
+}
+
+async function handleFile(file) {
+  clearFile(); $("share-result").replaceChildren();
+  if (!file) return;
+  const fail = (msg) => { $("file-status").replaceChildren(note("error", "This file can't be shared", msg)); };
+  if (!/\.(sutrapack|json)$/i.test(file.name)) return fail("Choose a .sutrapack file exported from Sutra.");
+  if (file.size > cfg.maxUploadBytes) return fail(`This file is ${(file.size / 1024).toFixed(0)} KB. The limit is ${cfg.maxUploadBytes / 1024} KB.`);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const result = validatePack(bytes, { maxBytes: cfg.maxUploadBytes });
+  if (!result.ok) return fail(ERRORS[result.code] || "This is not a valid Sutra pronunciation pack.");
+  if (!result.entries.length) return fail(ERRORS.empty);
+  const s = summarize(result);
+  current = { bytes, result, summary: s };
+  const bits = [plural(s.entryCount, "entry", "entries"), `${(bytes.length / 1024).toFixed(1)} KB`];
+  if (s.authors.length) bits.push(`Author: ${s.authors.slice(0, 3).join(", ")}${s.authors.length > 3 ? "…" : ""}`);
+  if (s.series.length) bits.push(`Series: ${s.series.slice(0, 3).join(", ")}${s.series.length > 3 ? "…" : ""}`);
+  $("preview-summary").replaceChildren(h("h3", {}, s.title), h("p", {}, bits.join(" · ")), h("p", {}, `From ${file.name}. Checked on your device: this looks like a valid Sutra pack.`));
+  $("preview-rows").replaceChildren(...result.entries.slice(0, 10).map((e) => h("tr", {}, h("td", {}, e.word), h("td", {}, e.respelling), h("td", {}, fmtScope(e)))));
+  if (result.entries.length > 10) $("preview-rows").append(h("tr", {}, h("td", { colspan: "3" }, `…and ${plural(result.entries.length - 10, "more entry", "more entries")}`)));
+  $("preview").hidden = false;
+  if (!uploadsOn) $("publish-status").textContent = "Sharing opens soon. Your file is valid and nothing has been uploaded.";
+  loadTurnstile(); sync();
+}
+
+$("pick").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", (e) => handleFile(e.target.files[0]));
+for (const t of ["dragenter", "dragover"]) $("drop").addEventListener(t, (e) => { e.preventDefault(); $("drop").classList.add("over"); });
+for (const t of ["dragleave", "drop"]) $("drop").addEventListener(t, (e) => { e.preventDefault(); $("drop").classList.remove("over"); });
+$("drop").addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
+$("consent").addEventListener("change", sync);
+
+$("submit-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if ($("publish").disabled) return;
+  busy = true; sync(); $("publish-status").textContent = "Publishing…";
+  const resetCheck = () => { token = ""; if (widget !== null && window.turnstile) window.turnstile.reset(widget); };
+  try {
+    const fd = new FormData();
+    fd.set("file", new Blob([current.bytes], { type: "application/octet-stream" }), fileName(current.summary.title));
+    fd.set("turnstileToken", token); fd.set("consent", "true"); fd.set("displayName", $("display").value.trim());
+    const r = await fetch(`${worker}/submit`, { method: "POST", body: fd });
+    const j = await r.json().catch(() => ({}));
+    resetCheck();
+    if (r.status === 201 && validEntry(j.entry)) return published(j.entry);
+    $("publish-status").replaceChildren();
+    const existing = j.error === "duplicatePack" && validEntry(j.existing) ? j.existing : null;
+    if (existing && !packs.some((p) => p.id === existing.id)) { packs.unshift(existing); render(); }
+    $("share-result").replaceChildren(note("error", "Not published", j.message || "Something went wrong. Nothing was published; please try again.",
+      existing ? h("p", {}, h("a", { href: `#pack-${existing.id}` }, "See the existing pack")) : null));
+  } catch {
+    resetCheck();
+    $("publish-status").replaceChildren();
+    $("share-result").replaceChildren(note("error", "Not published", "We could not reach the sharing service. Check your connection and try again. Nothing was published."));
+  } finally { busy = false; sync(); $("share-result").focus(); }
+});
+
+function published(entry) {
+  packs = [entry, ...packs.filter((p) => p.id !== entry.id)]; fresh.add(entry.id);
+  state.q = ""; state.scope = ""; $("q").value = ""; $("scope").value = ""; render();
+  clearFile(); $("file").value = ""; $("consent").checked = false; $("publish-status").replaceChildren();
+  $("share-result").replaceChildren(note("ok", "Published. Thank you!",
+    `"${entry.title}" is now in the library with ${plural(entry.entryCount, "entry", "entries")}. The download works right away; the list can take up to a minute to show it to other people.`,
+    h("p", {}, h("a", { class: "button", href: `#pack-${entry.id}` }, "See it in the list"))));
+  $("share-result").focus();
+}
+
+if (!uploadsOn) $("share-result").replaceChildren(note("", "Sharing opens soon", "You can already choose a file to check it on your device. Uploading will be switched on shortly."));
+init();
