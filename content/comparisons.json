@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-18",
+  "reviewed": "2026-12-20",
   "status": "Prepared for publication; pending owner review",
   "internal_evidence_record": "docs/marketing/comparison-evidence/README.md",
   "pages": [
@@ -65,18 +65,19 @@
       ],
       "columns": ["Decision point", "Sutra", "Readest"],
       "rows": [
-        ["Free reading and paid options", "EPUB/PDF free; Pro ${{product.pro_price_usd}} US once per platform", "Free plan; Plus $4.99/month and Pro $9.99/month; one-time customization pack $19.99 [R1]"],
+        ["Free reading and paid options", "EPUB/PDF free; Pro ${{product.pro_price_usd}} US once per platform", "Free plan (500 MB cloud sync, 3 devices); Plus $4.99/month; Pro $9.99/month; one-time Full Customization $19.99 [R1]"],
         ["Buying across platforms", "Apple and Google purchases are separate", "Paid benefits follow the Readest account [R1]"],
-        ["Where you read", "iPhone, iPad and Android", "Mobile, desktop and web [R1]"],
+        ["Where you read", "iPhone, iPad and Android", "iOS, Android, Windows, macOS, Linux and the web [R1]"],
         ["Library access", "Supported server integrations, WebDAV and OPDS", "OPDS catalogs and Calibre plugin [R3]"],
         ["Comic page streaming", "Supported Kavita/Komga endpoints with Pro", "OPDS-PSE streaming documented; compatible catalog required [R3]"],
-        ["Sync", "iCloud on iOS; Android export; native Kavita/Komga progress. Cross-platform progress, highlights and notes sync in development", "Cloud library/progress/annotation sync and paid third-party cloud options [R1]"],
+        ["Sync", "iCloud on iOS; Android export; native Kavita/Komga progress. Cross-platform progress, highlights and notes sync in development", "Built-in cloud sync (Free plan: 500 MB, 3 devices). Syncing through your own WebDAV, Google Drive, OneDrive, iCloud Drive or S3 storage needs Plus, Pro or the one-time Full Customization [R1]"],
         ["Read Aloud", "Free on-device Kokoro voices for English EPUB on iOS and Android; DRM-free MOBI needs Pro", "AI read aloud on the free plan; paid plans add unlimited hours and premium voices [R1]"],
+        ["Source code", "Not open source; bug reports and feature requests are tracked publicly on GitHub", "Open source under AGPL-3.0 [R1]"],
         ["Pronunciation workflow", "Series, author, book and all-books fixes, with shareable packs and a free community pack library", "TTS-only replacement rules with selection, book or library scope [R2]"]
       ],
       "table_note": "Readest does not require a subscription for ordinary reading. A one-time Readest pack does not include all subscription services. Prices and entitlements should be checked for your storefront and needs. Sources checked November 21, 2026.",
       "choose_title": "When Readest may fit you better",
-      "choose": "Readest is worth considering if you want desktop and browser reading, translation, or a cloud library with highlights and notes across platforms. Sutra is developing cross-platform highlights and notes sync alongside reading-progress sync through KOSync. These capabilities are not yet released. Choose based on the features available today, rather than future plans.",
+      "choose": "Readest is worth considering if you want desktop and browser reading, translation, an open-source app, or a cloud library with highlights and notes across platforms. Sutra is developing cross-platform highlights and notes sync alongside reading-progress sync through KOSync. These capabilities are not yet released. Choose based on the features available today, rather than future plans.",
       "caveat": "Sutra does not currently support CBR or DRM-protected books. CBR/RAR support is in active development. Komga remains Pro until the planned free-access change ships. We have not run a hands-on comparison of both apps with the same library.",
       "proof_title": "See what guided comics look like in Sutra",
       "proof": "This Sutra demonstration shows panel-by-panel reading. For a personal-server setup, follow the Kavita, Komga or Calibre guide linked below.",
@@ -122,7 +123,7 @@
     }
   ],
   "sources": {
-    "R1": ["Readest pricing and paid benefits", "https://readest.com/pricing"],
+    "R1": ["Readest pricing, plan limits and FAQ", "https://readest.com/pricing"],
     "R2": ["Readest advanced settings: telemetry and Proofread rules (find-and-replace, including for read aloud)", "https://www.readest.com/docs/advanced"],
     "R3": ["Readest library and OPDS documentation", "https://readest.com/docs/library"],
     "R4": ["Readest project and supported platforms/formats", "https://github.com/readest/readest"],
