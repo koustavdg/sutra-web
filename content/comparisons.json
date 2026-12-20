@@ -31,7 +31,7 @@
         ["Published reading focus", "Text ebooks plus custom panel-by-panel comic reading", "Broad-format ebook reader [R4]", "Comic-focused, including guided navigation [P1]"],
         ["Mobile platforms", "iOS and Android", "iOS and Android, plus desktop/web [R1]", "iPhone, iPad and Mac [P1]"],
         ["Your own catalogs", "Named server integrations plus compatible OPDS; capabilities vary", "OPDS, Calibre plugin and documented OPDS-PSE streaming [R3]", "OPDS libraries [P1]"],
-        ["Read aloud", "Free on-device Kokoro voices for English EPUB; DRM-free MOBI with Pro; no account", "AI read aloud on the free plan; paid plans add unlimited hours and premium voices [R1]", "Not listed in its App Store description [P1]"],
+        ["Read aloud", "Free on-device Kokoro voices for English EPUB; DRM-free MOBI with Pro; no account", "Edge cloud voices by default (the current sentence goes to Microsoft); on-device system voices on iOS, Android and Linux; premium Readest Voice needs Plus or Pro [R5]", "Not listed in its App Store description [P1]"],
         ["Fixing mispronounced names", "Fixes for a series, author, book or all books, plus shareable and community pronunciation packs", "Proofread rules: find-and-replace patterns that can change what is spoken [R2]", "Not listed in its App Store description [P1]"],
         ["App analytics", "None", "Optional aggregated telemetry, off by default on new installs [R2]", "May collect analytics data, per developer's disclosure [P1]"],
         ["Important trade-off", "CBR/RAR comics in development, not yet supported; no native desktop release claimed", "Useful when desktop/web and broader cloud sync matter [R1]", "Useful for an Apple-focused comic collection, including CBR [P1]"]
@@ -42,7 +42,7 @@
       "caveat": "Current Komga connections still require Pro. Free Komga access is planned; full CBZ, future CBR and DRM-free MOBI remain Pro. General OPDS support means catalog access, not automatic streaming or server progress sync.",
       "proof_title": "One panel at a time, on your phone",
       "proof": "See Sutra's guided comic reader using the existing panel-reading demonstration. This shows Sutra's workflow; it is not a side-by-side accuracy test against another app.",
-      "sources": ["R1", "R2", "R3", "R4", "P1"]
+      "sources": ["R1", "R2", "R3", "R4", "R5", "P1"]
     },
     {
       "slug": "sutra-vs-readest",
@@ -61,6 +61,7 @@
         ["Start large comics without the full download", "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission. Readest also documents streaming for compatible OPDS-PSE catalogs [R3]; streaming is not exclusive to Sutra."],
         ["A comic reader built for small screens", "Sutra's custom panel detection lets you navigate comics one panel at a time. Lanczos-3 image resampling is available on both platforms. No comparative panel-detection or rendering benchmark is claimed."],
         ["Connect your personal collection", "Use Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV and compatible OPDS catalogs. A compatible OPDS feed from Grimmory or Booklore is catalog access; sync depends on separate capabilities."],
+        ["Read aloud that stays on your device", "Sutra generates speech on your phone with Kokoro voices, so book text is not sent to a server. Readest's default Edge TTS voices are synthesized in Microsoft's cloud, and Readest Voice runs on Readest's servers [R5]. Readest also offers on-device system voices on iOS, Android and Linux, and can use your own speech service."],
         ["No app analytics", "Sutra adds no analytics or tracking and does not share personal information. Readest documents optional anonymous aggregated telemetry, off by default for new installs [R2]."]
       ],
       "columns": ["Decision point", "Sutra", "Readest"],
@@ -73,6 +74,7 @@
         ["Sync", "iCloud on iOS; Android export; native Kavita/Komga progress. Cross-platform progress, highlights and notes sync in development", "Built-in cloud sync (Free plan: 500 MB, 3 devices). Syncing through your own WebDAV, Google Drive, OneDrive, iCloud Drive or S3 storage needs Plus, Pro or the one-time Full Customization [R1]"],
         ["Read Aloud", "Free on-device Kokoro voices for English EPUB on iOS and Android; DRM-free MOBI needs Pro", "AI read aloud on the free plan; paid plans add unlimited hours and premium voices [R1]"],
         ["Source code", "Not open source; bug reports and feature requests are tracked publicly on GitHub", "Open source under AGPL-3.0 [R1]"],
+        ["Where read-aloud voices run", "On your device (Kokoro). Book text is not sent to a server; the only network request is the voice download", "Default Edge TTS voices run in Microsoft's cloud and send the current sentence to Microsoft; Readest Voice (Plus/Pro) is synthesized on Readest's servers; system voices run on-device on iOS, Android and Linux [R5]"],
         ["Pronunciation workflow", "Series, author, book and all-books fixes, with shareable packs and a free community pack library", "TTS-only replacement rules with selection, book or library scope [R2]"]
       ],
       "table_note": "Readest does not require a subscription for ordinary reading. A one-time Readest pack does not include all subscription services. Prices and entitlements should be checked for your storefront and needs. Sources checked November 21, 2026.",
@@ -81,7 +83,7 @@
       "caveat": "Sutra does not currently support CBR or DRM-protected books. CBR/RAR support is in active development. Komga remains Pro until the planned free-access change ships. We have not run a hands-on comparison of both apps with the same library.",
       "proof_title": "See what guided comics look like in Sutra",
       "proof": "This Sutra demonstration shows panel-by-panel reading. For a personal-server setup, follow the Kavita, Komga or Calibre guide linked below.",
-      "sources": ["R1", "R2", "R3", "R4"]
+      "sources": ["R1", "R2", "R3", "R4", "R5"]
     },
     {
       "slug": "sutra-vs-panels",
@@ -127,6 +129,7 @@
     "R2": ["Readest advanced settings: telemetry and Proofread rules (find-and-replace, including for read aloud)", "https://www.readest.com/docs/advanced"],
     "R3": ["Readest library and OPDS documentation", "https://readest.com/docs/library"],
     "R4": ["Readest project and supported platforms/formats", "https://github.com/readest/readest"],
+    "R5": ["Readest read aloud documentation: voice engines, where they run, plans", "https://www.readest.com/docs/read-aloud"],
     "P1": ["Panels US App Store: features, prices and privacy disclosure", "https://apps.apple.com/us/app/panels-comic-reader/id1236567663"]
   }
 }
