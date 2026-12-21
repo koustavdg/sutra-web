@@ -1,0 +1,85 @@
+{
+ "slug": "private-reader",
+ "link_name": "Private reader",
+ "eyebrow": "Privacy",
+ "title": "Ebook & Comic Reader With No Tracking | Sutra",
+ "description": "Sutra has no app analytics or tracking on iPhone and Android. See what is and is not claimed, and what data your own servers and stores handle.",
+ "h1": "An ebook and comic reader with no analytics or tracking",
+ "intro": "Sutra has no app analytics or tracking on iOS and Android. That is not a claim of zero network traffic: the servers and catalogs you connect, the app stores and Apple's iCloud on iOS exchange the data they need to work. Read the privacy policy for the full details.",
+ "benefits": [
+  "No analytics or tracking in the app.",
+  "Read Aloud runs on your device with no account and no cloud text-to-speech service.",
+  "Local files and downloaded books are readable offline.",
+  "Self-hosted connections exchange the information that catalog access and supported sync need."
+ ],
+ "compatibility": [
+  [
+   "No app analytics or tracking",
+   "iOS · All tiers",
+   "Android · All tiers"
+  ],
+  [
+   "Read Aloud",
+   "On-device, no account",
+   "On-device, no account"
+  ],
+  [
+   "Reading sync through iCloud",
+   "iOS · Optional",
+   "Not supported"
+  ],
+  [
+   "Manual data export",
+   "Not applicable",
+   "Android · Free"
+  ]
+ ],
+ "steps": [
+  "Read the privacy policy at sutra-reader.com/privacy.html.",
+  "Choose where your books live: local files, a self-hosted server you run, or a built-in online catalog.",
+  "Turn on iCloud sync on iOS only if you want reading position, bookmarks and highlights across your Apple devices.",
+  "On Android, use data export for manual portability."
+ ],
+ "limitations": [
+  "No analytics is not the same as no network traffic. Connected servers, online catalogs and store services exchange data.",
+  "Built-in online catalogs use external services.",
+  "iOS iCloud features use Apple's iCloud. Android does not support iCloud sync.",
+  "This page describes the app, not the website or third-party vendors."
+ ],
+ "faq": [
+  {
+   "q": "Which ebook reader apps have no analytics or tracking?",
+   "a": "Sutra has no app analytics or tracking on iOS and Android. This is not a claim of zero network traffic, because connected servers, catalogs and store services exchange data."
+  },
+  {
+   "q": "Does Sutra send my books to a server?",
+   "a": "Read Aloud generates speech on your device and does not send book text to a narration service. Your own connected servers exchange the information needed for catalog access and supported sync."
+  },
+  {
+   "q": "Does Sutra need an account?",
+   "a": "Read Aloud needs no account. For connected libraries you use the credentials of your own server."
+  },
+  {
+   "q": "Does Sutra sync across devices?",
+   "a": "On iOS, iCloud can sync reading position, bookmarks and highlights. Android has no iCloud sync and offers manual data export."
+  }
+ ],
+ "image": "assets/optimized/ios-library.webp",
+ "image_alt": "Sutra's iPhone library showing Project Gutenberg books",
+ "help_url": "help.html",
+ "related": [
+  "offline-tts-reader",
+  "opds-reader"
+ ],
+ "claim_ids": [
+  "privacy-ios",
+  "privacy-android",
+  "icloud-ios",
+  "icloud-android",
+  "export-android",
+  "read-aloud-ios",
+  "read-aloud-android",
+  "offline-ios",
+  "offline-android"
+ ]
+}

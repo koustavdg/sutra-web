@@ -51,6 +51,9 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 - [OPDS Reader Reference](https://sutra-reader.com/opds-reader.html): Generic feed formats, basic authentication, and download-to-device rules.
 - [Free Offline Text to Speech EPUB Reader](https://sutra-reader.com/offline-tts-reader.html): Read Aloud with on-device Kokoro voices, six voices, no account, English EPUB.
 - [E-Ink Reader for Android](https://sutra-reader.com/eink-reader.html): Sutra's dedicated Android e-ink display mode and confirmed limits.
+- [Read DRM-Free MOBI Files](https://sutra-reader.com/mobi-reader.html): DRM-free MOBI reading on iOS and Android requires Sutra Pro; limits and setup.
+- [Synology and WebDAV Setup](https://sutra-reader.com/webdav-reader.html): Read-only WebDAV access, HTTPS by default, Synology port notes.
+- [No Analytics or Tracking](https://sutra-reader.com/private-reader.html): What the no-analytics claim covers and what it does not.
 - [Calibre Family Reader Setup](https://sutra-reader.com/calibre-reader.html): Launching local Content Servers, authenticating reverse proxies, and allowing OPDS routes.
 - [DRM-Free Ebook Sources](https://sutra-reader.com/drm-free.html): Hand-picked index of legal, independent digital book publishers and storefronts.
 

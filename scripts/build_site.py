@@ -157,8 +157,8 @@ def main() -> None:
         if data["slug"] != path.stem:
             raise ValueError(f"Landing slug must match filename: {path}")
         page_data[data["slug"]] = data
-    if set(page_data) != {"kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader"}:
-        raise ValueError("Exactly the seven planned integration pages must be present")
+    if set(page_data) != {"kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader", "mobi-reader", "webdav-reader", "private-reader"}:
+        raise ValueError("Exactly the ten planned integration pages must be present")
     for data in page_data.values():
         (OUT / f'{data["slug"]}.html').write_text(render_page(data, template, page_data), encoding="utf-8")
 
