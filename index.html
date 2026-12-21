@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sutra — DRM-Free eBook &amp; Comic Reader</title>
+<title>Sutra: DRM-Free eBook &amp; Comic Reader for iPhone &amp; Android</title>
 <meta name="description" content="Read your DRM-free EPUB, PDF, CBZ and MOBI files with Sutra on iOS and Android. Connect Kavita, Komga, Calibre, WebDAV and supported OPDS catalogs.">
 <link rel="canonical" href="https://sutra-reader.com/">
 <link rel="llms-index" type="text/markdown" href="https://sutra-reader.com/llms.txt">
 <link rel="llms-full" type="text/markdown" href="https://sutra-reader.com/llms-full.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sutra">
-<meta property="og:title" content="Sutra — DRM-Free eBook &amp; Comic Reader">
+<meta property="og:title" content="Sutra: DRM-Free eBook &amp; Comic Reader for iPhone &amp; Android">
 <meta property="og:description" content="Read your DRM-free books and comics on iOS and Android, with self-hosted library connections and panel-by-panel reading.">
 <meta property="og:url" content="https://sutra-reader.com/">
+<meta property="article:modified_time" content="{{product.release_verified_at}}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -22,6 +23,8 @@
   "name": "Sutra — eBook & Comic Reader",
   "url": "https://sutra-reader.com/",
   "applicationCategory": "BooksApplication",
+  "isAccessibleForFree": true,
+  "dateModified": "{{product.release_verified_at}}",
   "publisher": { "@id": "https://sutra-reader.com/#organization" },
   "operatingSystem": ["iOS", "iPadOS", "Android"],
   "image": "https://sutra-reader.com/assets/app-icon.png",
@@ -43,7 +46,64 @@
   "url": "https://sutra-reader.com/",
   "logo": "https://sutra-reader.com/assets/app-icon.png",
   "description": "Sutra is a reader for DRM-free books and comics on iOS and Android.",
-  "sameAs": ["https://www.reddit.com/r/SutraApp/"]
+  "founder": { "@type": "Person", "name": "Koustav Dasgupta", "sameAs": ["https://github.com/koustavdg"], "jobTitle": "Independent developer", "address": { "@type": "PostalAddress", "addressCountry": "CA" } },
+  "sameAs": ["{{ios_store}}", "{{android_store}}", "https://alternativeto.net/software/sutra--opds-ebook-reader/about/", "https://www.reddit.com/r/SutraApp/"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Sutra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sutra is a reader for DRM-free books and comics on iOS and Android. It reads EPUB, PDF, CBZ and MOBI files and connects to Kavita, Komga, Calibre, WebDAV and supported OPDS catalogs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Sutra free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sutra is a free download, and EPUB and PDF reading are free. Sutra Pro is a one-time purchase on each platform (${{pro_price_usd}} USD in the US) that adds full CBZ reading, DRM-free MOBI reading and Komga access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Sutra open DRM-protected books?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sutra reads DRM-free files only, so books locked to a retailer's app or device will not open."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which servers and libraries can I connect to Sutra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sutra connects to supported Kavita, Komga, Calibre and Calibre-Web, WebDAV and OPDS libraries. Komga access requires Sutra Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Sutra read comics and manga panel by panel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Panel Mode and right-to-left manga reading work on supported content. Full CBZ reading requires Sutra Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Read Aloud in Sutra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read Aloud reads your books out loud using an on-device Kokoro voice, so it works without a cloud text-to-speech service."
+      }
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -538,6 +598,16 @@
     .foot-bottom{ flex-direction:column; align-items:flex-start; }
   }
   @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+  .foot-maker{ text-align:center; margin:10px 0 0; font-size:14px; opacity:.85; }
+  .foot-maker a{ color:inherit; text-decoration:underline; }
+  .facts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .facts div{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; }
+  .facts dt{ font-family:'Spectral',serif; font-size:20px; font-weight:600; color:var(--ink); }
+  .facts dd{ margin-top:6px; color:var(--ink-soft); }
+  .faq-list{ max-width:760px; display:grid; gap:10px; }
+  .faq-item{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; }
+  .faq-item summary{ cursor:pointer; font-weight:600; color:var(--ink); }
+  .faq-item p{ margin-top:10px; color:var(--ink-soft); }
 </style>
 <script>
 (function(){ if (/Android/i.test(navigator.userAgent || '')) document.documentElement.classList.add('is-android'); })();
@@ -556,7 +626,8 @@
       <div class="eyebrow">EPUB · COMICS · OPDS · READ ALOUD · iOS&nbsp;·&nbsp;ANDROID</div>
       <h1>Sutra</h1>
       <div class="tagline">A thread that binds your books</div>
-      <p class="lede">Sutra — a reader for your DRM-free books and comics. Connect your <em>Kavita, Calibre, Komga, or WebDAV</em> server, or a supported OPDS catalog. Load local files, read manga and comics panel by panel, and track your reading stats. Read Aloud brings natural on-device voices to your EPUBs, free. Happy reading, and now, happy listening as well!</p>
+      <p class="lede">Sutra is a DRM-free ebook and comic reader for iPhone, iPad and Android. It opens EPUB, PDF, CBZ and MOBI files and connects to Kavita, Calibre, Komga, WebDAV and supported OPDS catalogs. EPUB and PDF reading and Read Aloud are free; Sutra Pro is a one-time ${{pro_price_usd}} USD purchase.</p>
+      <p class="lede">Load local files, read manga and comics panel by panel, and track your reading stats. Read Aloud brings natural on-device voices to your EPUBs, free. Happy reading, and now, happy listening as well!</p>
       <div class="cta-row">
         <div class="badge-row">
           <a href="{{ios_store}}" class="badge-store">
@@ -610,7 +681,7 @@
 <section class="strip">
   <div class="wrap">
     <div class="strip-head">
-      <h2>See it in action</h2>
+      <h2>What does Sutra look like in action?</h2>
       <div class="seg" role="group" aria-label="Screenshot platform">
         <button type="button" data-plat="ios" aria-pressed="true">iOS</button>
         <button type="button" data-plat="android" aria-pressed="false">Android</button>
@@ -664,7 +735,7 @@
   <div class="wrap newsletter-wrap">
     <div class="newsletter-text">
       <span class="eyebrow-dark">Stay in the loop</span>
-      <h2>Follow Sutra news</h2>
+      <h2>How can I get Sutra news and updates?</h2>
       <p>Get updates on new features and everything happening with Sutra — straight to your inbox.</p>
       <div class="newsletter-actions">
         <a class="newsletter-btn" href="https://newsletter.sutra-reader.com/" target="_blank" rel="noopener">Newsletter</a>
@@ -679,7 +750,7 @@
   <div class="wrap newsletter-wrap">
     <div class="newsletter-text">
       <span class="eyebrow-dark">Made for iPhone Duo</span>
-      <h2>Now available on the iPhone Duo</h2>
+      <h2>Does Sutra work on the iPhone Duo?</h2>
       <p>Read across the inner display in a two-page spread, and keep reading as Sutra adapts to the way you fold. Available in Sutra 2.5.0 for iOS and later.</p>
       <a class="newsletter-btn" href="iphone-duo.html">Explore Sutra on the Duo</a>
     </div>
@@ -692,7 +763,7 @@
   <div class="wrap newsletter-wrap">
     <div class="newsletter-text">
       <span class="eyebrow-dark">New: Read Aloud</span>
-      <h2>Read Aloud: free text to speech, on your device</h2>
+      <h2>Does Sutra have free text to speech?</h2>
       <p>Free, on-device text to speech powered by Kokoro TTS. Natural pacing and prosody, six voices, listening that continues with the screen off, and Fix Pronunciations for any name it gets wrong. Natural voices with no account, no subscription and no cloud: free to use, with nothing to sign up for. Available in Sutra 2.7.0 for iOS and 1.5.0 for Android.</p>
       <a class="newsletter-btn" href="read-aloud.html">Explore Read Aloud</a>
     </div>
@@ -705,7 +776,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow-dark">What's inside</span>
-      <h2>Twelve things, done properly.</h2>
+      <h2>What can Sutra do?</h2>
     </div>
     <div class="card-grid">
       <div class="card"><span class="chip both">Both</span><h3>Bring your own server</h3><p>Connect Kavita, Calibre, Komga, or any OPDS server, plus WebDAV hosts like Synology. Everything works on your local network, with no cloud middleman.</p></div>
@@ -729,7 +800,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow-dark">Free vs Pro</span>
-      <h2>Free to read. <em>Pro</em> to go further.</h2>
+      <h2>Is Sutra free? Free to read, <em>Pro</em> to go further.</h2>
       <p class="compare-lede">Features vary by platform and file format; the table identifies the supported tier. Pro is a one-time purchase through each platform's store. In the US, Sutra Pro is ${{pro_price_usd}} USD on the App Store and Google Play. Prices may vary by region; check your store for current local pricing.</p>
     </div>
     <div class="tbl-wrap">
@@ -748,7 +819,7 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow-dark">Find your setup</span>
-      <h2>Guides for your library and reading style.</h2>
+      <h2>How do I connect Sutra to my library?</h2>
     </div>
     <div class="card-grid">
       <a class="card guide-card" href="kavita-reader.html"><h3>Kavita Reader</h3><p>Connect a personal Kavita library on iPhone or Android.</p></a>
@@ -757,6 +828,43 @@
       <a class="card guide-card" href="opds-reader.html"><h3>OPDS Reader</h3><p>Browse supported OPDS catalogs and learn what generic OPDS does not provide.</p></a>
       <a class="card guide-card" href="calibre-reader.html"><h3>Calibre &amp; Calibre-Web</h3><p>Connect supported Calibre-family catalogs and review setup requirements.</p></a>
       <a class="card guide-card" href="compare-readers.html"><h3>Find the Right Reader</h3><p>Explore ebook and comic readers by library, reading style, privacy and budget.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== at a glance ===== -->
+<section class="features" id="at-a-glance">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">Facts</span>
+      <h2>Sutra at a glance</h2>
+      <p>Last updated <time datetime="{{product.release_verified_at}}">{{product.release_verified_at}}</time>. Current releases: iOS {{product.ios_release}} and Android {{product.android_release}}.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>2 platforms</dt><dd>iOS (iPhone and iPad) and Android, with separate Apple and Google purchases.</dd></div>
+      <div><dt>4 file formats</dt><dd>EPUB and PDF are free. Full CBZ and DRM-free MOBI need Sutra Pro. DRM-protected files are not supported.</dd></div>
+      <div><dt>${{pro_price_usd}} USD, once</dt><dd>One-time Pro purchase per platform in the US. No subscription.</dd></div>
+      <div><dt>6 on-device voices</dt><dd>Kokoro Read Aloud for English EPUB. Free, with no account and no cloud.</dd></div>
+      <div><dt>5 library types</dt><dd>Kavita, Komga, Calibre, WebDAV and OPDS, plus Project Gutenberg and Standard Ebooks. Komga needs Pro.</dd></div>
+      <div><dt>0 analytics or trackers</dt><dd>Sutra has no analytics or tracking. See the <a href="privacy.html">privacy policy</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===== faq ===== -->
+<section class="features" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow-dark">Quick answers</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item"><summary>What is Sutra?</summary><p>Sutra is a reader for DRM-free books and comics on iOS and Android. It reads EPUB, PDF, CBZ and MOBI files and connects to Kavita, Komga, Calibre, WebDAV and supported OPDS catalogs.</p></details>
+      <details class="faq-item"><summary>Is Sutra free?</summary><p>Sutra is a free download, and EPUB and PDF reading are free. Sutra Pro is a one-time purchase on each platform (${{pro_price_usd}} USD in the US) that adds full CBZ reading, DRM-free MOBI reading and Komga access.</p></details>
+      <details class="faq-item"><summary>Does Sutra open DRM-protected books?</summary><p>No. Sutra reads DRM-free files only, so books locked to a retailer's app or device will not open.</p></details>
+      <details class="faq-item"><summary>Which servers and libraries can I connect to Sutra?</summary><p>Sutra connects to supported Kavita, Komga, Calibre and Calibre-Web, WebDAV and OPDS libraries. Komga access requires Sutra Pro.</p></details>
+      <details class="faq-item"><summary>Can Sutra read comics and manga panel by panel?</summary><p>Yes. Panel Mode and right-to-left manga reading work on supported content. Full CBZ reading requires Sutra Pro.</p></details>
+      <details class="faq-item"><summary>What is Read Aloud in Sutra?</summary><p>Read Aloud reads your books out loud using an on-device Kokoro voice, so it works without a cloud text-to-speech service.</p></details>
     </div>
   </div>
 </section>
@@ -775,7 +883,7 @@
   <div class="wrap pro-wrap">
     <div>
       <span class="eyebrow-dark">Sutra Pro</span>
-      <h2>Optional Pro features. <em>No subscription.</em></h2>
+      <h2>How much does Sutra Pro cost? <em>One price, no subscription.</em></h2>
       <p class="pro-lede">Reading EPUB and PDF stays free. Pro is a single payment with no subscription, so buy it on the platform you read on.</p>
       <ul class="pro-points">
         <li>Full .cbz comics beyond the free preview</li>
@@ -803,8 +911,8 @@
     <div class="section-head roadmap-head">
       <div>
         <span class="eyebrow-dark">Where it's headed</span>
-        <h2>Built in the open, one version at a time.</h2>
-        <p id="current-releases">Current releases: iOS {{product.ios_release}} · Android {{product.android_release}}. <a href="changelog.html">Read the release notes →</a></p>
+        <h2>What's new in Sutra?</h2>
+        <p id="current-releases">Read Aloud, free on-device text to speech, shipped in {{product.read_aloud_release}}. Current releases: iOS {{product.ios_release}} · Android {{product.android_release}}. <a href="changelog.html">Read the release notes →</a></p>
       </div>
     </div>
     <div class="rm-src" id="rm-src">
@@ -878,8 +986,8 @@
         <div><div class="version-num">2.3.10</div><span class="version-status">Oct 6, 2026</span></div>
         <ul>
           <li>What's New — a short list of changes after each update, also available from Settings</li>
-          <li>Sorting a large library by title, author, or recently read is about 5x faster</li>
-          <li>Fixed lag and freezes when turning pages in books, PDFs, and comics — now about 1 ms with 3,000 books</li>
+          <li>Sorting a large library by title, author, or recently read is about 5x faster in internal testing</li>
+          <li>Fixed lag and freezes when turning pages in books, PDFs, and comics — now about 1 ms in internal testing with 3,000 books</li>
         </ul>
       </div>
       <div class="version" data-top="Refreshed Library sorting|Series and Collections views|Reader brightness control">
@@ -1076,6 +1184,7 @@
       Proudly Made in Canada
       <img src="assets/maple_leaf.png" width="34" height="37" alt="" aria-hidden="true">
     </div>
+    <p class="foot-maker">Made by <a href="about.html">Koustav Dasgupta</a>, an independent developer in Canada · <a href="https://github.com/koustavdg" rel="noopener">GitHub</a></p>
     <div class="foot-sitemap">
       <div class="sitemap-col">
         <span class="sitemap-head">Navigate</span>
@@ -1096,7 +1205,7 @@
         <a href="calibre-reader.html">Calibre reader</a>
         <a href="changelog.html">Changelog</a>
         <a href="drm-free.html">Where to Legally Buy DRM-Free Books</a>
-        <a href="feedback.html">Feedback — Feature Requests &amp; Bugs</a>
+        <a href="feedback.html">Contact &amp; Feedback — Feature Requests &amp; Bugs</a>
       </div>
       <div class="sitemap-col">
         <span class="sitemap-head">Links</span>
