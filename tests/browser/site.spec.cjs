@@ -7,6 +7,8 @@ const pages = [
   'comic-panel-reader.html',
   'opds-reader.html',
   'calibre-reader.html',
+  'offline-tts-reader.html',
+  'eink-reader.html',
 ];
 
 test('mobile homepage keeps both hero images visible and offers playback if autoplay is blocked', async ({ page }) => {

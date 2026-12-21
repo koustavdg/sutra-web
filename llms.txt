@@ -49,6 +49,8 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 - [Komga Reader Integration](https://sutra-reader.com/komga-reader.html): Pro requirements, bare server addresses, and activating Komga user Page Streaming permissions.
 - [Comic Panel Reader Mode](https://sutra-reader.com/comic-panel-reader.html): Regular EPUB and guided-comic reading in one app, supported formats, Panel Mode, right-to-left reading and detection limitations.
 - [OPDS Reader Reference](https://sutra-reader.com/opds-reader.html): Generic feed formats, basic authentication, and download-to-device rules.
+- [Free Offline Text to Speech EPUB Reader](https://sutra-reader.com/offline-tts-reader.html): Read Aloud with on-device Kokoro voices, six voices, no account, English EPUB.
+- [E-Ink Reader for Android](https://sutra-reader.com/eink-reader.html): Sutra's dedicated Android e-ink display mode and confirmed limits.
 - [Calibre Family Reader Setup](https://sutra-reader.com/calibre-reader.html): Launching local Content Servers, authenticating reverse proxies, and allowing OPDS routes.
 - [DRM-Free Ebook Sources](https://sutra-reader.com/drm-free.html): Hand-picked index of legal, independent digital book publishers and storefronts.
 

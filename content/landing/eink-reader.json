@@ -1,0 +1,87 @@
+{
+ "slug": "eink-reader",
+ "link_name": "E-ink reader",
+ "eyebrow": "Android e-ink",
+ "title": "E-Ink Ebook Reader App for Android | Sutra",
+ "description": "Sutra has a dedicated e-ink display mode on Android. It is free. See formats, free and Pro limits, and how to connect your library.",
+ "h1": "Read on an e-ink Android device with Sutra",
+ "intro": "Sutra for Android includes a dedicated e-ink display mode. It is free. In that mode the optional page-curl animation stays off. This page lists what is confirmed today and what is not.",
+ "benefits": [
+  "A dedicated e-ink display mode on Android, free for everyone.",
+  "Read EPUB and PDF for free, with themes, fonts, bookmarks, search, highlights, notes and dictionary lookup.",
+  "Connect Kavita, Calibre, WebDAV or OPDS libraries, or open files from your device.",
+  "Page-curl animation stays off in e-ink mode."
+ ],
+ "compatibility": [
+  [
+   "E-ink display mode",
+   "Not available",
+   "Android · Free"
+  ],
+  [
+   "EPUB and PDF reading",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "Full CBZ and DRM-free MOBI",
+   "iOS · Pro",
+   "Android · Pro"
+  ],
+  [
+   "Page-curl animation in e-ink mode",
+   "Not applicable",
+   "Off"
+  ]
+ ],
+ "steps": [
+  "Install Sutra from Google Play on your Android device.",
+  "Open Sutra and enable the e-ink display mode.",
+  "Add a library or open a file from your device, then start reading.",
+  "If something looks wrong on your device, send details through the Feedback page."
+ ],
+ "limitations": [
+  "E-ink mode is available on Android only.",
+  "Sutra has not published a list of supported e-ink devices. If a device matters to you, ask on Feedback or Reddit before buying.",
+  "Full CBZ and DRM-free MOBI require Pro. DRM-protected files and CBR archives are not supported.",
+  "Read Aloud needs Android 12 or later with at least 4 GB of RAM."
+ ],
+ "faq": [
+  {
+   "q": "Does Sutra have an e-ink mode?",
+   "a": "Yes. Sutra for Android has a dedicated e-ink display mode, and it is free."
+  },
+  {
+   "q": "Does e-ink mode use page-curl animation?",
+   "a": "No. Page-curl animation is optional and stays off in e-ink mode."
+  },
+  {
+   "q": "Which e-ink devices does Sutra support?",
+   "a": "Sutra has not published a list of supported e-ink devices. Ask through Feedback or the Reddit community about your device."
+  },
+  {
+   "q": "Is the e-ink mode free?",
+   "a": "Yes. E-ink mode is free, as are EPUB and PDF reading. Full CBZ and DRM-free MOBI reading require Sutra Pro."
+  }
+ ],
+ "image": "assets/screenshots/android/hero-library.webp",
+ "image_alt": "Sutra's Android library showing Project Gutenberg books",
+ "help_url": "help.html",
+ "related": [
+  "kavita-reader",
+  "opds-reader"
+ ],
+ "claim_ids": [
+  "eink-android",
+  "epub-pdf-android",
+  "cbz-full-android",
+  "mobi-full-android",
+  "drm-android",
+  "cbr-android",
+  "read-aloud-android",
+  "kavita-catalog-android",
+  "calibre-android",
+  "webdav-android",
+  "opds-android"
+ ]
+}

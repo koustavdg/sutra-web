@@ -1,0 +1,99 @@
+{
+ "slug": "offline-tts-reader",
+ "link_name": "Offline text to speech",
+ "eyebrow": "Read Aloud",
+ "title": "Free Offline Text to Speech EPUB Reader | Sutra",
+ "description": "Sutra Read Aloud is free, on-device text to speech for English EPUB books on iPhone and Android. Six Kokoro voices, no account and no cloud.",
+ "h1": "Listen to your EPUB books offline with free text to speech",
+ "intro": "Read Aloud narrates English EPUB books with the Kokoro voice model, which runs on your iPhone, iPad or Android device. After a one-time voice download it works offline, with no account and no cloud. Read Aloud is free; DRM-free MOBI books need Sutra Pro.",
+ "benefits": [
+  "Choose from six natural Kokoro voices that run on your device.",
+  "Natural pacing: sentences break at clause boundaries, with longer pauses between paragraphs and scene breaks.",
+  "Fix Pronunciations: scan a book for names, save respellings per series, author, book or all books, and share or import pronunciation packs.",
+  "No account and no cloud text-to-speech service. Fix Pronunciations works offline."
+ ],
+ "compatibility": [
+  [
+   "Read Aloud for English EPUB",
+   "iOS 2.7.0 or later (iOS 18+) · Free",
+   "Android 1.5.0 or later (Android 12+, 4 GB RAM) · Free"
+  ],
+  [
+   "Read Aloud for DRM-free MOBI",
+   "iOS · Pro",
+   "Android · Pro"
+  ],
+  [
+   "Offline use",
+   "After one-time voice download",
+   "After one-time voice download"
+  ],
+  [
+   "Fix Pronunciations",
+   "iOS · Works offline",
+   "Android · Works offline"
+  ],
+  [
+   "Pronunciation fixes sync",
+   "Optional, through your own iCloud account",
+   "Stay on the device unless you share a pack"
+  ]
+ ],
+ "steps": [
+  "Update Sutra to a release with Read Aloud: iOS 2.7.0 or later, or Android 1.5.0 or later.",
+  "Open an English EPUB book in Sutra and start Read Aloud.",
+  "Choose a voice and complete the one-time voice download when prompted. This step needs a network connection.",
+  "Listen offline. If a name is mispronounced, use Fix Pronunciations to save a respelling."
+ ],
+ "limitations": [
+  "Read Aloud narrates English EPUB books. DRM-free MOBI books need Sutra Pro.",
+  "The one-time voice download needs a network connection; after that, speech is generated on your device.",
+  "iOS needs iOS 18 or later. Android needs Android 12 or later with at least 4 GB of RAM.",
+  "DRM-protected files and CBR archives are not supported."
+ ],
+ "faq": [
+  {
+   "q": "Is there a free text to speech app that reads EPUB books aloud offline?",
+   "a": "Yes. Sutra's Read Aloud is free for English EPUB books on iOS and Android. It uses the Kokoro voice model on your device, so after the one-time voice download it does not need a network connection."
+  },
+  {
+   "q": "Does Read Aloud need an account or send my books to the cloud?",
+   "a": "No. Read Aloud needs no account and no cloud text-to-speech service. Speech is generated on your device."
+  },
+  {
+   "q": "How many voices does Read Aloud have?",
+   "a": "Read Aloud offers six Kokoro voices."
+  },
+  {
+   "q": "Can I fix a wrong pronunciation of a character name?",
+   "a": "Yes. Fix Pronunciations scans a book for names and lets you save respellings per series, author, book or all books. You can also share and import pronunciation packs."
+  },
+  {
+   "q": "Does Read Aloud work with MOBI books?",
+   "a": "Yes for DRM-free MOBI, which requires Sutra Pro. English EPUB is free."
+  }
+ ],
+ "image": "assets/read-aloud/reader.webp",
+ "image_alt": "Sutra reading an EPUB aloud, with the current sentence highlighted and a Listening player at the bottom",
+ "help_url": "help.html#read-aloud",
+ "related": [
+  "comic-panel-reader",
+  "opds-reader"
+ ],
+ "claim_ids": [
+  "read-aloud-ios",
+  "read-aloud-android",
+  "read-aloud-mobi-ios",
+  "read-aloud-mobi-android",
+  "pronunciation-fixes-ios",
+  "pronunciation-fixes-android",
+  "pronunciation-sync-ios",
+  "pronunciation-local-android",
+  "read-aloud-pacing-ios",
+  "read-aloud-pacing-android",
+  "drm-ios",
+  "drm-android",
+  "cbr-ios",
+  "cbr-android"
+ ]
+}
