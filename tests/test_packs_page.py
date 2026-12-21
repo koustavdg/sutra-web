@@ -93,7 +93,8 @@ class PacksPageTests(unittest.TestCase):
         for name in ("help.html", "feedback.html"):
             self.assertGreaterEqual((SITE / name).read_text(encoding="utf-8").count(reddit), 4 if name == "help.html" else 3, name)
         org = next(json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', (SITE / "index.html").read_text(encoding="utf-8"), re.S) if '"Organization"' in b)
-        self.assertEqual(org["sameAs"], [reddit])
+        self.assertIn(reddit, org["sameAs"])
+        self.assertGreaterEqual(len(org["sameAs"]), 4)  # stores + AlternativeTo + Reddit
         for name in ("llms.txt", "llms-full.txt"):
             self.assertIn(reddit, (SITE / name).read_text(encoding="utf-8"), name)
 
