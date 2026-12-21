@@ -3,14 +3,15 @@
  "link_name": "E-ink reader",
  "eyebrow": "Android e-ink",
  "title": "E-Ink Ebook Reader App for Android | Sutra",
- "description": "Sutra has a dedicated e-ink display mode on Android. It is free. See formats, free and Pro limits, and how to connect your library.",
+ "description": "Sutra's free E-ink Display setting on Android makes text pure black and bolder and turns off animations to reduce ghosting. Settings, formats and limits.",
  "h1": "Read on an e-ink Android device with Sutra",
- "intro": "Sutra for Android includes a dedicated e-ink display mode. It is free. In that mode the optional page-curl animation stays off. This page lists what is confirmed today and what is not.",
+ "intro": "Sutra for Android includes a dedicated E-ink Display setting, and it is free. It makes book text pure black and bolder and turns off page-turn and menu animations to reduce ghosting. It is off by default.",
  "benefits": [
-  "A dedicated e-ink display mode on Android, free for everyone.",
-  "Read EPUB and PDF for free, with themes, fonts, bookmarks, search, highlights, notes and dictionary lookup.",
-  "Connect Kavita, Calibre, WebDAV or OPDS libraries, or open files from your device.",
-  "Page-curl animation stays off in e-ink mode."
+  "E-ink Display setting on Android, free for everyone and off by default.",
+  "Book text becomes pure black (white in Dark theme) and bolder, with headings heavier still.",
+  "Page-turn and menu animations are turned off to reduce ghosting.",
+  "Text Weight sets how heavy the text is: Bold, Heavy or Extra Heavy. Bold Text can be turned off for a single book in its Aa menu.",
+  "Read EPUB and PDF for free, and connect Kavita, Calibre, WebDAV or OPDS libraries."
  ],
  "compatibility": [
   [
@@ -29,19 +30,20 @@
    "Android · Pro"
   ],
   [
-   "Page-curl animation in e-ink mode",
+   "Page-turn and menu animations in e-ink mode",
    "Not applicable",
    "Off"
   ]
  ],
  "steps": [
   "Install Sutra from Google Play on your Android device.",
-  "Open Sutra and enable the e-ink display mode.",
+  "Open Settings, then Reading, and find E-ink Display under Accessibility. Turn it on.",
+  "Choose Text Weight: Bold, Heavy or Extra Heavy. For one book, you can turn Bold Text off in its Aa menu.",
   "Add a library or open a file from your device, then start reading.",
   "If something looks wrong on your device, send details through the Feedback page."
  ],
  "limitations": [
-  "E-ink mode is available on Android only.",
+  "E-ink Display is available on Android only and is off by default.",
   "Sutra has not published a list of supported e-ink devices. If a device matters to you, ask on Feedback or Reddit before buying.",
   "Full CBZ and DRM-free MOBI require Pro. DRM-protected files and CBR archives are not supported.",
   "Read Aloud needs Android 12 or later with at least 4 GB of RAM."
@@ -49,11 +51,15 @@
  "faq": [
   {
    "q": "Does Sutra have an e-ink mode?",
-   "a": "Yes. Sutra for Android has a dedicated e-ink display mode, and it is free."
+   "a": "Yes. Sutra for Android has an E-ink Display setting under Settings, Reading, Accessibility. It is free and off by default."
   },
   {
-   "q": "Does e-ink mode use page-curl animation?",
-   "a": "No. Page-curl animation is optional and stays off in e-ink mode."
+   "q": "What does the E-ink Display setting change?",
+   "a": "It makes book text pure black (white in Dark theme) and bolder, with headings heavier still, and it turns off page-turn and menu animations to reduce ghosting."
+  },
+  {
+   "q": "Can I change how bold the text is in e-ink mode?",
+   "a": "Yes. Text Weight sets how heavy the text is: Bold, Heavy or Extra Heavy. You can turn Bold Text off for a single book in its Aa menu."
   },
   {
    "q": "Which e-ink devices does Sutra support?",
@@ -61,7 +67,7 @@
   },
   {
    "q": "Is the e-ink mode free?",
-   "a": "Yes. E-ink mode is free, as are EPUB and PDF reading. Full CBZ and DRM-free MOBI reading require Sutra Pro."
+   "a": "Yes. E-ink Display is free, as are EPUB and PDF reading. Full CBZ and DRM-free MOBI reading require Sutra Pro."
   }
  ],
  "image": "assets/screenshots/android/hero-library.webp",
