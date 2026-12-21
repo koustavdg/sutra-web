@@ -3,9 +3,9 @@
  "link_name": "E-ink reader",
  "eyebrow": "Android e-ink",
  "title": "E-Ink Ebook Reader App for Android | Sutra",
- "description": "Sutra's free E-ink Display setting on Android makes text pure black and bolder and turns off animations to reduce ghosting. Settings, formats and limits.",
+ "description": "Sutra's free E-ink Display setting on Android makes text pure black and bolder and turns off animations to reduce ghosting. Used on a Boox Palma.",
  "h1": "Read on an e-ink Android device with Sutra",
- "intro": "Sutra for Android includes a dedicated E-ink Display setting, and it is free. It makes book text pure black and bolder and turns off page-turn and menu animations to reduce ghosting. It is off by default.",
+ "intro": "Sutra for Android includes a dedicated E-ink Display setting, and it is free. It makes book text pure black and bolder and turns off page-turn and menu animations to reduce ghosting. It is off by default. The developer has used it on a Boox Palma.",
  "benefits": [
   "E-ink Display setting on Android, free for everyone and off by default.",
   "Book text becomes pure black (white in Dark theme) and bolder, with headings heavier still.",
@@ -33,6 +33,11 @@
    "Page-turn and menu animations in e-ink mode",
    "Not applicable",
    "Off"
+  ],
+  [
+   "Boox Palma",
+   "Not applicable",
+   "Android · Used by the developer"
   ]
  ],
  "steps": [
@@ -44,7 +49,7 @@
  ],
  "limitations": [
   "E-ink Display is available on Android only and is off by default.",
-  "Sutra has not published a list of supported e-ink devices. If a device matters to you, ask on Feedback or Reddit before buying.",
+  "Sutra has not published a full list of supported e-ink devices. The developer has used it on a Boox Palma. If another device matters to you, ask on Feedback or Reddit before buying.",
   "Full CBZ and DRM-free MOBI require Pro. DRM-protected files and CBR archives are not supported.",
   "Read Aloud needs Android 12 or later with at least 4 GB of RAM."
  ],
@@ -62,8 +67,8 @@
    "a": "Yes. Text Weight sets how heavy the text is: Bold, Heavy or Extra Heavy. You can turn Bold Text off for a single book in its Aa menu."
   },
   {
-   "q": "Which e-ink devices does Sutra support?",
-   "a": "Sutra has not published a list of supported e-ink devices. Ask through Feedback or the Reddit community about your device."
+   "q": "Does Sutra work on a Boox Palma or other e-ink Android devices?",
+   "a": "The developer has used Sutra on a Boox Palma. Sutra has not published a full list of supported e-ink devices, so ask through Feedback or the Reddit community about other devices."
   },
   {
    "q": "Is the e-ink mode free?",
