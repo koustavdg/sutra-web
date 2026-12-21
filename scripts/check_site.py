@@ -203,7 +203,7 @@ def check(site: Path) -> None:
             target = site / ("index.html" if path == "/" else path.lstrip("/"))
             if not target.exists():
                 errors.append(f"sitemap.xml: URL has no local page: {loc}")
-        for slug in ("kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader"):
+        for slug in ("kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader", "mobi-reader", "webdav-reader", "private-reader"):
             if f"{BASE}/{slug}.html" not in locs:
                 errors.append(f"sitemap.xml: missing {slug}.html")
     except (OSError, ET.ParseError) as e:

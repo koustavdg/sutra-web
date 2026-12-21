@@ -1,0 +1,97 @@
+{
+ "slug": "mobi-reader",
+ "link_name": "MOBI reader",
+ "eyebrow": "MOBI files",
+ "title": "Read DRM-Free MOBI Files on iPhone & Android | Sutra",
+ "description": "Open DRM-free MOBI books on iPhone and Android with Sutra. MOBI reading needs a one-time Pro purchase; EPUB and PDF are free. See limits and setup.",
+ "h1": "Read DRM-free MOBI files on iPhone and Android",
+ "intro": "Sutra opens DRM-free MOBI books on iOS and Android, from your device or from a supported connected library. Full MOBI reading requires Sutra Pro, a one-time purchase per platform. EPUB and PDF reading are free. DRM-protected files, including DRM-protected Kindle purchases, are not supported.",
+ "benefits": [
+  "Open a DRM-free MOBI file from your device's file picker or share sheet, or from a supported connected library.",
+  "Read offline after the file is on your device or downloaded.",
+  "Use Read Aloud on DRM-free MOBI books with Pro.",
+  "Read EPUB and PDF in the same app for free."
+ ],
+ "compatibility": [
+  [
+   "Full DRM-free MOBI reading",
+   "iOS · Pro",
+   "Android · Pro"
+  ],
+  [
+   "Limited preview of comic-shaped MOBI",
+   "iOS · Preview",
+   "Android · Preview"
+  ],
+  [
+   "Read Aloud for DRM-free MOBI",
+   "iOS · Pro",
+   "Android · Pro"
+  ],
+  [
+   "EPUB and PDF reading",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "DRM-protected MOBI or Kindle files",
+   "Not supported",
+   "Not supported"
+  ]
+ ],
+ "steps": [
+  "Check that your MOBI file is DRM-free. Sutra cannot open DRM-protected files.",
+  "In Sutra, import the file from your device with the file picker or share sheet, or add a supported library that holds it.",
+  "Unlock Sutra Pro if you want full MOBI reading. It is a one-time purchase per platform.",
+  "Open the book and read. Downloaded or imported files work offline."
+ ],
+ "limitations": [
+  "Full MOBI reading requires Pro. A limited preview may be available for comic-shaped MOBI; preview availability and scope can vary.",
+  "Only DRM-free files are supported. DRM-protected Kindle purchases do not open.",
+  "Apple and Google purchases are separate and do not transfer between stores.",
+  "CBR archives are not supported."
+ ],
+ "faq": [
+  {
+   "q": "How do I read MOBI files on my iPhone or Android phone?",
+   "a": "Import a DRM-free MOBI file into Sutra from your device or a supported library. Full MOBI reading requires Sutra Pro, a one-time purchase per platform."
+  },
+  {
+   "q": "Is MOBI reading free in Sutra?",
+   "a": "No. EPUB and PDF reading are free, while full MOBI reading requires Sutra Pro. A limited preview may be available for comic-shaped MOBI."
+  },
+  {
+   "q": "Can Sutra open Kindle books?",
+   "a": "Only if the file is DRM-free. DRM-protected Kindle purchases are not supported."
+  },
+  {
+   "q": "Can Read Aloud read a MOBI book?",
+   "a": "Yes, for DRM-free MOBI books with Sutra Pro. Read Aloud is free for English EPUB."
+  }
+ ],
+ "image": "assets/optimized/ios-pro.webp",
+ "image_alt": "Sutra Pro screen on iPhone listing Komga libraries, CBZ comics and MOBI format",
+ "help_url": "help.html",
+ "related": [
+  "comic-panel-reader",
+  "offline-tts-reader"
+ ],
+ "claim_ids": [
+  "mobi-full-ios",
+  "mobi-full-android",
+  "mobi-preview-ios",
+  "mobi-preview-android",
+  "read-aloud-mobi-ios",
+  "read-aloud-mobi-android",
+  "epub-pdf-ios",
+  "epub-pdf-android",
+  "local-import-ios",
+  "local-import-android",
+  "drm-ios",
+  "drm-android",
+  "cbr-ios",
+  "cbr-android",
+  "pro-purchase-ios",
+  "pro-purchase-android"
+ ]
+}

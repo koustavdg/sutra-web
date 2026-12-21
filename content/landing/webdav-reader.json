@@ -1,0 +1,91 @@
+{
+ "slug": "webdav-reader",
+ "link_name": "WebDAV reader",
+ "eyebrow": "WebDAV and Synology",
+ "title": "Connect a Synology or WebDAV Server to Sutra | Sutra",
+ "description": "Read books from a Synology NAS, Nextcloud or other WebDAV server in Sutra on iPhone and Android. Read-only access, HTTPS by default, setup steps.",
+ "h1": "Connect a Synology or WebDAV server to an ebook reader",
+ "intro": "Sutra connects to WebDAV servers, including Synology NAS and Nextcloud, on iOS and Android. WebDAV access is read-only: you can browse and read supported books, but not upload, rename or delete them. WebDAV connections are free.",
+ "benefits": [
+  "Add a WebDAV server with its address, username and password.",
+  "Sutra lists the EPUB, PDF, CBZ and MOBI files it finds in the folder tree.",
+  "HTTPS is required by default, and a self-signed certificate can be trusted after you check its fingerprint.",
+  "Downloaded files can be read offline."
+ ],
+ "compatibility": [
+  [
+   "WebDAV library access (read-only)",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "EPUB and PDF reading",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "Full CBZ and DRM-free MOBI",
+   "iOS · Pro",
+   "Android · Pro"
+  ],
+  [
+   "Upload, rename or delete on the server",
+   "Not supported",
+   "Not supported"
+  ]
+ ],
+ "steps": [
+  "On a Synology NAS, enable the WebDAV package first. It commonly uses HTTPS port 5006, for example https://your-host:5006. Confirm the port you configured.",
+  "In Sutra, choose Add Library, then WebDAV Server, and enter the address, username and password.",
+  "If the server uses a self-signed HTTPS certificate, Sutra shows its fingerprint. Verify it before you trust it. This is a one-time check per server.",
+  "Browse the folder tree and open a book. Download files you want to read offline."
+ ],
+ "limitations": [
+  "WebDAV is read-only in Sutra.",
+  "HTTPS is required by default. Plain HTTP needs the Allow HTTP Connections setting, so only use it where appropriate.",
+  "The server must be reachable from your device, on the local network or through a VPN.",
+  "Full CBZ and DRM-free MOBI require Pro. DRM-protected files and CBR archives are not supported."
+ ],
+ "faq": [
+  {
+   "q": "How can I connect a Synology WebDAV server to an ebook reader app?",
+   "a": "Enable the WebDAV package on the Synology NAS, then in Sutra choose Add Library, WebDAV Server, and enter the address, username and password. Synology commonly uses HTTPS port 5006."
+  },
+  {
+   "q": "Can Sutra change or delete files on my WebDAV server?",
+   "a": "No. WebDAV access in Sutra is read-only."
+  },
+  {
+   "q": "Does Sutra work with a self-signed certificate?",
+   "a": "Yes. Sutra shows the certificate fingerprint the first time and asks you to confirm that you trust it. Verify the fingerprint before accepting."
+  },
+  {
+   "q": "Is WebDAV free in Sutra?",
+   "a": "Yes. WebDAV library access is free. Full CBZ and DRM-free MOBI files from the server require Sutra Pro."
+  }
+ ],
+ "image": "assets/screenshots/02-connect-landing.jpg",
+ "image_alt": "Sutra's add-library screen for connecting a server",
+ "help_url": "help.html",
+ "related": [
+  "opds-reader",
+  "calibre-reader",
+  "kavita-reader"
+ ],
+ "claim_ids": [
+  "webdav-ios",
+  "webdav-android",
+  "offline-ios",
+  "offline-android",
+  "epub-pdf-ios",
+  "epub-pdf-android",
+  "cbz-full-ios",
+  "cbz-full-android",
+  "mobi-full-ios",
+  "mobi-full-android",
+  "drm-ios",
+  "drm-android",
+  "cbr-ios",
+  "cbr-android"
+ ]
+}

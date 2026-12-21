@@ -29,7 +29,7 @@ for (const width of [390, 1440]) {
 test('comparisons are linked from home and setup guides, with accessible tables', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#reading-guides a[href="compare-readers.html"]')).toBeVisible();
-  for (const slug of ['kavita-reader', 'komga-reader', 'comic-panel-reader', 'calibre-reader', 'opds-reader', 'offline-tts-reader', 'eink-reader']) {
+  for (const slug of ['kavita-reader', 'komga-reader', 'comic-panel-reader', 'calibre-reader', 'opds-reader', 'offline-tts-reader', 'eink-reader', 'mobi-reader', 'webdav-reader', 'private-reader']) {
     await page.goto(`/${slug}.html`);
     await expect(page.locator('.related a[href="compare-readers.html"]')).toHaveCount(1);
   }

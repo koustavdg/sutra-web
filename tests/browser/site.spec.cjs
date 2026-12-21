@@ -9,6 +9,9 @@ const pages = [
   'calibre-reader.html',
   'offline-tts-reader.html',
   'eink-reader.html',
+  'mobi-reader.html',
+  'webdav-reader.html',
+  'private-reader.html',
 ];
 
 test('mobile homepage keeps both hero images visible and offers playback if autoplay is blocked', async ({ page }) => {
