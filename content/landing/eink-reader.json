@@ -50,7 +50,7 @@
  "limitations": [
   "E-ink Display is available on Android only and is off by default.",
   "Sutra has not published a full list of supported e-ink devices. The developer has used it on a Boox Palma. If another device matters to you, ask on Feedback or Reddit before buying.",
-  "Full CBZ and DRM-free MOBI require Pro. DRM-protected files and CBR archives are not supported.",
+  "E-ink Display does not change which files open: DRM-protected books and CBR archives are not supported.",
   "Read Aloud needs Android 12 or later with at least 4 GB of RAM."
  ],
  "faq": [
@@ -76,7 +76,7 @@
   }
  ],
  "image": "assets/screenshots/android/hero-library.webp",
- "image_alt": "Sutra's Android library showing Project Gutenberg books",
+ "proof_intro": "Sutra's Android library showing Project Gutenberg covers, in the dark theme on a phone. It does not show the E-ink Display setting.", "pricing_note": "E-ink Display is free. Pro is a one-time Google Play purchase for full CBZ, DRM-free MOBI and Komga.", "image_alt": "Sutra's Android library showing Project Gutenberg books",
  "help_url": "help.html",
  "related": [
   "kavita-reader",

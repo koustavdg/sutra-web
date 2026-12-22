@@ -120,9 +120,188 @@
       "proof_title": "A small screen can still suit a big comic",
       "proof": "Watch Sutra's existing panel-reading demonstration. Full CBZ reading requires Pro; compare the experience with your own authorized files and the devices you use.",
       "sources": ["P1"]
+    },
+    {
+      "slug": "sutra-vs-koreader",
+      "reviewed": "2026-12-22",
+      "title": "Sutra vs KOReader | iPhone, Android and E-Ink Reading",
+      "description": "Compare Sutra and KOReader on platforms, e-ink support, formats, price and personal-library access. See which fits your devices.",
+      "eyebrow": "Sutra vs KOReader",
+      "heading": "Phone first, or e-reader first.",
+      "intro": "Which reader fits your needs? The biggest difference is the device: Sutra is a mobile app for iOS and Android, while KOReader is a document viewer aimed primarily at e-ink readers.",
+      "fit_summary": [
+        [
+          "Consider Sutra",
+          "For iPhone, iPad or Android, panel-by-panel comics, free on-device Read Aloud and direct Kavita or Komga connections."
+        ],
+        [
+          "Consider KOReader",
+          "For Kindle, Kobo, PocketBook or reMarkable e-readers, deep typesetting control, DjVu and FB2 files, or a free open-source app [K1]."
+        ]
+      ],
+      "lead_title": "A mobile reader for books and comics",
+      "lead": "Sutra reads EPUB and PDF for free on iOS and Android. Full CBZ comics and DRM-free MOBI unlock with a one-time Pro purchase per platform.",
+      "benefits": [
+        [
+          "Start large comics without the full download",
+          "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission. This describes Sutra's workflow, not an exclusive feature or a measured speed advantage."
+        ],
+        [
+          "Runs on iPhone and iPad",
+          "KOReader's project page lists e-readers, Android and Linux, not iOS [K1]. Sutra is built for iOS and Android."
+        ],
+        [
+          "Comics on a small screen",
+          "Sutra detects comic panels and moves through them one at a time. Detection is not guaranteed for every page layout."
+        ],
+        [
+          "No app analytics",
+          "Sutra adds no analytics or tracking and does not share your personal information."
+        ]
+      ],
+      "columns": [
+        "Decision point",
+        "Sutra",
+        "KOReader"
+      ],
+      "rows": [
+        [
+          "Price",
+          "EPUB/PDF free; Pro ${{product.pro_price_usd}} US once per platform",
+          "Free and open source, AGPL-3.0 [K1]"
+        ],
+        [
+          "Platforms",
+          "iPhone, iPad and Android",
+          "Kindle, Kobo, PocketBook, reMarkable, Cervantes, Android and Linux [K1]"
+        ],
+        [
+          "Getting it on Android",
+          "Google Play",
+          "F-Droid or GitHub releases; not on Google Play [K2]"
+        ],
+        [
+          "Formats",
+          "EPUB, PDF, CBZ, DRM-free MOBI",
+          "EPUB, PDF, DjVu, CBZ, CBT, FB2, MOBI, DOC, TXT and more [K1]"
+        ],
+        [
+          "E-ink",
+          "Free E-ink Display setting on Android",
+          "Designed primarily for e-ink, with a UI without animation [K1]"
+        ],
+        [
+          "Your own libraries",
+          "Kavita, Komga, Calibre-family, WebDAV and compatible OPDS",
+          "OPDS catalogs and Calibre wireless transfer [K1]"
+        ],
+        [
+          "Read aloud",
+          "Free on-device Kokoro voices for English EPUB; DRM-free MOBI with Pro",
+          "Not listed in its main features [K1]"
+        ]
+      ],
+      "table_note": "Based on KOReader's published project page and wiki, checked December 22, 2026. A feature not listed there is not proved absent; plugins may add to it.",
+      "choose_title": "When KOReader may fit you better",
+      "choose": "If you read on a Kindle or Kobo, need DjVu or FB2, or want to adjust margins, fonts and styles in detail, KOReader is the better fit [K1].",
+      "caveat": "Sutra does not run on Kindle or Kobo e-readers. CBR, DRM-protected books and KOSync are not supported today. We have not run a hands-on comparison of both apps with the same library.",
+      "proof_title": "Guided comics on a phone",
+      "proof": "See Sutra's existing panel-reading demonstration. It shows Sutra's workflow and is not a side-by-side test.",
+      "sources": [
+        "K1",
+        "K2"
+      ]
+    },
+    {
+      "slug": "sutra-vs-kybook",
+      "reviewed": "2026-12-22",
+      "title": "Sutra vs KyBook 3 | Ebook Readers for Personal Libraries",
+      "description": "Compare Sutra and KyBook 3 on platforms, formats, pricing, library access and update history before you choose a reader for your own files.",
+      "eyebrow": "Sutra vs KyBook 3",
+      "heading": "A wide format list, or an app still shipping updates.",
+      "intro": "Which reader fits your needs? KyBook 3 lists more formats. Its App Store listing shows its last update in February 2019 [Y1].",
+      "fit_summary": [
+        [
+          "Consider Sutra",
+          "For a reader that is still being updated, on iOS and Android, with panel-by-panel comics and Kavita or Komga connections."
+        ],
+        [
+          "Consider KyBook 3",
+          "For CBR, DjVu, FB2 or audiobook files, drawn annotations, or SMB shared folders on iPhone and iPad [Y1]."
+        ]
+      ],
+      "lead_title": "Current releases on iOS and Android",
+      "lead": "Sutra reads EPUB and PDF for free. Full CBZ comics and DRM-free MOBI unlock with a one-time Pro purchase per platform.",
+      "benefits": [
+        [
+          "Start large comics without the full download",
+          "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission. This describes Sutra's workflow, not an exclusive feature or a measured speed advantage."
+        ],
+        [
+          "Also on Android",
+          "KyBook 3 is an App Store app [Y1]. Sutra runs on iOS and Android, with separate Pro purchases for each store."
+        ],
+        [
+          "Read comics panel by panel",
+          "Sutra detects comic panels and moves through them one at a time. Detection is not guaranteed for every page layout."
+        ],
+        [
+          "No app analytics",
+          "Sutra adds no analytics or tracking and does not share your personal information."
+        ]
+      ],
+      "columns": [
+        "Decision point",
+        "Sutra",
+        "KyBook 3"
+      ],
+      "rows": [
+        [
+          "Price",
+          "EPUB/PDF free; Pro ${{product.pro_price_usd}} US once per platform",
+          "Free; sync needs a subscription, $4.49 per 3 months or $14.99 per year [Y1]"
+        ],
+        [
+          "Platforms",
+          "iPhone, iPad and Android",
+          "iOS [Y1]"
+        ],
+        [
+          "Latest update",
+          "See Sutra's changelog",
+          "Version 0.7.8, February 2019 [Y1]"
+        ],
+        [
+          "Formats",
+          "EPUB, PDF, CBZ, DRM-free MOBI",
+          "EPUB, PDF, MOBI, AZW3, DjVu, FB2, CBR, CBZ, CBT, TXT, RTF and audiobooks [Y1]"
+        ],
+        [
+          "Your own libraries",
+          "Kavita, Komga, Calibre-family, WebDAV and compatible OPDS",
+          "OPDS, WebDAV, SMB and cloud storage [Y1]"
+        ],
+        [
+          "Read aloud",
+          "Free on-device Kokoro voices for English EPUB; DRM-free MOBI with Pro",
+          "Text-to-speech for ebooks [Y1]"
+        ]
+      ],
+      "table_note": "KyBook 3 details come from its US App Store listing, checked December 22, 2026. Prices vary by storefront.",
+      "choose_title": "When KyBook 3 may fit you better",
+      "choose": "If you need CBR, DjVu, FB2 or audiobooks, or files on an SMB share, KyBook 3 lists them and Sutra does not [Y1].",
+      "caveat": "Sutra does not support CBR or DRM-protected books today. We have not tested how KyBook 3 behaves on current iOS releases.",
+      "proof_title": "Guided comics on a phone",
+      "proof": "See Sutra's existing panel-reading demonstration. It shows Sutra's workflow and is not a side-by-side test.",
+      "sources": [
+        "Y1"
+      ]
     }
   ],
   "sources": {
+    "K1": ["KOReader project README: platforms, formats, features and license", "https://github.com/koreader/koreader"],
+    "K2": ["KOReader wiki: installation on Android devices", "https://github.com/koreader/koreader/wiki/Installation-on-Android-devices"],
+    "Y1": ["KyBook 3 US App Store listing: formats, subscription and version history", "https://apps.apple.com/us/app/kybook-3-ebook-reader/id1348198785"],
     "R1": ["Readest pricing, plan limits and FAQ", "https://readest.com/pricing"],
     "R2": ["Readest advanced settings: telemetry and Proofread rules (find-and-replace, including for read aloud)", "https://www.readest.com/docs/advanced"],
     "R3": ["Readest library and OPDS documentation", "https://readest.com/docs/library"],

@@ -41,7 +41,7 @@
   "poster": "assets/screenshots/05-comics-poster.jpg",
   "captions": "assets/captions/panel-reading-en.vtt",
   "transcript": "The video first shows a full comic page in Sutra. It then shows successive cropped comic panels one at a time, with the panel control visible near the lower-right corner. This clip has no audio.",
-  "image_alt": "Muted video showing a full comic page, followed by successive panels in Sutra",
+  "pricing_note": "Panel Mode is free. Reading a whole CBZ needs Pro, bought once per platform, with no subscription.", "image_alt": "Muted video showing a full comic page, followed by successive panels in Sutra",
   "proof_intro": "Watch a full comic page followed by detected panels in Sutra. The clip demonstrates Panel Mode, not regular text EPUB reading or a comparative accuracy benchmark. Sutra also reads regular text EPUB books in the same app; EPUB and PDF reading are free, while full CBZ reading requires Pro.",
   "help_url": "help.html#panel-mode",
   "related": ["komga-reader", "kavita-reader", "opds-reader"],

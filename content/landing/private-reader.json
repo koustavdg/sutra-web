@@ -65,7 +65,7 @@
   }
  ],
  "image": "assets/optimized/ios-library.webp",
- "image_alt": "Sutra's iPhone library showing Project Gutenberg books",
+ "proof_intro": "Sutra's iPhone library with Project Gutenberg books. The catalog is an external service, so browsing it uses the network.", "pricing_note": "Privacy is the same in free and Pro. Pro is a one-time purchase handled by Apple or Google.", "image_alt": "Sutra's iPhone library showing Project Gutenberg books",
  "help_url": "help.html",
  "related": [
   "offline-tts-reader",

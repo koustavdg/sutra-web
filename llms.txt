@@ -62,6 +62,8 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 - [Compare Sutra, Readest and Panels](https://sutra-reader.com/compare-readers.html): Developer-authored comparison of platforms, personal libraries, privacy and free/paid options. Includes competitor strengths and explicit development status.
 - [Sutra vs Readest](https://sutra-reader.com/sutra-vs-readest.html): Mobile ebook and guided-comic workflows, personal libraries, pricing, privacy and sync trade-offs.
 - [Sutra vs Panels](https://sutra-reader.com/sutra-vs-panels.html): Mixed ebook/comic collections, Android availability, guided reading and one-time purchase options.
+- [Sutra vs KOReader](https://sutra-reader.com/sutra-vs-koreader.html): Platforms, e-ink devices, formats and price.
+- [Sutra vs KyBook 3](https://sutra-reader.com/sutra-vs-kybook.html): Formats, pricing, library access and update history.
 
 ## Community and Feedback
 

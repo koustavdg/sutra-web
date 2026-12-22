@@ -27,7 +27,7 @@
     "URL shape, authentication, OPDS availability, and behavior depend on the server variant and its configuration.",
     "Generic Calibre-family catalog access does not imply bidirectional reading-progress synchronization.",
     "Do not expose an unauthenticated server directly to the public internet. Use a secure, reachable server or VPN configuration.",
-    "Full CBZ and DRM-free MOBI require Pro. CBR and DRM-protected files are not supported."
+    "CBR archives and DRM-protected files in a Calibre library will not open."
   ],
   "faq": [
     {"q": "Which Calibre servers can I connect to?", "a": "Sutra supports reachable Calibre Content Server, Calibre-Web, and Calibre-Web-Automated catalogs where OPDS or a compatible catalog endpoint is enabled."},
@@ -37,7 +37,7 @@
     {"q": "Which formats and tiers are supported?", "a": "EPUB and PDF reading are free. {{product.pro_formats}} Only compatible file links exposed by the server can be opened."}
   ],
   "image": "assets/screenshots/02-connect-landing.jpg",
-  "image_alt": "Sutra's add-library screen for connecting a Calibre-family server",
+  "proof_intro": "The Add Library screen on iPhone. For Calibre or Calibre-Web, the server address is enough: Sutra finds the /opds feed itself.", "pricing_note": "Connecting a Calibre-family catalog and reading its EPUB and PDF books is free. Pro is needed only for full CBZ and DRM-free MOBI.", "image_alt": "Sutra's add-library screen for connecting a Calibre-family server",
   "help_url": "help.html#calibre",
   "related": ["opds-reader", "kavita-reader", "komga-reader"],
   "claim_ids": ["calibre-ios", "calibre-android", "calibre-web-ios", "calibre-web-android", "calibre-web-automated-ios", "calibre-web-automated-android", "epub-pdf-ios", "epub-pdf-android", "cbz-full-ios", "cbz-full-android", "mobi-full-ios", "mobi-full-android", "drm-ios", "drm-android", "cbr-ios", "cbr-android"]

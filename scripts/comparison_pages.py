@@ -11,7 +11,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://sutra-reader.com'
-HEADINGS = {'compare-readers': 'Compare Sutra, Readest and Panels', 'sutra-vs-readest': 'Sutra vs Readest', 'sutra-vs-panels': 'Sutra vs Panels'}
+HEADINGS = {'compare-readers': 'Compare Sutra, Readest and Panels', 'sutra-vs-readest': 'Sutra vs Readest', 'sutra-vs-panels': 'Sutra vs Panels', 'sutra-vs-koreader': 'Sutra vs KOReader', 'sutra-vs-kybook': 'Sutra vs KyBook 3'}
 QUESTIONS = {
     'compare-readers': [
         ('Can one app read regular EPUB ebooks and panel-by-panel CBZ comics?', 'Yes. Sutra reads regular text EPUB ebooks and guides you through detected CBZ comic panels on iOS and Android. EPUB and PDF reading are free; full CBZ and DRM-free MOBI reading require a one-time Pro purchase per platform. Panel detection is not guaranteed for every page layout.'),
@@ -29,7 +29,13 @@ QUESTIONS = {
         ('When is Sutra an alternative to Panels?', 'Consider Sutra when you want text ebooks and comics together, Android availability as well as iOS, and no app analytics. Panels may fit better if you need CBR today or an Apple-focused comic library with Mac reading.'),
         ('Does Panels read books aloud?', 'Panels\' App Store description does not list text to speech. It is built around comics and image-based ePUB rather than text ebooks. Sutra\'s Read Aloud is free for English EPUB on iOS and Android and runs on your device, with Fix Pronunciations for names it gets wrong.'),
         ('Is panel-by-panel comic reading exclusive to Sutra?', 'No. Sutra uses a custom panel detection engine, while Panels also advertises guided navigation. No head-to-head detection accuracy or rendering benchmark is claimed here.'),
-        ('Can Sutra open CBR files today?', '{{product.cbr_status}} It should not be treated as an available reason to switch. Current comic support includes CBZ and compatible ZIP comic archives.')]
+        ('Can Sutra open CBR files today?', '{{product.cbr_status}} It should not be treated as an available reason to switch. Current comic support includes CBZ and compatible ZIP comic archives.')],
+    'sutra-vs-koreader': [
+        ('Is there a KOReader alternative for iPhone?', 'KOReader\'s project page lists e-readers, Android and Linux, not iOS. Sutra reads EPUB and PDF for free on iPhone, iPad and Android.'),
+        ('Does Sutra run on Kindle or Kobo e-readers?', 'No. Sutra runs on iOS and Android. For Kindle or Kobo e-readers, KOReader is the one of the two that lists support.')],
+    'sutra-vs-kybook': [
+        ('Is KyBook 3 still updated?', 'Its US App Store listing showed version 0.7.8 from February 2019 when checked on December 22, 2026.'),
+        ('Can Sutra replace KyBook 3?', 'For EPUB, PDF, CBZ and DRM-free MOBI from your device or a supported library, yes. Full CBZ and MOBI need Pro. Sutra does not open CBR, DjVu, FB2 or audiobooks.')]
 }
 
 def esc(value):
@@ -97,7 +103,7 @@ def render_comparisons(out, preview=False):
     cadence = release_summary()
     slugs = [page['slug'] for page in content['pages']]
     if set(slugs) != set(HEADINGS) or len(slugs) != len(set(slugs)):
-        raise ValueError('Expected exactly the three approved comparison pages')
+        raise ValueError('Expected exactly the approved comparison pages')
     out.mkdir(parents=True, exist_ok=True)
     for page in content['pages']:
         slug = page['slug']
@@ -118,13 +124,13 @@ def render_comparisons(out, preview=False):
         if slug != 'compare-readers':
             crumbs.append({'@type':'ListItem','position':3,'name':HEADINGS[slug],'item':url})
         breadcrumbs = '<span aria-hidden="true"> / </span>'.join('<a href="' + ('/' if c['position']==1 else 'compare-readers.html') + '">' + esc(c['name']) + '</a>' if i<len(crumbs)-1 else '<span aria-current="page">' + esc(c['name']) + '</span>' for i,c in enumerate(crumbs))
-        webpage = {'@type':'WebPage','@id':url + '#webpage','url':url,'name':page['title'],'description':page['description'],'inLanguage':'en','dateModified':content['reviewed'],'publisher':{'@id':BASE + '/#organization'},'about':{'@id':BASE + '/#sutra-app'},'citation':[content['sources'][key][1] for key in page['sources']] + [BASE + '/changelog.html'],'breadcrumb':{'@id':url + '#breadcrumb'}}
+        webpage = {'@type':'WebPage','@id':url + '#webpage','url':url,'name':page['title'],'description':page['description'],'inLanguage':'en','dateModified':page.get('reviewed', content['reviewed']),'publisher':{'@id':BASE + '/#organization'},'about':{'@id':BASE + '/#sutra-app'},'citation':[content['sources'][key][1] for key in page['sources']] + [BASE + '/changelog.html'],'breadcrumb':{'@id':url + '#breadcrumb'}}
         graph = [webpage, {'@type':'BreadcrumbList','@id':url + '#breadcrumb','itemListElement':crumbs}]
         if slug == 'compare-readers':
             compared = [s for s in slugs if s != slug]
             webpage['mainEntity'] = {'@id':url + '#comparisons'}
             graph.append({'@type':'ItemList','@id':url + '#comparisons','name':'Sutra reader comparisons','itemListElement':[{'@type':'ListItem','position':i+1,'name':HEADINGS[s],'url':BASE + '/' + s + '.html'} for i,s in enumerate(compared)]})
-        metadata = ('<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra">'
+        metadata = ('<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra: eBook &amp; Comic Reader">'
                     '<meta property="og:title" content="' + esc(page['title']) + '"><meta property="og:description" content="' + esc(page['description']) + '">'
                     '<meta property="og:image" content="' + BASE + '/assets/app-icon.png"><meta property="og:image:alt" content="Sutra app icon">'
                     '<meta name="twitter:card" content="summary">')
@@ -136,8 +142,8 @@ def render_comparisons(out, preview=False):
         faq = ''.join('<details><summary>' + esc(q) + '</summary><p>' + esc(expand_facts(a)) + '</p></details>' for q,a in questions)
         tokens = {**page,'release_cadence':cadence,'search_heading':HEADINGS[slug],'benefits':benefits,'fit_summary':fit_summary,'heads':heads,'rows':rows,'sources':sources,'related':related,'faq':faq,'breadcrumbs':breadcrumbs,'metadata':metadata,
                   'robots':'noindex,nofollow' if preview else 'index,follow,max-image-preview:large',
-                  'banner':'<div class="draft">Editorial preview &middot; Not published &middot; Sources reviewed ' + esc(content['reviewed']) + '</div>' if preview else '',
-                  'reviewed':content['reviewed'],'ios_store':product['stores']['ios']['url'],'android_store':product['stores']['android']['url']}
+                  'banner':'<div class="draft">Editorial preview &middot; Not published &middot; Sources reviewed ' + esc(page.get('reviewed', content['reviewed'])) + '</div>' if preview else '',
+                  'reviewed':page.get('reviewed', content['reviewed']),'ios_store':product['stores']['ios']['url'],'android_store':product['stores']['android']['url']}
         raw = {'benefits','fit_summary','heads','rows','sources','related','faq','breadcrumbs','metadata','banner'}
         rendered = template
         for key,value in tokens.items():

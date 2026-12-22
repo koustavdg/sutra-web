@@ -25,3 +25,5 @@
 .site-header .ham-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #8b65bd;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.site-header .hamburger span{transition:none}}
+@media(max-width:480px){.site-header .wordmark{font-size:17px;gap:8px}}
+@media(max-width:340px){.site-header .wordmark{font-size:14px}}

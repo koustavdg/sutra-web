@@ -70,7 +70,7 @@
   }
  ],
  "image": "assets/optimized/ios-pro.webp",
- "image_alt": "Sutra Pro screen on iPhone listing Komga libraries, CBZ comics and MOBI format",
+ "proof_intro": "The Sutra Pro screen on iPhone lists MOBI format alongside CBZ comics and Komga libraries.", "pricing_note": "One Pro purchase covers MOBI, CBZ and Komga on that platform. There is no subscription.", "image_alt": "Sutra Pro screen on iPhone listing Komga libraries, CBZ comics and MOBI format",
  "help_url": "help.html",
  "related": [
   "comic-panel-reader",

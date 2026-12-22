@@ -74,7 +74,7 @@
   }
  ],
  "image": "assets/read-aloud/reader.webp",
- "image_alt": "Sutra reading an EPUB aloud, with the current sentence highlighted and a Listening player at the bottom",
+ "proof_intro": "An EPUB being read aloud: the spoken sentence is highlighted, and the Listening player at the bottom has skip, pause and close controls.", "pricing_note": "Read Aloud is free for EPUB. Only DRM-free MOBI narration needs the one-time Pro purchase.", "image_alt": "Sutra reading an EPUB aloud, with the current sentence highlighted and a Listening player at the bottom",
  "help_url": "help.html#read-aloud",
  "related": [
   "comic-panel-reader",
