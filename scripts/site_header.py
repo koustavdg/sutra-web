@@ -56,7 +56,7 @@ def render_header(current: str, ios_store: str, android_store: str) -> str:
         '<link rel="stylesheet" href="assets/site-header.css">'
         '<script src="assets/site-header.js" defer></script>'
         '<header class="site-header"><div class="wrap nav">'
-        '<a href="index.html" class="wordmark"><img src="assets/app-icon.png" alt="">Sutra</a>'
+        '<a href="index.html" class="wordmark"><img src="assets/app-icon.png" alt="">Sutra: eBook &amp; Comic Reader</a>'
         '<div class="ham-wrap"><button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ham-menu">'
         '<span></span><span></span><span></span></button>'
         '<nav class="ham-menu" id="ham-menu" aria-label="Site menu">' + "".join(groups) + cta + "</nav></div>"

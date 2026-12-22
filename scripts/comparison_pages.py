@@ -130,7 +130,7 @@ def render_comparisons(out, preview=False):
             compared = [s for s in slugs if s != slug]
             webpage['mainEntity'] = {'@id':url + '#comparisons'}
             graph.append({'@type':'ItemList','@id':url + '#comparisons','name':'Sutra reader comparisons','itemListElement':[{'@type':'ListItem','position':i+1,'name':HEADINGS[s],'url':BASE + '/' + s + '.html'} for i,s in enumerate(compared)]})
-        metadata = ('<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra Reader">'
+        metadata = ('<meta property="og:type" content="website"><meta property="og:site_name" content="Sutra: eBook &amp; Comic Reader">'
                     '<meta property="og:title" content="' + esc(page['title']) + '"><meta property="og:description" content="' + esc(page['description']) + '">'
                     '<meta property="og:image" content="' + BASE + '/assets/app-icon.png"><meta property="og:image:alt" content="Sutra app icon">'
                     '<meta name="twitter:card" content="summary">')
