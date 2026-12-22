@@ -26,7 +26,7 @@
   "limitations": [
     "OPDS implementations vary. Feed versions, authentication methods, file links, and server features may differ.",
     "Generic OPDS access does not imply server-specific sync or streaming. Kavita and Komga have separate integration behavior.",
-    "Full CBZ and DRM-free MOBI require Pro; CBR and DRM-protected files are not supported."
+    "A catalog can list files Sutra cannot open, such as CBR archives or DRM-protected books."
   ],
   "faq": [
     {"q": "What OPDS URL should I enter?", "a": "Use the OPDS feed address supplied by the server or catalog administrator. Some servers require a server-specific endpoint and credentials."},
@@ -36,7 +36,7 @@
     {"q": "Can I read OPDS books offline?", "a": "A compatible book can be read offline after it has been downloaded or acquired to the device."}
   ],
   "image": "assets/screenshots/02-connect-landing.jpg",
-  "image_alt": "Sutra's add-library screen for connecting a catalog",
+  "proof_intro": "Add Library on iPhone: Project Gutenberg is listed as a public catalog, and your own catalog goes under Your Server with its URL and an optional sign-in.", "pricing_note": "Browsing OPDS catalogs is free. The file you open decides whether Pro applies: not for EPUB or PDF, yes for full CBZ and DRM-free MOBI.", "image_alt": "Sutra's add-library screen for connecting a catalog",
   "help_url": "help.html#opds",
   "related": ["kavita-reader", "calibre-reader", "komga-reader"],
   "claim_ids": ["opds-ios", "opds-android", "epub-pdf-ios", "epub-pdf-android", "cbz-full-ios", "cbz-full-android", "mobi-full-ios", "mobi-full-android", "cbr-ios", "cbr-android", "drm-ios", "drm-android"]

@@ -44,7 +44,7 @@
   "WebDAV is read-only in Sutra.",
   "HTTPS is required by default. Plain HTTP needs the Allow HTTP Connections setting, so only use it where appropriate.",
   "The server must be reachable from your device, on the local network or through a VPN.",
-  "Full CBZ and DRM-free MOBI require Pro. DRM-protected files and CBR archives are not supported."
+  "A shared folder may hold CBR archives or DRM-protected books. Sutra does not open them."
  ],
  "faq": [
   {
@@ -65,7 +65,7 @@
   }
  ],
  "image": "assets/screenshots/02-connect-landing.jpg",
- "image_alt": "Sutra's add-library screen for connecting a server",
+ "proof_intro": "The iPhone Add Library screen, where a server URL and optional sign-in are entered. It does not show a WebDAV folder listing.", "pricing_note": "WebDAV connections are free. Pro depends only on the format: full CBZ and DRM-free MOBI need it.", "image_alt": "Sutra's add-library screen for connecting a server",
  "help_url": "help.html",
  "related": [
   "opds-reader",

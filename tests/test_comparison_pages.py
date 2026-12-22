@@ -96,7 +96,7 @@ class ComparisonPublicationTests(unittest.TestCase):
                 self.assertIn('Which reader fits your needs?', source)
                 self.assertIn('Consider Sutra', source)
                 for competitor in (['Readest', 'Panels'] if slug == 'compare-readers'
-                                   else ['Readest' if slug == 'sutra-vs-readest' else 'Panels']):
+                                   else [HEADINGS[slug].removeprefix('Sutra vs ')]):
                     self.assertIn('Consider ' + competitor, source)
                 self.assertLess(source.index('id="reader-fit"'), source.index('<table>'))
                 self.assertIn('not an overall ranking', source)
@@ -108,7 +108,7 @@ class ComparisonPublicationTests(unittest.TestCase):
         parser.feed(source)
         graph = json.loads(parser.jsonld[0])['@graph']
         items = next(n for n in graph if n['@type'] == 'ItemList')['itemListElement']
-        self.assertEqual([item['position'] for item in items], [1, 2])
+        self.assertEqual([item['position'] for item in items], [1, 2, 3, 4])
         for item in items:
             self.assertIn(item['url'].removeprefix(BASE + '/'), source)
 

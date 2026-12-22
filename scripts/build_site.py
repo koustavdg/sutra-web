@@ -93,7 +93,7 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
         "limitations": li(data["limitations"]), "faq": faq,
         "help_url": esc(data["help_url"]), "proof_media": media,
         "image_alt": esc(data["image_alt"]), "related": related,
-        "proof_intro": esc(data.get("proof_intro", "The screenshot shows Sutra's current library and connection flow. Follow the linked setup guide for details specific to your server and configuration.")),
+        "proof_intro": esc(data["proof_intro"]), "pricing_note": esc(data["pricing_note"]),
         "transcript": transcript,
         "page_schema": json.dumps(graph, ensure_ascii=False).replace('<', '\\u003c'),
         "ios_store": STORE_IOS, "android_store": STORE_ANDROID,

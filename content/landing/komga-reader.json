@@ -40,7 +40,7 @@
   "image": "assets/demos/reading-demo-ios.mp4",
   "poster": "assets/demos/reading-demo-ios.jpg",
   "captions": "assets/demos/reading-demo-ios.vtt",
-  "image_alt": "A comic opened and read in Sutra on an iPhone",
+  "pricing_note": "Komga is a Pro feature. You buy it once in the App Store or Google Play, with no subscription.", "image_alt": "A comic opened and read in Sutra on an iPhone",
   "proof_intro": "See Sutra stream a comic on iPhone: reading starts without downloading the whole book first. The demonstration does not identify the server; Komga streaming requires Sutra Pro and Page Streaming permission.",
   "transcript": "On an iPhone, a comic's details screen appears. The reader opens the comic without first downloading the full book, dismisses introductory navigation tips, and moves from the cover through several streamed pages. The server is not identified in the recording.",
   "help_url": "help.html#komga",
