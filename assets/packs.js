@@ -54,9 +54,9 @@ const haystack = (p) => [p.title, p.description || "", ...p.authors, ...p.series
 
 function card(p) {
   const status = h("p", { class: "by", role: "status", "aria-live": "polite" });
-  const dl = h("button", { class: "button", type: "button" }, "Download .sutrapack");
+  const dl = h("button", { class: "button dl", type: "button", "aria-label": "Download .sutrapack" }, h("span", {}, "Download"));
   dl.addEventListener("click", () => download(p, dl, status));
-  const toggle = h("button", { class: "button secondary", type: "button", "aria-expanded": "false" }, "Details");
+  const toggle = h("button", { class: "button secondary more", type: "button", "aria-expanded": "false", "aria-label": "Details", title: "Details" }, "⋯");
   const panel = h("div", { class: "details", hidden: true, id: `d-${p.id}` });
   toggle.setAttribute("aria-controls", panel.id);
   toggle.addEventListener("click", () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute("aria-expanded", String(open)); });
@@ -64,9 +64,11 @@ function card(p) {
   share.addEventListener("click", () => sharePack(p, status));
   const report = `https://github.com/${cfg.repo}/issues/new?title=${encodeURIComponent("Report pack " + p.id)}&body=${encodeURIComponent("Pack ID: " + p.id + "\nWhat is wrong with it?\n")}`;
   panel.append(
+    h("div", { class: "links" }, share),
     h("dl", {},
       h("dt", {}, "Scope"), h("dd", {}, scopeSummary(p) || "none"),
       h("dt", {}, "Compatibility"), h("dd", {}, "Sutra for iOS 2.7.0 and Android 1.5.0 or later"),
+      h("dt", {}, "Updated"), h("dd", {}, dateFmt.format(new Date(p.updatedAt || p.submittedAt))),
       h("dt", {}, "File"), h("dd", {}, `${(p.fileSize / 1024).toFixed(1)} KB`),
       p.contributor ? [h("dt", {}, "Credit"), h("dd", {}, p.contributor)] : null,
       h("dt", {}, "Pack ID"), h("dd", {}, p.id)),
@@ -74,12 +76,12 @@ function card(p) {
     h("ul", { class: "words" }, p.sampleWords.map((w) => h("li", {}, w))),
     h("p", {}, p.verified === true ? "Community pack. Sutra listened to its entries. " : "Community pack, not checked for pronunciation accuracy. ", h("a", { href: report, rel: "noopener" }, "Report this pack")));
   return h("li", { class: "card" + (fresh.has(p.id) ? " fresh" : ""), id: `pack-${p.id}`, tabindex: "-1" },
+    h("div", { class: "name" }, h("h3", {}, p.title), p.description ? h("p", { class: "by" }, String(p.description)) : null),
+    h("div", { class: "applies" }, appliesTo(p).map((line) => h("p", { class: "for" }, line))),
+    h("p", { class: "entries" }, plural(p.entryCount, "entry", "entries")),
     p.verified === true ? h("span", { class: "badge checked" }, "✓ Checked by Sutra")
       : h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
-    h("h3", {}, p.title), ...appliesTo(p).map((line) => h("p", { class: "for" }, line)),
-    p.description ? h("p", { class: "by" }, String(p.description)) : null,
-    h("ul", { class: "meta" }, h("li", {}, plural(p.entryCount, "entry", "entries")), h("li", {}, `Updated ${dateFmt.format(new Date(p.updatedAt || p.submittedAt))}`)),
-    h("div", { class: "links" }, dl, share), h("div", { class: "links more" }, toggle), status, panel);
+    dl, toggle, status, panel);
 }
 
 function render() {
@@ -87,6 +89,7 @@ function render() {
   const list = packs.filter((p) => (!state.scope || p.scopes[state.scope]) && (!q || haystack(p).includes(q)))
     .sort((a, b) => state.sort === "title" ? a.title.localeCompare(b.title) : state.sort === "size" ? b.entryCount - a.entryCount : String(b.submittedAt).localeCompare(String(a.submittedAt)));
   $("grid").replaceChildren(...list.map(card));
+  $("list-head").hidden = !list.length;
   const box = $("catalog-state"); box.replaceChildren();
   if (!packs.length) box.append(h("div", { class: "notice" }, h("h3", {}, "No packs yet"), h("p", {}, "Be the first to share one. Export your pronunciations from Sutra and add them below.")));
   else if (!list.length) box.append(h("div", { class: "notice" }, h("h3", {}, "No packs match"), h("p", {}, "Try a different spelling, or clear the search. Missing a favourite author? Share a pack of your own.")));

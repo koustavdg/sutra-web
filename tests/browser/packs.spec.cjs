@@ -64,12 +64,13 @@ test('browse, search, filter and download the original bytes', async ({ page }) 
   expect(csp).toEqual([]);
 });
 
-test('every pack card has Share next to Download, and a shared link opens that pack', async ({ page }) => {
+test('every pack row has Download, and Share under Details, and a shared link opens that pack', async ({ page }) => {
   await page.addInitScript(() => { navigator.share = async (d) => { window.__shared = d; }; });
   await stub(page);
   await page.goto('/packs.html');
   const card = page.locator('#grid .card').first();
   await expect(card.getByRole('button', { name: 'Download .sutrapack' })).toBeVisible();
+  await card.getByRole('button', { name: 'Details' }).click();
   await card.getByRole('button', { name: 'Share' }).click();
   const shared = await page.evaluate(() => window.__shared);
   expect(shared.url).toMatch(new RegExp('/packs\\.html#pack-' + ID1));
@@ -82,6 +83,7 @@ test('without a share sheet the link is copied', async ({ page, context }) => {
   await page.addInitScript(() => { delete Navigator.prototype.share; });
   await stub(page);
   await page.goto('/packs.html');
+  await page.locator('#grid .card').first().getByRole('button', { name: 'Details' }).click();
   await page.locator('#grid .card').first().getByRole('button', { name: 'Share' }).click();
   await expect(page.locator('#grid .card').first()).toContainText('Link copied');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('#pack-' + ID1);
