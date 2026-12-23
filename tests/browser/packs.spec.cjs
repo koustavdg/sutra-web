@@ -251,3 +251,22 @@ test('the pack name and description can be edited before publishing', async ({ p
   expect(posted).toContain('"title":"Jeeves names"');
   expect(posted).toMatch(/name="description"\r\n\r\nButlers and aunts/);
 });
+
+test('the preview says what the pack is for, and the names can be edited', async ({ page }) => {
+  let posted;
+  await stub(page, { worker: true, submit: async (r) => {
+    posted = r.request().postDataBuffer().toString();
+    await r.fulfill({ status: 201, headers: cors, json: { status: 'published', entry: entry(ID3, 'Expanse', { series: ['Expanse'], scopes: { global: 0, author: 0, series: 1 } }) } });
+  } });
+  await page.goto('/packs.html');
+  await page.locator('#file').setInputFiles({ name: 'e.sutrapack', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({
+    format: 'sutra-pronunciation-pack', version: 1, title: 'Expanse', entries: [{ word: 'Rocinante', respelling: 'roh-sih-NAHN-tay', scope: 'series', series: 'The Expanse', author: 'James S. A. Corey' }] })) });
+  await expect(page.locator('#preview-for')).toHaveText('For series: The Expanse by James S. A. Corey');
+  await page.getByLabel('Series name').fill('Expanse');
+  await page.getByLabel('Author name').fill('James Corey');
+  await expect(page.locator('#preview-rows')).toContainText('Series: Expanse (James Corey)');
+  await page.locator('#consent').check();
+  await page.locator('#publish').click();
+  await expect(page.locator(`#pack-${ID3}`)).toContainText('For series: Expanse by P. G. Wodehouse');
+  expect(posted).toContain('"series":"Expanse","author":"James Corey"');
+});
