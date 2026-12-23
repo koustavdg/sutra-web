@@ -18,14 +18,17 @@ const MESSAGES = {
   notConfigured: "Sharing is not set up yet.",
   forbidden: "This request is not allowed.",
   displayName: "The display name must be 40 characters or fewer, with no links or markup.",
+  description: "The description must be 200 characters or fewer, with no links or markup.",
 };
 const STATUS = { disabled: 503, consent: 400, captcha: 403, rateLimited: 429, duplicatePack: 409, libraryFull: 503, busy: 503, githubUnavailable: 502,
-  catalogCorrupt: 502, badRequest: 400, notConfigured: 503, forbidden: 403, tooLarge: 413, displayName: 400 };
+  catalogCorrupt: 502, badRequest: 400, notConfigured: 503, forbidden: 403, tooLarge: 413, displayName: 400, description: 400 };
 
 const respond = (body, status, origin, extra = {}) => new Response(JSON.stringify(body), { status, headers: {
   "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff",
   ...(origin ? { "access-control-allow-origin": origin, vary: "Origin" } : {}), ...extra } });
 const error = (code, origin, extra = {}) => respond({ error: code, message: MESSAGES[code] ?? code, ...extra }, STATUS[code] ?? 422, origin);
+
+const badText = (s, max) => [...s].length > max || /[<>\u0000-\u001f\u007f\u2028\u2029]|https?:|www\./i.test(s);
 
 async function verifyTurnstile(token, env, ip) {
   const body = new FormData();
@@ -108,7 +111,9 @@ export default {
     if (file.size > MAX_BYTES) return error("tooLarge", origin);
     if (form.get("consent") !== "true") return error("consent", origin);
     const displayName = (form.get("displayName") || "").toString().trim();
-    if (displayName && ([...displayName].length > 40 || /[<>\u0000-\u001f\u007f\u2028\u2029]|https?:|www\./i.test(displayName))) return error("displayName", origin);
+    if (badText(displayName, 40)) return error("displayName", origin);
+    const description = (form.get("description") || "").toString().trim();
+    if (badText(description, 200)) return error("description", origin);
     const token = form.get("turnstileToken");
     if (typeof token !== "string" || !token || token.length > 4096 || !(await verifyTurnstile(token, env, ip))) return error("captcha", origin);
 
@@ -117,7 +122,7 @@ export default {
     if (!result.ok) return error(result.code, origin);
     if (result.entries.length === 0) return error("empty", origin);
     try {
-      const entry = await publishPack(env, { bytes, result, displayName });
+      const entry = await publishPack(env, { bytes, result, displayName, description });
       return respond({ status: "published", entry }, 201, origin);
     } catch (e) {
       if (e instanceof PublishError) { console.log("publish_failed", e.code, e.message); return error(e.code, origin, e.existing ? { existing: e.existing } : {}); }

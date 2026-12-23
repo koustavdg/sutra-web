@@ -55,6 +55,14 @@ test("publishes the original bytes and the catalog in ONE fast-forward commit", 
   assert.deepEqual(net.writes.at(-1), ["ref", { sha: "newcommit", force: false }]);
 });
 
+test("stores an optional description in the catalog and refuses links in it", async () => {
+  fakeNet();
+  const res = await worker.fetch(request({ extra: { description: "Names from the nine novels" } }), baseEnv());
+  assert.equal((await res.json()).entry.description, "Names from the nine novels");
+  const bad = await worker.fetch(request({ extra: { description: "see www.example.com" } }), baseEnv());
+  assert.equal(await code(bad), "description");
+});
+
 test("retries from the new head on a push conflict, and re-checks duplicates", async () => {
   const net = fakeNet({ conflicts: 2 });
   assert.equal((await worker.fetch(request(), baseEnv())).status, 201);
