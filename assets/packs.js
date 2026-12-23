@@ -72,9 +72,10 @@ function card(p) {
       h("dt", {}, "Pack ID"), h("dd", {}, p.id)),
     h("p", {}, "Example words:"),
     h("ul", { class: "words" }, p.sampleWords.map((w) => h("li", {}, w))),
-    h("p", {}, "Community pack, not checked for pronunciation accuracy. ", h("a", { href: report, rel: "noopener" }, "Report this pack")));
+    h("p", {}, p.verified === true ? "Community pack. Sutra listened to its entries. " : "Community pack, not checked for pronunciation accuracy. ", h("a", { href: report, rel: "noopener" }, "Report this pack")));
   return h("li", { class: "card" + (fresh.has(p.id) ? " fresh" : ""), id: `pack-${p.id}`, tabindex: "-1" },
-    h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
+    p.verified === true ? h("span", { class: "badge checked" }, "✓ Checked by Sutra")
+      : h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
     h("h3", {}, p.title), ...appliesTo(p).map((line) => h("p", { class: "for" }, line)),
     p.description ? h("p", { class: "by" }, String(p.description)) : null,
     h("ul", { class: "meta" }, h("li", {}, plural(p.entryCount, "entry", "entries")), h("li", {}, `Updated ${dateFmt.format(new Date(p.updatedAt || p.submittedAt))}`)),

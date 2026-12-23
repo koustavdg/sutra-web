@@ -270,3 +270,10 @@ test('the preview says what the pack is for, and the names can be edited', async
   await expect(page.locator(`#pack-${ID3}`)).toContainText('For series: Expanse by P. G. Wodehouse');
   expect(posted).toContain('"series":"Expanse","author":"James Corey"');
 });
+
+test('only packs marked verified in the catalog show Checked by Sutra', async ({ page }) => {
+  await stub(page, { packs: [entry(ID1, 'Checked', { verified: true }), entry(ID2, 'Other', { verified: 'true', submittedAt: '2026-12-17T10:00:00Z' })] });
+  await page.goto('/packs.html');
+  await expect(page.locator(`#pack-${ID1} .badge`)).toHaveText('✓ Checked by Sutra');
+  await expect(page.locator(`#pack-${ID2} .badge`)).toHaveText('Unverified community pack');
+});
