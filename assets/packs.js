@@ -47,7 +47,7 @@ function byline(p) {
 }
 const scopeSummary = (p) => [["author", "author"], ["series", "series"], ["global", "every-book"]]
   .filter(([k]) => p.scopes[k]).map(([k, l]) => `${p.scopes[k]} ${l}`).join(", ");
-const haystack = (p) => [p.title, ...p.authors, ...p.series, p.contributor || "", ...p.sampleWords].join(" ").toLowerCase();
+const haystack = (p) => [p.title, p.description || "", ...p.authors, ...p.series, p.contributor || "", ...p.sampleWords].join(" ").toLowerCase();
 
 function card(p) {
   const status = h("p", { class: "by", role: "status", "aria-live": "polite" });
@@ -73,6 +73,7 @@ function card(p) {
   return h("li", { class: "card" + (fresh.has(p.id) ? " fresh" : ""), id: `pack-${p.id}`, tabindex: "-1" },
     h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
     h("h3", {}, p.title), h("p", { class: "by" }, byline(p)),
+    p.description ? h("p", { class: "by" }, String(p.description)) : null,
     h("ul", { class: "meta" }, h("li", {}, plural(p.entryCount, "entry", "entries")), h("li", {}, `Updated ${dateFmt.format(new Date(p.updatedAt || p.submittedAt))}`)),
     h("div", { class: "links" }, dl, share), h("div", { class: "links more" }, toggle), status, panel);
 }
@@ -143,6 +144,12 @@ $("sort").addEventListener("change", (e) => { state.sort = e.target.value; rende
 $("filters-toggle").addEventListener("click", (e) => { const open = $("toolbar").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(open)); });
 
 // ---------------------------------------------------------------- sharing
+// The name lives inside the pack file, so renaming rewrites it; an unchanged name keeps the original bytes.
+function packBytes(name) {
+  if (name === current.summary.title) return current.bytes;
+  const pack = JSON.parse(new TextDecoder().decode(current.bytes));
+  return new TextEncoder().encode(JSON.stringify({ ...pack, title: name }));
+}
 const uploadsOn = Boolean(worker);
 let current = null, token = "", widget = null, busy = false;
 const fmtScope = (e) => e.scope === "global" ? SCOPE_LABEL.global : e.scope === "author" ? `Author: ${e.author}` : `Series: ${e.series} (${e.author})`;
@@ -164,7 +171,7 @@ function clearFile() {
 }
 
 async function handleFile(file) {
-  clearFile(); $("share-result").replaceChildren();
+  clearFile(); $("share-result").replaceChildren(); $("pack-desc").value = "";
   if (!file) return;
   const fail = (msg) => { $("file-status").replaceChildren(note("error", "This file can't be shared", msg)); };
   if (!/\.(sutrapack|json)$/i.test(file.name)) return fail("Choose a .sutrapack file exported from Sutra.");
@@ -178,9 +185,10 @@ async function handleFile(file) {
   const bits = [plural(s.entryCount, "entry", "entries"), `${(bytes.length / 1024).toFixed(1)} KB`];
   if (s.authors.length) bits.push(`Author: ${s.authors.slice(0, 3).join(", ")}${s.authors.length > 3 ? "…" : ""}`);
   if (s.series.length) bits.push(`Series: ${s.series.slice(0, 3).join(", ")}${s.series.length > 3 ? "…" : ""}`);
-  $("preview-summary").replaceChildren(h("h3", {}, s.title), h("p", {}, bits.join(" · ")), h("p", {}, `From ${file.name}. Checked on your device: this looks like a valid Sutra pack.`));
+  $("preview-summary").replaceChildren(h("h3", { id: "preview-title" }, s.title), h("p", {}, bits.join(" · ")), h("p", {}, `From ${file.name}. Checked on your device: this looks like a valid Sutra pack.`));
   $("preview-rows").replaceChildren(...result.entries.slice(0, 10).map((e) => h("tr", {}, h("td", {}, e.word), h("td", {}, e.respelling), h("td", {}, fmtScope(e)))));
   if (result.entries.length > 10) $("preview-rows").append(h("tr", {}, h("td", { colspan: "3" }, `…and ${plural(result.entries.length - 10, "more entry", "more entries")}`)));
+  $("pack-name").value = s.title;
   $("preview").hidden = false;
   if (!uploadsOn) $("publish-status").textContent = "Sharing opens soon. Your file is valid and nothing has been uploaded.";
   loadTurnstile(); sync();
@@ -192,16 +200,20 @@ for (const t of ["dragenter", "dragover"]) $("drop").addEventListener(t, (e) => 
 for (const t of ["dragleave", "drop"]) $("drop").addEventListener(t, (e) => { e.preventDefault(); $("drop").classList.remove("over"); });
 $("drop").addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
 $("consent").addEventListener("change", sync);
+$("pack-name").addEventListener("input", (e) => { $("preview-title").textContent = e.target.value.trim() || current.summary.title; });
 
 $("submit-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if ($("publish").disabled) return;
+  const name = $("pack-name").value.trim();
+  if (!name) { $("publish-status").textContent = "Give the pack a name."; return $("pack-name").focus(); }
   busy = true; sync(); $("publish-status").textContent = "Publishing…";
   const resetCheck = () => { token = ""; if (widget !== null && window.turnstile) window.turnstile.reset(widget); };
   try {
     const fd = new FormData();
-    fd.set("file", new Blob([current.bytes], { type: "application/octet-stream" }), fileName(current.summary.title));
+    fd.set("file", new Blob([packBytes(name)], { type: "application/octet-stream" }), fileName(name));
     fd.set("turnstileToken", token); fd.set("consent", "true"); fd.set("displayName", $("display").value.trim());
+    fd.set("description", $("pack-desc").value.trim());
     const r = await fetch(`${worker}/submit`, { method: "POST", body: fd });
     const j = await r.json().catch(() => ({}));
     resetCheck();

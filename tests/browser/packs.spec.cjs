@@ -232,3 +232,22 @@ for (const name of ['index.html', 'help.html', 'packs.html']) {
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
   });
 }
+
+test('the pack name and description can be edited before publishing', async ({ page }) => {
+  let posted;
+  await stub(page, { worker: true, submit: async (r) => {
+    posted = r.request().postDataBuffer().toString();
+    await r.fulfill({ status: 201, headers: cors, json: { status: 'published', entry: entry(ID3, 'Jeeves names', { description: 'Butlers and aunts' }) } });
+  } });
+  await page.goto('/packs.html');
+  await page.locator('#file').setInputFiles(FIXTURE);
+  await expect(page.locator('#pack-name')).toHaveValue('P. G. Wodehouse');
+  await page.locator('#pack-name').fill('Jeeves names');
+  await expect(page.locator('#preview-title')).toHaveText('Jeeves names');
+  await page.locator('#pack-desc').fill('Butlers and aunts');
+  await page.locator('#consent').check();
+  await page.locator('#publish').click();
+  await expect(page.locator(`#pack-${ID3}`)).toContainText('Butlers and aunts');
+  expect(posted).toContain('"title":"Jeeves names"');
+  expect(posted).toMatch(/name="description"\r\n\r\nButlers and aunts/);
+});

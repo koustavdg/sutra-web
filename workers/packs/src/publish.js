@@ -21,10 +21,11 @@ async function gh(env, path, init = {}) {
 }
 const post = (env, path, body) => gh(env, path, { method: "POST", body: JSON.stringify(body) });
 
-export function catalogEntry(env, { id, bytes, sha256, hash, result, displayName, now }) {
+export function catalogEntry(env, { id, bytes, sha256, hash, result, displayName, description, now }) {
   const s = summarize(result);
   return {
     id, title: s.title, authors: s.authors, series: s.series, entryCount: s.entryCount, scopes: s.scopes, sampleWords: s.sampleWords,
+    ...(description ? { description } : {}),
     ...(displayName ? { contributor: displayName } : {}),
     format: 1, fileSize: bytes.length, sha256, contentHash: hash, submittedAt: now, updatedAt: now,
     filePath: `packs/${id}.sutrapack`, downloadUrl: `https://raw.githubusercontent.com/${env.GITHUB_REPO}/main/packs/${id}.sutrapack`, status: "published",
@@ -32,10 +33,10 @@ export function catalogEntry(env, { id, bytes, sha256, hash, result, displayName
 }
 
 /** bytes: the ORIGINAL uploaded bytes (never re-serialised). result: validatePack() output. */
-export async function publishPack(env, { bytes, result, displayName }) {
+export async function publishPack(env, { bytes, result, displayName, description }) {
   const id = crypto.randomUUID();
   const sha256 = await sha256Hex(bytes), hash = await contentHash(result);
-  const entry = catalogEntry(env, { id, bytes, sha256, hash, result, displayName, now: new Date().toISOString() });
+  const entry = catalogEntry(env, { id, bytes, sha256, hash, result, displayName, description, now: new Date().toISOString() });
   for (let attempt = 0; attempt < TRIES; attempt++) {
     const ref = await gh(env, "git/ref/heads/main");
     if (!ref.ok) throw new PublishError("githubUnavailable", `ref ${ref.status}`);
