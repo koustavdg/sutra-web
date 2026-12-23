@@ -1,6 +1,6 @@
 // Community Pronunciation Packs page: browse, download, check and share .sutrapack files.
 // All text from files and the catalog is inserted with textContent (never innerHTML).
-import { validatePack, summarize, ERRORS, sha256Hex } from "./packs-validate.js";
+import { validatePack, summarize, ERRORS, sha256Hex, authorKey, seriesKey } from "./packs-validate.js";
 
 const cfg = JSON.parse(document.getElementById("packs-config").textContent);
 const $ = (id) => document.getElementById(id);
@@ -39,11 +39,14 @@ async function loadCatalog() {
   throw new Error("catalog unavailable");
 }
 
-function byline(p) {
-  const bits = [];
-  if (p.authors.length) bits.push(p.authors.length > 2 ? `${p.authors.slice(0, 2).join(", ")} and ${p.authors.length - 2} more` : p.authors.join(" and "));
-  if (p.series.length) bits.push(`Series: ${p.series.slice(0, 2).join(", ")}${p.series.length > 2 ? ` and ${p.series.length - 2} more` : ""}`);
-  return bits.join(" · ") || "Names for every book";
+const names = (list) => list.length > 2 ? `${list.slice(0, 2).join(", ")} and ${list.length - 2} more` : list.join(" and ");
+// What the pack applies to. Packs have series, author and every-book scopes; there is no single-book scope.
+function appliesTo({ scopes, series, authors }) {
+  const lines = [];
+  if (scopes.series && series.length) lines.push(`For series: ${names(series)}${!scopes.author && authors.length ? ` by ${names(authors)}` : ""}`);
+  if (scopes.author && authors.length) lines.push(`For author: ${names(authors)}`);
+  if (scopes.global) lines.push("For every book");
+  return lines;
 }
 const scopeSummary = (p) => [["author", "author"], ["series", "series"], ["global", "every-book"]]
   .filter(([k]) => p.scopes[k]).map(([k, l]) => `${p.scopes[k]} ${l}`).join(", ");
@@ -72,7 +75,7 @@ function card(p) {
     h("p", {}, "Community pack, not checked for pronunciation accuracy. ", h("a", { href: report, rel: "noopener" }, "Report this pack")));
   return h("li", { class: "card" + (fresh.has(p.id) ? " fresh" : ""), id: `pack-${p.id}`, tabindex: "-1" },
     h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),
-    h("h3", {}, p.title), h("p", { class: "by" }, byline(p)),
+    h("h3", {}, p.title), ...appliesTo(p).map((line) => h("p", { class: "for" }, line)),
     p.description ? h("p", { class: "by" }, String(p.description)) : null,
     h("ul", { class: "meta" }, h("li", {}, plural(p.entryCount, "entry", "entries")), h("li", {}, `Updated ${dateFmt.format(new Date(p.updatedAt || p.submittedAt))}`)),
     h("div", { class: "links" }, dl, share), h("div", { class: "links more" }, toggle), status, panel);
@@ -144,11 +147,52 @@ $("sort").addEventListener("change", (e) => { state.sort = e.target.value; rende
 $("filters-toggle").addEventListener("click", (e) => { const open = $("toolbar").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(open)); });
 
 // ---------------------------------------------------------------- sharing
-// The name lives inside the pack file, so renaming rewrites it; an unchanged name keeps the original bytes.
-function packBytes(name) {
-  if (name === current.summary.title) return current.bytes;
+const targetId = (e) => e.scope === "global" ? "" : [e.scope, e.scope === "series" ? seriesKey(e.series) : "", authorKey(e.author)].join("\u0001");
+
+function targetFields() {
+  const targets = new Map();
+  for (const e of current.result.entries) if (e.scope !== "global" && !targets.has(targetId(e))) targets.set(targetId(e), e);
+  let n = 0;
+  const field = (id, key, label, value) => {
+    const input = h("input", { id: `target-${++n}`, type: "text", maxlength: "120", required: true, "data-key": key });
+    input.value = value;
+    input.addEventListener("input", () => { current.edits.set(id, { ...current.edits.get(id), [key]: input.value.trim() }); showTargets(); });
+    return h("div", { class: "field" }, h("label", { for: input.id }, label), input);
+  };
+  $("targets").replaceChildren(...[...targets].map(([id, e]) => h("fieldset", {},
+    h("legend", {}, e.scope === "series" ? `This pack is for a series: ${e.series}` : `This pack is for an author: ${e.author}`),
+    e.scope === "series" ? field(id, "series", "Series name", e.series) : null,
+    field(id, "author", "Author name", e.author))));
+  $("targets-hint").textContent = targets.size
+    ? "Sutra matches these names against each reader's library. Use the most common spelling."
+    : "This pack applies to every book.";
+}
+
+const edited = (e) => ({ ...e, ...current.edits.get(targetId(e)) });
+
+// Preview rows and the "For ..." lines follow what is typed in the fields.
+function showTargets() {
+  const entries = current.result.entries.map(edited);
+  const uniq = (list) => [...new Set(list)];
+  const scopes = { global: 0, author: 0, series: 0 };
+  for (const e of entries) scopes[e.scope]++;
+  $("preview-for").replaceChildren(...appliesTo({ scopes, series: uniq(entries.filter((e) => e.scope === "series").map((e) => e.series)),
+    authors: uniq(entries.filter((e) => e.author).map((e) => e.author)) }).map((line) => h("p", { class: "for" }, line)));
+  $("preview-rows").replaceChildren(...entries.slice(0, 10).map((e) => h("tr", {}, h("td", {}, e.word), h("td", {}, e.respelling), h("td", {}, fmtScope(e)))));
+  if (entries.length > 10) $("preview-rows").append(h("tr", {}, h("td", { colspan: "3" }, `…and ${plural(entries.length - 10, "more entry", "more entries")}`)));
+}
+
+// Names live inside the pack file, so edits rewrite it; an untouched pack keeps the original bytes.
+function packBytes(title) {
   const pack = JSON.parse(new TextDecoder().decode(current.bytes));
-  return new TextEncoder().encode(JSON.stringify({ ...pack, title: name }));
+  let changed = title !== pack.title;
+  pack.title = title;
+  pack.entries = pack.entries.map((entry, i) => {
+    const next = { ...entry };
+    for (const [k, v] of Object.entries(current.edits.get(targetId(current.result.entries[i])) || {})) if (next[k] !== v) { next[k] = v; changed = true; }
+    return next;
+  });
+  return changed ? new TextEncoder().encode(JSON.stringify(pack)) : current.bytes;
 }
 const uploadsOn = Boolean(worker);
 let current = null, token = "", widget = null, busy = false;
@@ -181,13 +225,10 @@ async function handleFile(file) {
   if (!result.ok) return fail((ERRORS[result.code] || "This is not a valid Sutra pronunciation pack.") + (result.detail ? ` Details: ${result.detail}.` : ""));
   if (!result.entries.length) return fail(ERRORS.empty);
   const s = summarize(result);
-  current = { bytes, result, summary: s };
+  current = { bytes, result, summary: s, edits: new Map() };
   const bits = [plural(s.entryCount, "entry", "entries"), `${(bytes.length / 1024).toFixed(1)} KB`];
-  if (s.authors.length) bits.push(`Author: ${s.authors.slice(0, 3).join(", ")}${s.authors.length > 3 ? "…" : ""}`);
-  if (s.series.length) bits.push(`Series: ${s.series.slice(0, 3).join(", ")}${s.series.length > 3 ? "…" : ""}`);
-  $("preview-summary").replaceChildren(h("h3", { id: "preview-title" }, s.title), h("p", {}, bits.join(" · ")), h("p", {}, `From ${file.name}. Checked on your device: this looks like a valid Sutra pack.`));
-  $("preview-rows").replaceChildren(...result.entries.slice(0, 10).map((e) => h("tr", {}, h("td", {}, e.word), h("td", {}, e.respelling), h("td", {}, fmtScope(e)))));
-  if (result.entries.length > 10) $("preview-rows").append(h("tr", {}, h("td", { colspan: "3" }, `…and ${plural(result.entries.length - 10, "more entry", "more entries")}`)));
+  $("preview-summary").replaceChildren(h("h3", { id: "preview-title" }, s.title), h("div", { id: "preview-for" }), h("p", {}, bits.join(" · ")), h("p", {}, `From ${file.name}. Checked on your device: this looks like a valid Sutra pack.`));
+  targetFields(); showTargets();
   $("pack-name").value = s.title;
   $("preview").hidden = false;
   if (!uploadsOn) $("publish-status").textContent = "Sharing opens soon. Your file is valid and nothing has been uploaded.";
@@ -207,11 +248,14 @@ $("submit-form").addEventListener("submit", async (e) => {
   if ($("publish").disabled) return;
   const name = $("pack-name").value.trim();
   if (!name) { $("publish-status").textContent = "Give the pack a name."; return $("pack-name").focus(); }
+  if ([...current.edits.values()].some((edit) => Object.values(edit).includes(""))) { $("publish-status").textContent = "Series and author names can't be empty."; return; }
+  const bytes = packBytes(name), check = validatePack(bytes, { maxBytes: cfg.maxUploadBytes });
+  if (!check.ok) { $("publish-status").textContent = `${ERRORS[check.code]}${check.detail ? ` Details: ${check.detail}.` : ""}`; return; }
   busy = true; sync(); $("publish-status").textContent = "Publishing…";
   const resetCheck = () => { token = ""; if (widget !== null && window.turnstile) window.turnstile.reset(widget); };
   try {
     const fd = new FormData();
-    fd.set("file", new Blob([packBytes(name)], { type: "application/octet-stream" }), fileName(name));
+    fd.set("file", new Blob([bytes], { type: "application/octet-stream" }), fileName(name));
     fd.set("turnstileToken", token); fd.set("consent", "true"); fd.set("displayName", $("display").value.trim());
     fd.set("description", $("pack-desc").value.trim());
     const r = await fetch(`${worker}/submit`, { method: "POST", body: fd });
