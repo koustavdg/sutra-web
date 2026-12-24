@@ -8,7 +8,7 @@ test('local fonts and responsive images load and follow platform switches', asyn
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('600 20px Spectral'))).toBe(true);
   expect(externalFonts).toEqual([]);
-  await expect(page.locator('#current-releases')).toContainText('iOS 2.7.0 · Android 1.5.0');
+  await expect(page.locator('#current-releases')).toContainText('iOS 2.7.0 · Android 1.7.0');
   for (const platform of ['android', 'ios']) {
     await page.locator(`[data-plat="${platform}"]`).first().click();
     const image = page.locator('#shot-lib');
@@ -22,7 +22,7 @@ test('text-only release order and tablet claims agree with machine-readable file
   const context = await browser.newContext({javaScriptEnabled: false});
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('#rm-src .version-num').first()).toHaveText('2.5.0');
+  await expect(page.locator('#rm-src .version-num').first()).toHaveText('Android 1.7.0');
   for (const file of ['/', '/help.html', '/compare-readers.html', '/sutra-vs-panels.html', '/sutra-vs-readest.html']) {
     await page.goto(file);
     await expect(page.locator('body')).toContainText('Two-page side-by-side layouts are available on iPad and Android tablets in landscape.');

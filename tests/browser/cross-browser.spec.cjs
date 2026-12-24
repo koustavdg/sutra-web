@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
     let inputEvents = 0;
     ['pointerdown', 'touchstart', 'keydown'].forEach(name => document.addEventListener(name, () => inputEvents++, true));
     setInterval(() => document.querySelectorAll('video').forEach(v => {
-      console.info('SUTRA_MEDIA:' + JSON.stringify({ id: v.id || v.querySelector('source')?.id,
+      console.info('SUTRA_MEDIA:' + JSON.stringify({ id: v.id || v.querySelector('source')?.id || v.currentSrc.split('/').pop(),
         playing: !v.paused, ready: v.readyState >= 2,
         time: v.currentTime, width: v.videoWidth, muted: v.muted, inline: v.hasAttribute('playsinline'),
         autoplay: v.autoplay, controls: v.controls, inputEvents,
@@ -32,7 +32,8 @@ test.beforeEach(async ({ page }) => {
     // video (page-side, so no user activation is granted) until it has been in view once.
     const hashId = location.hash.startsWith('#test-') ? location.hash.slice(6) : location.hash.slice(1);
     const centre = setInterval(() => {
-      const video = hashId && document.getElementById(hashId)?.closest('video');
+      const video = hashId.startsWith('video-') ? document.querySelectorAll('video')[hashId.slice(6)]
+        : hashId && document.getElementById(hashId)?.closest('video');
       if (!video) { if (document.readyState !== 'loading') clearInterval(centre); return; }
       const rect = video.getBoundingClientRect();
       const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
@@ -96,6 +97,64 @@ for (const platform of ['ios', 'android']) {
   });
 }
 
+const DEMOS = [
+  ['read-aloud', 0, 'read-aloud-demo.mp4'], ['koreader-sync', 0, 'koreader-demo.mp4'], ['koreader-sync', 1, 'kavita-demo.mp4'],
+  ['kavita-reader', 0, 'kavita-demo.mp4'], ['komga-reader', 0, 'reading-demo-ios.mp4'], ['comic-panel-reader', 0, '05-comics-muted.mp4'],
+  ...['compare-readers', 'sutra-vs-readest', 'sutra-vs-panels', 'sutra-vs-koreader', 'sutra-vs-kybook'].map(name => [name, 0, '05-comics-muted.mp4']),
+];
+for (const [name, index, file] of DEMOS) {
+  test(`${name}: ${file} autoplays muted with controls @media`, async ({ page }) => {
+    await page.goto(`/${name}.html#video-${index}`);
+    await advancing(page, file);
+    expect(state(page, file)).toMatchObject({ inputEvents: 0, muted: true, inline: true, controls: true });
+  });
+}
+
+test('demo pages: offscreen videos pause and resume, a visitor pause sticks, reduced motion stays still @media', async ({ page }) => {
+  const file = 'read-aloud-demo.mp4';
+  await page.goto('/read-aloud.html#video-0');
+  await advancing(page, file);
+  const video = page.locator('video');
+  const away = () => page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  const back = () => video.evaluate(v => v.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  await away();
+  await expect.poll(() => state(page, file).playing).toBe(false);
+  await back();
+  await advancing(page, file);
+  await video.evaluate(v => v.pause());
+  await away();
+  await page.waitForTimeout(300);
+  await back();
+  await page.waitForTimeout(500);
+  expect(await video.evaluate(v => v.paused)).toBe(true);
+  // Someone listening with the sound on is not cut off by scrolling.
+  await video.evaluate(v => { v.muted = false; return v.play().catch(() => { v.muted = true; }); });
+  if (await video.evaluate(v => !v.muted)) {
+    await away();
+    await page.waitForTimeout(300);
+    expect(await video.evaluate(v => v.paused)).toBe(false);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await back();
+  await page.waitForTimeout(500);
+  expect(await video.evaluate(v => v.paused && v.controls)).toBe(true);
+});
+
+test('every page fits the viewport without script errors', async ({ page }) => {
+  const errors = [];
+  // WebKit words a request cancelled by leaving the page (the remote packs catalog) as an access control error.
+  page.on('pageerror', error => { if (!error.message.includes('access control checks')) errors.push(`${page.url()}: ${error.message}`); });
+  const pages = (await fs.readdir('_site')).filter(name => name.endsWith('.html'));
+  expect(pages.length).toBeGreaterThan(20);
+  for (const name of pages) {
+    await page.goto('/' + name, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('blocked autoplay keeps a poster and usable controls @media', async ({ page }) => {
   await page.addInitScript(() => {
     HTMLMediaElement.prototype.play = function() { return Promise.reject(new DOMException('User policy', 'NotAllowedError')); };
@@ -156,6 +215,7 @@ test('home and key pages preserve layout, images and navigation', async ({ page 
     // Image load assertions catch silent error-placeholder substitutions as well.
     if (url === '/') {
       await expect(page.locator('#hero-back')).toBeVisible();
+      await page.locator('#hero-back').scrollIntoViewIfNeeded(); // it loads lazily
       await expect.poll(() => page.locator('#hero-back').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
       await page.locator('#hamburger').click();
       await expect(page.locator('#ham-menu a[href="help.html"]')).toBeVisible();

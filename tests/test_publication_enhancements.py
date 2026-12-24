@@ -60,7 +60,25 @@ class PublicationEnhancementTests(unittest.TestCase):
             self.assertEqual(page['url'], f'https://sutra-reader.com/{path.stem}.html')
             self.assertEqual(crumbs['itemListElement'][-1]['item'], page['url'])
             self.assertEqual(page['about']['@id'], 'https://sutra-reader.com/#sutra-app')
-            self.assertFalse(any(item['@type'] in ('AggregateRating', 'Review', 'FAQPage') for item in graph))
+            self.assertFalse(any(item['@type'] in ('AggregateRating', 'Review') for item in graph))
+            faq = next(item for item in graph if item['@type'] == 'FAQPage')
+            self.assertEqual([(q['name'], q['acceptedAnswer']['text']) for q in faq['mainEntity']],
+                             [(item['q'], item['a']) for item in json.loads(expand_facts(path.read_text()))['faq']])
+            for question in faq['mainEntity']:
+                self.assertIn(f'id="{question["url"].split("#")[1]}"', source)
+
+    def test_every_page_has_identity_and_videos_are_described(self):
+        for path in (ROOT / '_site').glob('*.html'):
+            source = path.read_text()
+            blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)]
+            nodes = [node for block in blocks for node in block.get('@graph', [block])]
+            if path.name != 'index.html':
+                self.assertEqual(sum(n['@type'] == 'BreadcrumbList' for n in nodes), 1, path.name)
+                self.assertEqual(sum(n['@type'] == 'VideoObject' for n in nodes), source.count('<video'), path.name)
+                self.assertEqual('assets/video-autoplay.js' in source, '<video' in source, path.name)
+            for video in (n for n in nodes if n['@type'] == 'VideoObject'):
+                for key in ('contentUrl', 'thumbnailUrl'):
+                    self.assertTrue((ROOT / '_site' / video[key].split('.com/')[1]).is_file(), video[key])
 
     def test_guide_navigation_and_answer_links_have_unique_targets(self):
         for path in (ROOT / 'content/landing').glob('*.json'):
@@ -147,11 +165,19 @@ class PublicationEnhancementTests(unittest.TestCase):
     def test_release_and_tablet_facts_are_shared_and_owner_confirmed(self):
         values = product_values()
         self.assertEqual(values['ios_release'], '2.7.0')
-        self.assertEqual(values['android_release'], '1.5.0')
+        self.assertEqual(values['android_release'], '1.7.0')
         for name in ['index.html', 'help.html', 'llms.txt', 'llms-full.txt']:
             text = expand_facts((ROOT / name).read_text())
             self.assertIn(values['tablet_layout'], text)
             self.assertIn(values['comic_spread_status'], text)
+
+    def test_sync_pages_say_ios_is_in_review_until_it_ships(self):
+        values = product_values()
+        in_review = values['ios_release'] != '2.9.0'
+        for name in ['index', 'help', 'koreader-sync', 'read-aloud', 'kavita-reader', 'komga-reader',
+                     'calibre-reader', 'webdav-reader', 'opds-reader', 'eink-reader', 'private-reader', 'sutra-vs-koreader']:
+            source = (ROOT / f'_site/{name}.html').read_text()
+            self.assertEqual('now in App Store review' in source, in_review, name)
 
     def test_built_assets_are_responsive_and_fonts_are_local(self):
         for page in (ROOT / '_site').glob('*.html'):

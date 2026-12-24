@@ -32,7 +32,7 @@
   "image": "https://sutra-reader.com/assets/app-icon.png",
   "downloadUrl": ["{{ios_store}}", "{{android_store}}"],
   "description": "Read DRM-free EPUB, PDF, CBZ and MOBI files with Sutra on iOS and Android, with self-hosted library connections and panel-by-panel reading.",
-  "featureList": ["Read DRM-free EPUB and PDF files", "Connect supported Kavita, Komga, Calibre, WebDAV and OPDS libraries", "Panel Mode and right-to-left manga reading on supported content", "Full CBZ and DRM-free MOBI reading with Sutra Pro"],
+  "featureList": ["Read DRM-free EPUB and PDF files", "Connect supported Kavita, Komga, Calibre, WebDAV and OPDS libraries", "Sync reading position with KOReader, Kavita, Komga and Calibre", "Panel Mode and right-to-left manga reading on supported content", "Full CBZ and DRM-free MOBI reading with Sutra Pro"],
   "offers": [
     { "@type": "Offer", "name": "Sutra free download", "price": "0.00", "priceCurrency": "USD", "description": "Free EPUB and PDF reading; supported Pro features require an in-app purchase." },
     { "@type": "Offer", "name": "Sutra Pro in-app purchase", "price": "{{pro_price_usd}}", "priceCurrency": "USD", "description": "One-time purchase per platform; includes full CBZ and DRM-free MOBI reading and Komga access." }
@@ -88,6 +88,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Sutra connects to supported Kavita, Komga, Calibre and Calibre-Web, WebDAV and OPDS libraries. Komga access requires Sutra Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Sutra sync with KOReader?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Sutra shares your reading position with KOReader through Calibre-Web-Automated, Grimmory, Booklore or your own KOReader sync server. It is free, and off until you turn it on for a library.{{product.ios_review_note}}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Sutra sync reading progress with Kavita, Komga and Calibre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. EPUBs sync to the paragraph with Kavita's web reader, and your place in EPUBs syncs with Calibre Content Server once you turn it on. Komga, which needs Sutra Pro, syncs comics by page and downloaded EPUBs by chapter and how far through it you are.{{product.ios_finer_sync_note}}"
       }
     },
     {
@@ -248,7 +264,7 @@
   .thread-svg{ width:100%; max-width:480px; height:34px; display:block; }
   .thread-svg path{ fill:none; stroke:#8E72BE; stroke-width:1.4; stroke-dasharray:4 5; opacity:0.9; }
   .thread-svg circle{ fill:#C9B8E8; }
-  .thread-labels{ display:flex; justify-content:space-between; max-width:480px; width:100%; margin-top:4px; }
+  .thread-labels{ display:flex; justify-content:space-between; gap:8px; max-width:480px; width:100%; margin-top:4px; }
   .thread-labels span{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#B3A2D6; }
   .phone-stage{ position:relative; display:flex; justify-content:center; }
   .phone{
@@ -350,6 +366,7 @@
   .duo-promo-image img{ position:absolute; width:170.833%; max-width:none; height:auto; right:0; top:-3%; }
   .ra-promo .newsletter-text{ flex:1 1 0; }
 .ra-promo-image{ aspect-ratio:auto; max-width:360px; }
+  .sync-promo-image{ max-width:320px; }
   .ra-promo-image img{ position:static; width:100%; height:auto; display:block; }
 
   /* ===== features ===== */
@@ -626,7 +643,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="icon-tile"><img src="assets/app-icon.png" alt="Sutra app icon"></div>
-      <div class="eyebrow">EPUB · COMICS · OPDS · READ ALOUD · iOS&nbsp;·&nbsp;ANDROID</div>
+      <div class="eyebrow">EPUB · COMICS · OPDS · READ ALOUD · KOREADER&nbsp;SYNC · iOS&nbsp;·&nbsp;ANDROID</div>
       <h1>Sutra: eBook &amp; Comic Reader</h1>
       <div class="tagline">A thread that binds your books</div>
       <p class="lede">Sutra is a DRM-free ebook and comic reader for iPhone, iPad and Android. It opens EPUB, PDF, CBZ and MOBI files and connects to Kavita, Calibre, Komga, WebDAV and supported OPDS catalogs. EPUB and PDF reading and Read Aloud are free; Sutra Pro is a one-time ${{pro_price_usd}} USD purchase.</p>
@@ -653,7 +670,7 @@
           <circle cx="474" cy="17" r="4"/>
         </svg>
         <div class="thread-labels">
-          <span>KAVITA</span><span>CALIBRE</span><span>KOMGA</span><span>WEBDAV</span><span>GUTENBERG</span>
+          <span>KAVITA</span><span>CALIBRE</span><span>KOMGA</span><span>READ ALOUD</span><span>KOREADER SYNC</span>
         </div>
       </div>
     </div>
@@ -667,12 +684,12 @@
       <div class="phone-stage stage sketch-preview" id="hero-stage">
         <div class="phone back">
           <div class="notch"></div>
-          <img id="hero-back" src="assets/optimized/ios-hero.webp" width="600" height="1299" alt="Sutra library screen">
+          <img id="hero-back" loading="lazy" src="assets/optimized/ios-hero.webp" width="600" height="1299" alt="Sutra library screen">
         </div>
         <div class="phone front">
           <div class="notch"></div>
           <video id="hero-video" controls muted loop playsinline preload="none" poster="assets/sutra-preview-ios-poster.jpg" width="886" height="1920" aria-label="Sutra app preview">
-            <source id="hero-video-src" src="assets/sutra-preview-ios.mp4?v=sketch-20261029" type="video/mp4">
+            <source id="hero-video-src" src="assets/sutra-preview-ios.mp4?v=20261224" type="video/mp4">
           </video>
         </div>
       </div>
@@ -700,7 +717,7 @@
       </div>
       <div>
         <div class="phone"><div class="notch"></div>
-          <video controls muted loop playsinline preload="none" poster="assets/screenshots/05-comics-poster.jpg" aria-label="Panel-aware comic reading">
+          <video controls muted loop playsinline preload="none" aria-label="Panel-aware comic reading">
             <source id="shot-comics" src="assets/screenshots/05-comics.mp4" type="video/mp4">
           </video>
         </div>
@@ -708,7 +725,7 @@
       </div>
       <div>
         <div class="phone"><div class="notch"></div>
-          <video controls muted loop playsinline preload="none" poster="assets/optimized/ios-autoscroll.jpg" aria-label="Auto-scroll reading">
+          <video controls muted loop playsinline preload="none" aria-label="Auto-scroll reading">
             <source id="shot-scroll" src="assets/screenshots/06-autoscroll.mp4" type="video/mp4">
           </video>
         </div>
@@ -748,6 +765,32 @@
   </div>
 </section>
 
+<!-- ===== KOReader sync ===== -->
+<section class="newsletter duo-promo ra-promo" id="koreader-sync">
+  <div class="wrap newsletter-wrap">
+    <div class="newsletter-text">
+      <span class="eyebrow-dark">New: KOReader sync</span>
+      <h2>Can I sync my reading with KOReader?</h2>
+      <p>Yes. Stop on your KOReader device and carry on in Sutra, or the other way round. EPUBs open at the same paragraph, and PDFs and comics at the same page. It is free with Calibre-Web-Automated, Grimmory, Booklore or your own sync server.{{product.ios_review_note}}</p>
+      <a class="newsletter-btn" href="koreader-sync.html#demo">Watch it sync</a>
+    </div>
+    <div class="duo-promo-image ra-promo-image sync-promo-image"><img src="assets/koreader-sync/promo.webp" width="600" height="1112" loading="lazy" alt="The same paragraph highlighted in KOReader on an e-reader and in Sutra on a phone"></div>
+  </div>
+</section>
+
+<!-- ===== Read Aloud ===== -->
+<section class="newsletter ra-promo" id="read-aloud">
+  <div class="wrap newsletter-wrap">
+    <div class="newsletter-text">
+      <span class="eyebrow-dark">Read Aloud</span>
+      <h2>Does Sutra have free text to speech?</h2>
+      <p>Free, on-device text to speech powered by Kokoro TTS. Natural pacing and prosody, six voices, listening that continues with the screen off, and Fix Pronunciations for any name it gets wrong. Natural voices with no account, no subscription and no cloud: free to use, with nothing to sign up for. Available in Sutra 2.7.0 for iOS and 1.5.0 for Android.</p>
+      <a class="newsletter-btn" href="read-aloud.html">Explore Read Aloud</a>
+    </div>
+    <div class="duo-promo-image ra-promo-image"><img src="assets/read-aloud/promo.webp" width="852" height="900" loading="lazy" alt="Sutra showing a book with the spoken sentence highlighted, and the Read Aloud player with playback controls"></div>
+  </div>
+</section>
+
 <!-- ===== iPhone Duo ===== -->
 <section class="newsletter duo-promo" id="iphone-duo">
   <div class="wrap newsletter-wrap">
@@ -761,19 +804,6 @@
   </div>
 </section>
 
-<!-- ===== Read Aloud ===== -->
-<section class="newsletter ra-promo" id="read-aloud">
-  <div class="wrap newsletter-wrap">
-    <div class="newsletter-text">
-      <span class="eyebrow-dark">New: Read Aloud</span>
-      <h2>Does Sutra have free text to speech?</h2>
-      <p>Free, on-device text to speech powered by Kokoro TTS. Natural pacing and prosody, six voices, listening that continues with the screen off, and Fix Pronunciations for any name it gets wrong. Natural voices with no account, no subscription and no cloud: free to use, with nothing to sign up for. Available in Sutra 2.7.0 for iOS and 1.5.0 for Android.</p>
-      <a class="newsletter-btn" href="read-aloud.html">Explore Read Aloud</a>
-    </div>
-    <div class="duo-promo-image ra-promo-image"><img src="assets/read-aloud/promo.webp" width="852" height="900" loading="lazy" alt="Sutra showing a book with the spoken sentence highlighted, and the Read Aloud player with playback controls"></div>
-  </div>
-</section>
-
 <!-- ===== features ===== -->
 <section class="features" id="features">
   <div class="wrap">
@@ -783,17 +813,17 @@
     </div>
     <div class="card-grid">
       <div class="card"><span class="chip both">Both</span><h3>Bring your own server</h3><p>Connect Kavita, Calibre, Komga, or any OPDS server, plus WebDAV hosts like Synology. Everything works on your local network, with no cloud middleman.</p></div>
-      <div class="card"><span class="chip both">Both</span><h3>Gutenberg &amp; Standard Ebooks</h3><p>Project Gutenberg's 75,000+ public-domain classics and Standard Ebooks' typeset collection, no server required.</p></div>
-      <div class="card"><span class="chip both">Both</span><h3>Read Aloud</h3><p>Free, natural text to speech from Kokoro TTS voices that run on your device, with no account, no subscription and no cloud. Fix Pronunciations for names it gets wrong, with free <a href="packs.html">community pronunciation packs</a> to import. DRM-free MOBI needs Pro. <a href="read-aloud.html">See Read Aloud</a>.</p></div>
-      <div class="card"><span class="chip ios"><i class="dot"></i>iOS</span><h3>Series, Collections &amp; Favorites</h3><p>Series appear as grid tiles, and books from the same series stack with a count. Collections open in a consistent grid, and you can rename your own. Favorites is built in, always first, with its own heart-marked card.</p></div>
+      <div class="card"><span class="chip both">Both</span><h3>KOReader sync</h3><p>Stop on your KOReader device and carry on in Sutra, or the other way round. Free, with Calibre-Web-Automated, Grimmory, Booklore or your own sync server.{{product.ios_review_note}} <a href="koreader-sync.html">See KOReader sync</a>.</p></div>
+      <div class="card"><span class="chip both">Both</span><h3>Read Aloud</h3><p>Free, natural text to speech from Kokoro TTS voices that run on your device, with no account, no subscription and no cloud. Adjust the speed, and use Fix Pronunciations for names it gets wrong, with free <a href="packs.html">community pronunciation packs</a> to import. DRM-free MOBI needs Pro. <a href="read-aloud.html">See Read Aloud</a>.</p></div>
       <div class="card"><span class="chip both">Both</span><h3>EPUB, PDF, CBZ &amp; MOBI</h3><p>Themes, fonts, bookmarks, and in-book search. Open files from your device's file manager or any share sheet, no server required. {{product.tablet_layout}} iOS also offers page-curl turns. {{product.comic_spread_status}}</p></div>
       <div class="card"><span class="chip both">Both</span><h3>Panel-aware comics &amp; manga</h3><p>Panel Mode and right-to-left manga reading are available on iOS and Android for supported content. Full CBZ reading requires Pro. CBZ page streaming is available on supported Kavita and Komga setups; Komga also requires the account's Page Streaming permission.</p></div>
+      <div class="card"><span class="chip both">Both</span><h3>Pick up where you left off</h3><p>Your place syncs with Kavita, Calibre and Komga (Pro), and Sutra asks before it moves you.{{product.ios_finer_sync_note}} On iOS, iCloud also keeps position, bookmarks, and highlights in step across your devices, and on Android, Export keeps your data portable.</p></div>
+      <div class="card"><span class="chip both">Both</span><h3>Highlights, Notes &amp; Dictionary</h3><p>Highlight in color, add notes, and look up words in the built-in dictionary. On iOS, double-tap a word to define it, and footnotes open in a sheet so you never lose your place.</p></div>
+      <div class="card"><span class="chip ios"><i class="dot"></i>iOS</span><h3>Series, Collections &amp; Favorites</h3><p>Series appear as grid tiles, and books from the same series stack with a count. Collections open in a consistent grid, and you can rename your own. Favorites is built in, always first, with its own heart-marked card.</p></div>
+      <div class="card"><span class="chip both">Both</span><h3>Gutenberg &amp; Standard Ebooks</h3><p>Project Gutenberg's 75,000+ public-domain classics and Standard Ebooks' typeset collection, no server required.</p></div>
+      <div class="card"><span class="chip both">Both</span><h3>Reading Statistics</h3><p>A Stats tab tracks your reading time and progress across your library. On iOS you also get a streak, a swipeable activity chart, and time-remaining estimates that learn your speed for each format.</p></div>
       <div class="card"><span class="chip ios"><i class="dot"></i>iOS</span><h3>Auto-scrolling</h3><p>Set your pace and let the page flow. Swipe up or down to adjust speed on the fly, or tap to pause and resume. Perfect for hands-free reading.</p></div>
       <div class="card"><span class="chip and"><i class="dot"></i>Android</span><h3>Made for e-ink</h3><p>A dedicated e-ink display mode keeps reading crisp on e-ink screens.</p></div>
-      <div class="card"><span class="chip both">Both</span><h3>Highlights, Notes &amp; Dictionary</h3><p>Highlight in color, add notes, and look up words in the built-in dictionary. On iOS, double-tap a word to define it, and footnotes open in a sheet so you never lose your place.</p></div>
-      <div class="card"><span class="chip both">Both</span><h3>Pick up where you left off</h3><p>Reading progress syncs back to your Kavita and Komga servers. On iOS, iCloud also keeps position, bookmarks, and highlights in step across your devices, and on Android, Export keeps your data portable.</p></div>
-      <div class="card"><span class="chip both">Both</span><h3>Reading Statistics</h3><p>A Stats tab tracks your reading time and progress across your library. On iOS you also get a streak, a swipeable activity chart, and time-remaining estimates that learn your speed for each format.</p></div>
-      <div class="card"><span class="chip both">Both</span><h3>Try Before You Buy</h3><p>A limited preview may be available for supported CBZ and comic-shaped MOBI files. Full CBZ and DRM-free MOBI reading require Sutra Pro.</p></div>
     </div>
   </div>
 </section>
@@ -825,6 +855,7 @@
       <h2>How do I connect Sutra to my library?</h2>
     </div>
     <div class="card-grid">
+      <a class="card guide-card" href="koreader-sync.html"><h3>KOReader Sync</h3><p>Stop on your e-reader and carry on in Sutra. See supported servers and setup steps.</p></a>
       <a class="card guide-card" href="kavita-reader.html"><h3>Kavita Reader</h3><p>Connect a personal Kavita library on iPhone or Android.</p></a>
       <a class="card guide-card" href="komga-reader.html"><h3>Stream Your Komga Comics</h3><p>Start supported comics without downloading the full CBZ. See Pro and Page Streaming permission requirements.</p></a>
       <a class="card guide-card" href="comic-panel-reader.html"><h3>Ebooks &amp; Guided Comics Together</h3><p>Read regular EPUB books and panel-by-panel CBZ comics in one app. EPUB/PDF are free; full CBZ requires Pro.</p></a>
@@ -871,6 +902,8 @@
       <details class="faq-item"><summary>Is Sutra free?</summary><p>Sutra is a free download, and EPUB and PDF reading are free. Sutra Pro is a one-time purchase on each platform (${{pro_price_usd}} USD in the US) that adds full CBZ reading, DRM-free MOBI reading and Komga access.</p></details>
       <details class="faq-item"><summary>Does Sutra open DRM-protected books?</summary><p>No. Sutra reads DRM-free files only, so books locked to a retailer's app or device will not open.</p></details>
       <details class="faq-item"><summary>Which servers and libraries can I connect to Sutra?</summary><p>Sutra connects to supported Kavita, Komga, Calibre and Calibre-Web, WebDAV and OPDS libraries. Komga access requires Sutra Pro.</p></details>
+      <details class="faq-item"><summary>Does Sutra sync with KOReader?</summary><p>Yes. Sutra shares your reading position with KOReader through Calibre-Web-Automated, Grimmory, Booklore or your own KOReader sync server. It is free, and off until you turn it on for a library.{{product.ios_review_note}}</p></details>
+      <details class="faq-item"><summary>Does Sutra sync reading progress with Kavita, Komga and Calibre?</summary><p>Yes. EPUBs sync to the paragraph with Kavita's web reader, and your place in EPUBs syncs with Calibre Content Server once you turn it on. Komga, which needs Sutra Pro, syncs comics by page and downloaded EPUBs by chapter and how far through it you are.{{product.ios_finer_sync_note}}</p></details>
       <details class="faq-item"><summary>Can Sutra read comics and manga panel by panel?</summary><p>Yes. Panel Mode and right-to-left manga reading work on supported content. Full CBZ reading requires Sutra Pro.</p></details>
       <details class="faq-item"><summary>What is Read Aloud in Sutra?</summary><p>Read Aloud reads your books out loud using an on-device Kokoro voice, so it works without a cloud text-to-speech service.</p></details>
     </div>
@@ -920,10 +953,45 @@
       <div>
         <span class="eyebrow-dark">Where it's headed</span>
         <h2>What's new in Sutra?</h2>
-        <p id="current-releases">Read Aloud, free on-device text to speech, shipped in {{product.read_aloud_release}}. Current releases: iOS {{product.ios_release}} · Android {{product.android_release}}. <a href="changelog.html">Read the release notes →</a></p>
+        <p id="current-releases">KOReader sync is here, with closer Kavita, Komga and Calibre sync.{{product.ios_review_note}} Current releases: iOS {{product.ios_release}} · Android {{product.android_release}}. <a href="changelog.html">Read the release notes →</a></p>
       </div>
     </div>
     <div class="rm-src" id="rm-src">
+    <div class="version-list" id="lane-parity-2">
+      <div class="version" data-top="KOReader sync|Kavita, to the paragraph|Read Aloud at 0.5× to 3×">
+        <div><div class="version-num">Android 1.7.0</div><span class="version-status">Dec 24, 2026</span></div>
+        <ul>
+          <li><a href="koreader-sync.html">KOReader sync</a>: stop on your KOReader device and carry on in Sutra, through Calibre-Web-Automated, Grimmory, Booklore or your own sync server</li>
+          <li>Kavita, to the paragraph: your place in an EPUB syncs with Kavita's web reader, and you can share EPUB highlights both ways</li>
+          <li>Share your place in EPUBs with Calibre's web reader</li>
+          <li>Komga (Sutra Pro): downloaded EPUBs sync by chapter and how far through it you are</li>
+          <li>Grimmory's web reader opens at the place Sutra saved</li>
+          <li>Sutra asks before it moves you, and saves offline progress to send later</li>
+          <li>Read Aloud at 0.5× to 3×, starting at the top of the page you're on; Sutra offers the speeds your phone can keep up with</li>
+          <li>Choose which series, author or book a pronunciation pack applies to</li>
+          <li>The reader reopens on the same page, and Continue Reading shows only books you're reading</li>
+        </ul>
+      </div>
+      <div class="version" data-top="Read Aloud|Fix Pronunciations|Natural pacing">
+        <div><div class="version-num">iOS 2.7.0 / Android 1.5.0</div><span class="version-status">Dec 10–13, 2026</span></div>
+        <ul>
+          <li>Read Aloud: listen to English EPUB and MOBI books with a natural Kokoro voice that runs on your device, with no account and no cloud</li>
+          <li>Six voices, listening that continues with the screen off or the device locked, and a page that turns with the spoken word</li>
+          <li>Runs on iPhone and iPad with iOS 18 or later, iPhone Duo, and Android phones and tablets with Android 12 or later and at least 4 GB of RAM</li>
+          <li>Fix Pronunciations: scan a book for names, accept a suggestion or type your own respelling, and apply fixes across books, series and authors</li>
+          <li>Import and export pronunciation packs, with iCloud sync on iOS</li>
+          <li>Natural pacing: pauses at clause boundaries, longer pauses between paragraphs and at scene breaks, and shorter pauses at faster speeds</li>
+          <li>Browse while it reads, then tap Return to Narration, with two-page spreads on iPad, iPhone Duo and tablets in landscape</li>
+          <li>Better search: results grouped by chapter, a match bar such as "3 of 12", and Match case and Whole words</li>
+          <li>Privacy switches together in Settings, and accessibility support for VoiceOver, Switch Control and TalkBack</li>
+          <li>Tidier Settings, with long explanations behind an (i) button</li>
+          <li>Gutenberg maintenance notice, honest server status, and Kavita series that sort in the right order</li>
+          <li>Downloads that stay put offline, large comic archives that open, and Kavita PDFs that stay where you jump</li>
+          <li>Books stay private: pages in a book can no longer load images, fonts or scripts from the internet</li>
+          <li>Safer connections, safer streaming and imports, and faster, lighter large books and comics</li>
+        </ul>
+      </div>
+    </div>
     <div class="version-list" id="lane-parity">
       <div class="version" data-top="Recently Added sort|Page curl on Android|Footnote popups fixed">
         <div><div class="version-num">iOS 2.4.1 / Android 1.3.0</div><span class="version-status">Oct 22–23, 2026</span></div>
@@ -941,27 +1009,6 @@
           <li>Next-in-series banner at the end of a book</li>
           <li>Reading menu and PDF improvements</li>
           <li>Smaller improvements, including import results and a smaller download</li>
-        </ul>
-      </div>
-    </div>
-    <div class="version-list" id="lane-parity-2">
-      <div class="version" data-top="Read Aloud|Fix Pronunciations|Natural pacing">
-        <div><div class="version-num">iOS 2.7.0 / Android 1.5.0</div><span class="version-status">iOS Dec 13 · Android Dec 10</span></div>
-        <ul>
-          <li>Read Aloud: listen to English EPUB and MOBI books with a natural Kokoro voice that runs on your device, with no account and no cloud</li>
-          <li>Six voices, listening that continues with the screen off or the device locked, and a page that turns with the spoken word</li>
-          <li>Runs on iPhone and iPad with iOS 18 or later, iPhone Duo, and Android phones and tablets with Android 12 or later and at least 4 GB of RAM</li>
-          <li>Fix Pronunciations: scan a book for names, accept a suggestion or type your own respelling, and apply fixes across books, series and authors</li>
-          <li>Import and export pronunciation packs, with iCloud sync on iOS</li>
-          <li>Natural pacing: pauses at clause boundaries, longer pauses between paragraphs and at scene breaks, and shorter pauses at faster speeds</li>
-          <li>Browse while it reads, then tap Return to Narration, with two-page spreads on iPad, iPhone Duo and tablets in landscape</li>
-          <li>Better search: results grouped by chapter, a match bar such as "3 of 12", and Match case and Whole words</li>
-          <li>Privacy switches together in Settings, and accessibility support for VoiceOver, Switch Control and TalkBack</li>
-          <li>Tidier Settings, with long explanations behind an (i) button</li>
-          <li>Gutenberg maintenance notice, honest server status, and Kavita series that sort in the right order</li>
-          <li>Downloads that stay put offline, large comic archives that open, and Kavita PDFs that stay where you jump</li>
-          <li>Books stay private: pages in a book can no longer load images, fonts or scripts from the internet</li>
-          <li>Safer connections, safer streaming and imports, and faster, lighter large books and comics</li>
         </ul>
       </div>
     </div>
@@ -1152,10 +1199,19 @@
       </div>
     </div>
     <div class="version-list" id="lane-next">
-      <div class="version" data-top="KOReader Sync">
-        <div><div class="version-num label">KOReader Sync</div><span class="version-status">Upcoming</span></div>
+      <div class="version" data-top="KOReader sync|Kavita, to the paragraph|Read Aloud at 0.5× to 3×">
+        <div><div class="version-num label">iOS 2.9.0</div><span class="version-status">Upcoming</span></div>
         <ul>
-          <li>KOReader Sync, on iOS and Android together</li>
+          <li>In App Store review now</li>
+          <li><a href="koreader-sync.html">KOReader sync</a>: stop on your KOReader device and carry on in Sutra, through Calibre-Web-Automated, Grimmory, Booklore or your own sync server</li>
+          <li>Kavita, to the paragraph: your place in an EPUB syncs with Kavita's web reader, and you can share EPUB highlights both ways</li>
+          <li>Share your place in EPUBs with Calibre's web reader</li>
+          <li>Komga (Sutra Pro): downloaded EPUBs sync by chapter and how far through it you are</li>
+          <li>Grimmory's web reader opens at the place Sutra saved</li>
+          <li>Sutra asks before it moves you, and saves offline progress to send later</li>
+          <li>Read Aloud at 0.5× to 3×, starting at the top of the page you're on</li>
+          <li>Choose which series, author or book a pronunciation pack applies to</li>
+          <li>Covers and summaries offline, smoother large libraries, and support for servers with self-signed certificates</li>
         </ul>
       </div>
       <div class="version" data-top="Localization">
@@ -1174,7 +1230,7 @@
     </div>
     <div class="rm-tl" id="rm-tl" hidden>
       <div class="rm-legend">
-        <span><i class="lg ios"></i>iOS</span><span><i class="lg and"></i>Android</span><span><i class="lg next"></i>Upcoming, on both</span>
+        <span><i class="lg ios"></i>iOS</span><span><i class="lg and"></i>Android</span><span><i class="lg next"></i>Upcoming</span>
         <span class="rm-hint">Hover or tap a release to see everything in it. Scroll or use the arrows for older releases</span>
       </div>
       <div class="rm-wrap"><button type="button" class="rm-arrow left" id="rm-left" aria-label="Scroll timeline left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><div class="rm-scroll" id="rm-scroll"><div class="rm-track" id="rm-track"></div></div><button type="button" class="rm-arrow right" id="rm-right" aria-label="Scroll timeline right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
@@ -1190,7 +1246,7 @@
   <div class="wrap">
     <div class="foot-pride">
       Proudly Made in Canada
-      <img src="assets/maple_leaf.png" width="34" height="37" alt="" aria-hidden="true">
+      <img src="assets/maple_leaf.png" loading="lazy" width="34" height="37" alt="" aria-hidden="true">
     </div>
     <p class="foot-maker">Made by <a href="about.html">Koustav Dasgupta</a>, an independent developer in Canada · <a href="https://github.com/koustavdg" rel="noopener">GitHub</a></p>
     <div class="foot-sitemap">
@@ -1211,6 +1267,7 @@
         <a href="comic-panel-reader.html">Panel-by-panel comic reader</a>
         <a href="opds-reader.html">OPDS reader</a>
         <a href="calibre-reader.html">Calibre reader</a>
+        <a href="koreader-sync.html">KOReader sync</a>
         <a href="changelog.html">Changelog</a>
         <a href="drm-free.html">Where to Legally Buy DRM-Free Books</a>
         <a href="feedback.html">Contact &amp; Feedback — Feature Requests &amp; Bugs</a>
@@ -1240,8 +1297,8 @@
   var PLAY_URL = '{{android_store}}';
   var RESPONSIVE_IMAGES = {{responsive_images}};
   var MEDIA = {
-    ios: { video: 'assets/sutra-preview-ios.mp4?v=sketch-20261029', poster: 'assets/sutra-preview-ios-poster.jpg', back: 'assets/optimized/ios-hero.webp', lib: 'assets/optimized/ios-library.webp', pro: 'assets/optimized/ios-pro.webp', ra: 'assets/optimized/ios-read-aloud.webp', comics: 'assets/screenshots/05-comics.mp4', comicsPoster: 'assets/screenshots/05-comics-poster.jpg', scroll: 'assets/screenshots/06-autoscroll.mp4', scrollPoster: 'assets/optimized/ios-autoscroll.jpg', cap: '<span class="chip ios"><i class="dot"></i>iOS</span> iPhone and iPad' },
-    android: { video: 'assets/sutra-preview-android.mp4?v=sketch-20261029', poster: 'assets/sutra-preview-android-poster.jpg', back: 'assets/screenshots/android/hero-library.webp', lib: 'assets/screenshots/android/hero-library.webp', pro: 'assets/screenshots/android/07-pro.webp', ra: 'assets/screenshots/android/08-read-aloud.webp', comics: 'assets/screenshots/android/05-comics.mp4', comicsPoster: 'assets/optimized/android-comics.jpg', scroll: 'assets/screenshots/android/06-autoscroll.mp4', scrollPoster: 'assets/optimized/android-autoscroll.jpg', cap: '<span class="chip and"><i class="dot"></i>Android</span> Phones, tablets, and e-ink display mode' }
+    ios: { video: 'assets/sutra-preview-ios.mp4?v=20261224', poster: 'assets/sutra-preview-ios-poster.jpg', back: 'assets/optimized/ios-hero.webp', lib: 'assets/optimized/ios-library.webp', pro: 'assets/optimized/ios-pro.webp', ra: 'assets/optimized/ios-read-aloud.webp', comics: 'assets/screenshots/05-comics.mp4', comicsPoster: 'assets/screenshots/05-comics-poster.jpg', scroll: 'assets/screenshots/06-autoscroll.mp4', scrollPoster: 'assets/optimized/ios-autoscroll.jpg', cap: '<span class="chip ios"><i class="dot"></i>iOS</span> iPhone and iPad' },
+    android: { video: 'assets/sutra-preview-android.mp4?v=20261224', poster: 'assets/sutra-preview-android-poster.jpg', back: 'assets/screenshots/android/hero-library.webp', lib: 'assets/screenshots/android/hero-library.webp', pro: 'assets/screenshots/android/07-pro.webp', ra: 'assets/screenshots/android/08-read-aloud.webp', comics: 'assets/screenshots/android/05-comics.mp4', comicsPoster: 'assets/optimized/android-comics.jpg', scroll: 'assets/screenshots/android/06-autoscroll.mp4', scrollPoster: 'assets/optimized/android-autoscroll.jpg', cap: '<span class="chip and"><i class="dot"></i>Android</span> Phones, tablets, and e-ink display mode' }
   };
   var plat = null;
   var visibleVideos = new Set();
@@ -1301,10 +1358,24 @@
     }
   }
   function posterUrl(url){ return RESPONSIVE_IMAGES[url] ? RESPONSIVE_IMAGES[url].src : url; }
+  // Posters below the first screen wait until they are near, so they do not compete with the opening text.
+  var posters = new Map();
+  var posterObserver = 'IntersectionObserver' in window && new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      posterObserver.unobserve(entry.target);
+      entry.target.poster = posters.get(entry.target);
+    });
+  }, { rootMargin: '600px' });
+  function setPoster(video, url){
+    posters.set(video, url);
+    if (posterObserver) { posterObserver.unobserve(video); posterObserver.observe(video); }
+    else video.poster = url;
+  }
   function setVideo(id, url, poster){
     var src = document.getElementById(id);
     if (!src) return;
-    if (poster) src.parentNode.poster = posterUrl(poster);
+    if (poster) setPoster(src.parentNode, posterUrl(poster));
     if (src.getAttribute('src') === url) return;
     src.src = url;
     var v = src.parentNode;
@@ -1377,12 +1448,12 @@
     }).reverse();
   }
   var ios = read('lane-ios','ios'), post = read('lane-ios-post','ios'), and = read('lane-android','and'),
-      parity = read('lane-parity','merge','merge')[0], parity2 = read('lane-parity-2','merge','merge')[0],
+      parity = read('lane-parity','merge','merge')[0], parity2 = read('lane-parity-2','merge','merge'),
       next = read('lane-next','next','next').reverse();
   var CW = 150, X0 = 90, YI = 250, YA = 342, H = 530;
   var xi = function(i){ return X0 + i*CW; };
   var mergeCol = ios.length, andStart = mergeCol - and.length;
-  var nextCol = mergeCol + 1 + post.length + (parity2 ? 1 : 0);
+  var nextCol = mergeCol + 1 + post.length + parity2.length;
   var W = xi(nextCol + next.length) + 140;
   var track = document.getElementById('rm-track'); track.style.width = W + 'px';
   var xm = xi(mergeCol), xa0 = xi(andStart) - 30, xs = xi(nextCol - 1);
@@ -1408,18 +1479,19 @@
   and.forEach(function(d,i){ node(d, xi(andStart+i), YA, 'and', true); });
   node(parity, xm, YI, 'merge', false);
   post.forEach(function(d,i){ node(d, xi(mergeCol+1+i), YI, 'ios', false); });
-  if (parity2) node(parity2, xi(mergeCol+1+post.length), YI, 'merge', false);
+  parity2.forEach(function(d,i){ node(d, xi(mergeCol+1+post.length+i), YI, /iOS/.test(d.ver) ? 'merge' : 'and', false); });
   next.forEach(function(d,i){ node(d, xi(nextCol+i), YI, 'next', false); });
   html += '<span class="rm-lane-name" style="left:'+(xi(0)-30)+'px;top:'+(YI+26)+'px;color:#2B1B46">iOS</span>'+
           '<span class="rm-lane-name" style="left:'+xa0+'px;top:'+(YA-34)+'px;color:#2F6B4F">Android</span>';
   track.innerHTML = html;
 
-  var latest = all.indexOf(parity2 || (post.length ? post[post.length-1] : parity));
+  var latest = all.indexOf(parity2[parity2.length-1] || (post.length ? post[post.length-1] : parity));
   var detail = document.getElementById('rm-detail'), nodes = track.querySelectorAll('.rm-node'), cards = track.querySelectorAll('.rm-card');
   function chips(d){
-    if (d.kind==='merge') return '<span class="chip ios"><i class="dot"></i>iOS</span><span class="chip and"><i class="dot"></i>Android</span>';
-    if (d.kind==='next') return '<span class="chip both">iOS + Android</span>';
-    return d.plat==='ios' ? '<span class="chip ios"><i class="dot"></i>iOS</span>' : '<span class="chip and"><i class="dot"></i>Android</span>';
+    var iosChip = '<span class="chip ios"><i class="dot"></i>iOS</span>', andChip = '<span class="chip and"><i class="dot"></i>Android</span>';
+    if (d.kind==='merge') return (/iOS/.test(d.ver) ? iosChip : '') + (/Android/.test(d.ver) ? andChip : '');
+    if (d.kind==='next') return /^iOS/.test(d.ver) ? iosChip : '<span class="chip both">iOS + Android</span>';
+    return d.plat==='ios' ? iosChip : andChip;
   }
   function show(i, scroll){
     var d = all[i];
@@ -1442,10 +1514,10 @@
 
   var vlist = document.getElementById('rm-vlist');
   function startDate(s){ var m = s.match(/([A-Za-z]{3}) (\d{1,2})[^,]*, (\d{4})/); return m ? Date.parse(m[1]+' '+m[2]+', '+m[3]) : Number.MAX_SAFE_INTEGER; }
-  var shipped = ios.concat(post, and, [parity], parity2 ? [parity2] : []).sort(function(a,b){ return startDate(b.date) - startDate(a.date); });
+  var shipped = ios.concat(post, and, [parity], parity2).sort(function(a,b){ return startDate(b.date) - startDate(a.date); });
   var order = shipped.concat(next);
   vlist.innerHTML = order.map(function(d,k){
-    var cls = d.kind==='merge' ? 'merge' : d.kind==='next' ? 'next' : d.plat;
+    var cls = d.kind==='merge' ? (/iOS/.test(d.ver) ? 'merge' : 'and') : d.kind==='next' ? 'next' : d.plat;
     return '<li class="rm-vitem '+cls+'"><button type="button" class="rm-vbtn" aria-expanded="false">'+
       '<span class="rm-vtitle">'+title(d)+'</span><span class="rm-vdate">'+(d.kind==='next'?'Upcoming':d.date)+'</span>'+
       '<ul class="rm-vtop">'+d.top.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul>'+

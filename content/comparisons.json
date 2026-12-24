@@ -60,7 +60,7 @@
       "benefits": [
         ["Start large comics without the full download", "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission. Readest also documents streaming for compatible OPDS-PSE catalogs [R3]; streaming is not exclusive to Sutra."],
         ["A comic reader built for small screens", "Sutra's custom panel detection lets you navigate comics one panel at a time. Lanczos-3 image resampling is available on both platforms. No comparative panel-detection or rendering benchmark is claimed."],
-        ["Connect your personal collection", "Use Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV and compatible OPDS catalogs. A compatible OPDS feed from Grimmory or Booklore is catalog access; sync depends on separate capabilities."],
+        ["Connect your personal collection", "Use Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV and compatible OPDS catalogs. A compatible OPDS feed from Grimmory or Booklore is catalog access; KOReader sync is a separate setting you turn on for each library.{{product.ios_review_note}}"],
         ["No app analytics", "Sutra adds no analytics or tracking and does not share personal information. Readest documents optional anonymous aggregated telemetry, off by default for new installs [R2]."]
       ],
       "columns": ["Decision point", "Sutra", "Readest"],
@@ -70,14 +70,14 @@
         ["Where you read", "iPhone, iPad and Android", "iOS, Android, Windows, macOS, Linux and the web [R1]"],
         ["Library access", "Supported server integrations, WebDAV and OPDS", "OPDS catalogs and Calibre plugin [R3]"],
         ["Comic page streaming", "Supported Kavita/Komga endpoints with Pro", "OPDS-PSE streaming documented; compatible catalog required [R3]"],
-        ["Sync", "iCloud on iOS; Android export; native Kavita/Komga progress. Cross-platform progress, highlights and notes sync in development", "Built-in cloud sync (Free plan: 500 MB, 3 devices). Syncing through your own WebDAV, Google Drive, OneDrive, iCloud Drive or S3 storage needs Plus, Pro or the one-time Full Customization [R1]"],
+        ["Sync", "iCloud on iOS; Android export; Kavita and Komga (Pro) progress; KOReader and Calibre progress, and EPUB highlights with Kavita.{{product.ios_finer_sync_note}}", "Built-in cloud sync (Free plan: 500 MB, 3 devices). Syncing through your own WebDAV, Google Drive, OneDrive, iCloud Drive or S3 storage needs Plus, Pro or the one-time Full Customization [R1]"],
         ["Read Aloud", "Free on-device Kokoro voices for English EPUB on iOS and Android; DRM-free MOBI needs Pro", "AI read aloud on the free plan; paid plans add unlimited hours and premium voices [R1]"],
         ["Source code", "Not open source; bug reports and feature requests are tracked publicly on GitHub", "Open source under AGPL-3.0 [R1]"],
         ["Pronunciation workflow", "Series, author, book and all-books fixes, with shareable packs and a free community pack library", "TTS-only replacement rules with selection, book or library scope [R2]"]
       ],
       "table_note": "Readest does not require a subscription for ordinary reading. A one-time Readest pack does not include all subscription services. Prices and entitlements should be checked for your storefront and needs. Sources checked November 21, 2026.",
       "choose_title": "When Readest may fit you better",
-      "choose": "Readest is worth considering if you want desktop and browser reading, translation, an open-source app, or a cloud library with highlights and notes across platforms. Sutra is developing cross-platform highlights and notes sync alongside reading-progress sync through KOSync. These capabilities are not yet released. Choose based on the features available today, rather than future plans.",
+      "choose": "Readest is worth considering if you want desktop and browser reading, translation, an open-source app, or a cloud library with highlights and notes across platforms. Sutra syncs your reading position through servers you choose, and shares EPUB highlights with Kavita, but it has no cloud library of its own.{{product.ios_review_note}}",
       "caveat": "Sutra does not currently support CBR or DRM-protected books. CBR/RAR support is in active development. Komga remains Pro until the planned free-access change ships. We have not run a hands-on comparison of both apps with the same library.",
       "proof_title": "See what guided comics look like in Sutra",
       "proof": "This Sutra demonstration shows panel-by-panel reading. For a personal-server setup, follow the Kavita, Komga or Calibre guide linked below.",
@@ -116,7 +116,7 @@
       "table_note": "Panels has a one-time purchase option as well as subscriptions. Its listing says the one-time purchase unlocks the current major version's features. App Store privacy disclosures are supplied by the developer, not independently verified by Apple. Checked November 21, 2026.",
       "choose_title": "When Panels may fit you better",
       "choose": "If your collection is mainly comics and you need CBR today or a Mac reader, Panels may fit better. Guided reading and OPDS are shared capabilities, not Sutra exclusives. This comparison explains product fit; we have not established that Sutra detects panels more accurately or renders pages better.",
-      "caveat": "Sutra's CBR and KOSync are development work, not available reasons to switch today. Read Aloud is available. {{product.tablet_layout}} {{product.comic_spread_status}} Current Komga access is Pro; making the connection free is planned separately.",
+      "caveat": "Sutra's CBR support is development work, not an available reason to switch today. Read Aloud is available. {{product.tablet_layout}} {{product.comic_spread_status}} Current Komga access is Pro; making the connection free is planned separately.",
       "proof_title": "A small screen can still suit a big comic",
       "proof": "Watch Sutra's existing panel-reading demonstration. Full CBZ reading requires Pro; compare the experience with your own authorized files and the devices you use.",
       "sources": ["P1"]
@@ -203,8 +203,8 @@
       ],
       "table_note": "Based on KOReader's published project page and wiki, checked December 22, 2026. A feature not listed there is not proved absent; plugins may add to it.",
       "choose_title": "When KOReader may fit you better",
-      "choose": "If you read on a Kindle or Kobo, need DjVu or FB2, or want to adjust margins, fonts and styles in detail, KOReader is the better fit [K1].",
-      "caveat": "Sutra does not run on Kindle or Kobo e-readers. CBR, DRM-protected books and KOSync are not supported today. We have not run a hands-on comparison of both apps with the same library.",
+      "choose": "If you read on a Kindle or Kobo, need DjVu or FB2, or want to adjust margins, fonts and styles in detail, KOReader is the better fit [K1]. You can also use both: Sutra shares your reading position with KOReader through a sync server you choose.{{product.ios_review_note}}",
+      "caveat": "Sutra does not run on Kindle or Kobo e-readers. CBR and DRM-protected books are not supported today. We have not run a hands-on comparison of both apps with the same library.",
       "proof_title": "Guided comics on a phone",
       "proof": "See Sutra's existing panel-reading demonstration. It shows Sutra's workflow and is not a side-by-side test.",
       "sources": [

@@ -37,7 +37,7 @@ test('mobile homepage keeps both hero images visible and offers playback if auto
 
 test('Help structured data matches its content and deep links', async ({ page }) => {
   await page.goto('/help.html');
-  const graph = await page.locator('script[type="application/ld+json"]').evaluate(el => JSON.parse(el.textContent)['@graph']);
+  const graph = await page.locator('script[type="application/ld+json"]').evaluateAll(els => els.flatMap(el => JSON.parse(el.textContent)['@graph']));
   const normalize = text => text.replace(/\s+/g, ' ').trim();
   const howTos = graph.filter(item => item['@type'] === 'HowTo');
   expect(howTos).toHaveLength(2);
@@ -51,7 +51,7 @@ test('Help structured data matches its content and deep links', async ({ page })
     }
   }
   const faq = graph.find(item => item['@type'] === 'FAQPage');
-  expect(faq.mainEntity).toHaveLength(12);
+  expect(faq.mainEntity).toHaveLength(24);
   for (const question of faq.mainEntity) {
     const url = new URL(question.url);
     expect(url.origin + url.pathname).toBe('https://sutra-reader.com/help.html');
@@ -108,6 +108,7 @@ for (const width of [390, 1440]) {
 }
 
 test('landing pages pass axe and overflow checks at mobile, 200%-zoom width, and desktop', async ({ page }) => {
+  test.slow(); // axe on every landing page at three widths does not reliably fit in 30 s
   for (const width of [390, 720, 1440]) {
     for (const path of pages) {
       await page.setViewportSize({ width, height: 900 });
@@ -120,22 +121,25 @@ test('landing pages pass axe and overflow checks at mobile, 200%-zoom width, and
   }
 });
 
-test('shared streaming demo plays and provides captions and a transcript', async ({ page }) => {
-  for (const path of ['kavita-reader.html', 'komga-reader.html']) {
+test('guide demos play and provide captions and a transcript', async ({ page }) => {
+  for (const [path, vtt, spoken, caption] of [
+    ['kavita-reader.html', '/assets/koreader-sync/kavita-demo.vtt', 'Resuming opens the same paragraph', 'Sutra opens at the same paragraph'],
+    ['komga-reader.html', '/assets/demos/reading-demo-ios.vtt', 'without first downloading the full book', 'without downloading the full book first'],
+  ]) {
     await page.goto(path);
     const video = page.locator('video');
     await expect(video).toHaveAttribute('controls', '');
     await expect(video.locator('track[kind="captions"]')).toHaveCount(1);
-    await expect(page.locator('details').filter({ hasText: 'Video transcript' })).toContainText('without first downloading the full book');
+    await expect(page.locator('details').filter({ hasText: 'Video transcript' })).toContainText(spoken);
     await video.evaluate(async element => {
       element.muted = true;
       await element.play();
     });
     await expect.poll(() => video.evaluate(element => element.currentTime)).toBeGreaterThan(0);
     await video.evaluate(element => element.pause());
-    const captions = await page.request.get('/assets/demos/reading-demo-ios.vtt');
+    const captions = await page.request.get(vtt);
     expect(captions.ok()).toBeTruthy();
-    expect(await captions.text()).toContain('without downloading the full book first');
+    expect(await captions.text()).toContain(caption);
   }
 });
 
