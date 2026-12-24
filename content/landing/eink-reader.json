@@ -72,7 +72,7 @@
   },
   {
    "q": "Can I read in KOReader on my e-reader and in Sutra on my phone?",
-   "a": "Yes. Sutra can share your reading position with KOReader through Calibre-Web-Automated, Grimmory, Booklore or your own KOReader sync server. It is free, and you turn it on for each library.{{product.ios_review_note}}"
+   "a": "Yes. Sutra can share your reading position with KOReader through Calibre-Web-Automated, Grimmory, Booklore or your own KOReader sync server. It is free, and you turn it on for each library."
   },
   {
    "q": "Is the e-ink mode free?",

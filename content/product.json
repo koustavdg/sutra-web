@@ -11,17 +11,14 @@
     "komga_access": "Komga access currently requires Sutra Pro.",
     "cbr_status": "CBR/RAR comic support is in development and planned for Pro.",
     "read_aloud_status": "Read Aloud with the on-device Kokoro voice is available in Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android.",
-    "sync_status": "Sutra 1.7.0 for Android can sync your reading position with KOReader through a KOReader sync server, for downloaded EPUB, PDF and CBZ books. EPUB highlights can be shared with Kavita. KOReader sync carries your place only. On iPhone and iPad, this needs Sutra 2.9.0, now in App Store review.",
-    "ios_review_note": " On iPhone and iPad, this needs Sutra 2.9.0, now in App Store review.",
-    "ios_finer_sync_note": " On iPhone and iPad, Kavita and Komga progress sync works today; paragraph-level Kavita sync, closer Komga EPUB sync, and KOReader and Calibre sync need Sutra 2.9.0, now in App Store review.",
-    "ios_sync_access": "Coming in 2.9.0",
+    "sync_status": "Sutra 2.9.0 for iOS and 1.7.0 for Android sync your reading position with KOReader through a KOReader sync server, for downloaded EPUB, PDF and CBZ books. EPUB highlights can be shared with Kavita. KOReader sync carries your place only.",
     "duo_release": "2.5.0",
     "tablet_layout": "Two-page side-by-side layouts are available on iPad and Android tablets in landscape.",
     "comic_spread_status": "Improved comic-spread detection and page pairing are in development; these enhancements are distinct from the two-page layouts already available.",
     "read_aloud_release": "Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android"
   },
   "current_releases": {
-    "ios": "2.7.0",
+    "ios": "2.9.0",
     "android": "1.7.0",
     "verified_at": "2026-12-24",
     "verified_by": "owner"
@@ -116,13 +113,13 @@
     },
     {
       "label": "KOReader sync",
-      "note": "Your place in EPUB, PDF and CBZ books. Full CBZ reading needs Pro.{{product.ios_review_note}}",
+      "note": "Your place in EPUB, PDF and CBZ books. Full CBZ reading needs Pro.",
       "free": "Included",
       "pro": "Included"
     },
     {
       "label": "Closer EPUB position sync",
-      "note": "Kavita, Calibre-Web-Automated and Grimmory, to the paragraph. Calibre, your place in the book. Komga (Pro), by chapter and how far through it you are.{{product.ios_review_note}}",
+      "note": "Kavita, Calibre-Web-Automated and Grimmory, to the paragraph. Calibre, your place in the book. Komga (Pro), by chapter and how far through it you are.",
       "free": "Included",
       "pro": "Included"
     },
