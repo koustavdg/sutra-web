@@ -60,7 +60,12 @@ class PublicationEnhancementTests(unittest.TestCase):
             self.assertEqual(page['url'], f'https://sutra-reader.com/{path.stem}.html')
             self.assertEqual(crumbs['itemListElement'][-1]['item'], page['url'])
             self.assertEqual(page['about']['@id'], 'https://sutra-reader.com/#sutra-app')
-            self.assertFalse(any(item['@type'] in ('AggregateRating', 'Review', 'FAQPage') for item in graph))
+            self.assertFalse(any(item['@type'] in ('AggregateRating', 'Review') for item in graph))
+            faq = next(item for item in graph if item['@type'] == 'FAQPage')
+            self.assertEqual([(q['name'], q['acceptedAnswer']['text']) for q in faq['mainEntity']],
+                             [(item['q'], item['a']) for item in json.loads(expand_facts(path.read_text()))['faq']])
+            for question in faq['mainEntity']:
+                self.assertIn(f'id="{question["url"].split("#")[1]}"', source)
 
     def test_every_page_has_identity_and_videos_are_described(self):
         for path in (ROOT / '_site').glob('*.html'):

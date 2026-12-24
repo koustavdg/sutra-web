@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import html
+from pathlib import Path
+
+# Inlined so the first paint does not wait for a second request.
+CSS = (Path(__file__).resolve().parents[1] / "assets/site-header.css").read_text(encoding="utf-8")
 
 # Menu groups, in order. (label, key) where key is the page file that marks the current page.
 # "home_only" items are shown only on the home page (they are anchors on it).
@@ -54,7 +58,7 @@ def render_header(current: str, ios_store: str, android_store: str) -> str:
         groups.append(f'<div class="ham-group" role="group" aria-labelledby="{gid}"><p class="ham-label" id="{gid}">{html.escape(label)}</p>{"".join(links)}</div>')
     cta = f'<a href="{html.escape(ios_store)}" class="ham-cta" data-store data-android="{html.escape(android_store)}">Get the app →</a>'
     return (
-        '<link rel="stylesheet" href="assets/site-header.css">'
+        f'<style>{CSS}</style>'
         '<script src="assets/site-header.js" defer></script>'
         '<header class="site-header"><div class="wrap nav">'
         '<a href="index.html" class="wordmark"><img src="assets/app-icon.png" alt="">Sutra: eBook &amp; Comic Reader</a>'

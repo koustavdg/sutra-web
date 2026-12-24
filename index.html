@@ -684,7 +684,7 @@
       <div class="phone-stage stage sketch-preview" id="hero-stage">
         <div class="phone back">
           <div class="notch"></div>
-          <img id="hero-back" src="assets/optimized/ios-hero.webp" width="600" height="1299" alt="Sutra library screen">
+          <img id="hero-back" loading="lazy" src="assets/optimized/ios-hero.webp" width="600" height="1299" alt="Sutra library screen">
         </div>
         <div class="phone front">
           <div class="notch"></div>
@@ -717,7 +717,7 @@
       </div>
       <div>
         <div class="phone"><div class="notch"></div>
-          <video controls muted loop playsinline preload="none" poster="assets/screenshots/05-comics-poster.jpg" aria-label="Panel-aware comic reading">
+          <video controls muted loop playsinline preload="none" aria-label="Panel-aware comic reading">
             <source id="shot-comics" src="assets/screenshots/05-comics.mp4" type="video/mp4">
           </video>
         </div>
@@ -725,7 +725,7 @@
       </div>
       <div>
         <div class="phone"><div class="notch"></div>
-          <video controls muted loop playsinline preload="none" poster="assets/optimized/ios-autoscroll.jpg" aria-label="Auto-scroll reading">
+          <video controls muted loop playsinline preload="none" aria-label="Auto-scroll reading">
             <source id="shot-scroll" src="assets/screenshots/06-autoscroll.mp4" type="video/mp4">
           </video>
         </div>
@@ -1232,7 +1232,7 @@
   <div class="wrap">
     <div class="foot-pride">
       Proudly Made in Canada
-      <img src="assets/maple_leaf.png" width="34" height="37" alt="" aria-hidden="true">
+      <img src="assets/maple_leaf.png" loading="lazy" width="34" height="37" alt="" aria-hidden="true">
     </div>
     <p class="foot-maker">Made by <a href="about.html">Koustav Dasgupta</a>, an independent developer in Canada · <a href="https://github.com/koustavdg" rel="noopener">GitHub</a></p>
     <div class="foot-sitemap">
@@ -1344,10 +1344,24 @@
     }
   }
   function posterUrl(url){ return RESPONSIVE_IMAGES[url] ? RESPONSIVE_IMAGES[url].src : url; }
+  // Posters below the first screen wait until they are near, so they do not compete with the opening text.
+  var posters = new Map();
+  var posterObserver = 'IntersectionObserver' in window && new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      posterObserver.unobserve(entry.target);
+      entry.target.poster = posters.get(entry.target);
+    });
+  }, { rootMargin: '600px' });
+  function setPoster(video, url){
+    posters.set(video, url);
+    if (posterObserver) { posterObserver.unobserve(video); posterObserver.observe(video); }
+    else video.poster = url;
+  }
   function setVideo(id, url, poster){
     var src = document.getElementById(id);
     if (!src) return;
-    if (poster) src.parentNode.poster = posterUrl(poster);
+    if (poster) setPoster(src.parentNode, posterUrl(poster));
     if (src.getAttribute('src') === url) return;
     src.src = url;
     var v = src.parentNode;

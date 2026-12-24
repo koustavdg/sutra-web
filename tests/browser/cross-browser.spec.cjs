@@ -215,6 +215,7 @@ test('home and key pages preserve layout, images and navigation', async ({ page 
     // Image load assertions catch silent error-placeholder substitutions as well.
     if (url === '/') {
       await expect(page.locator('#hero-back')).toBeVisible();
+      await page.locator('#hero-back').scrollIntoViewIfNeeded(); // it loads lazily
       await expect.poll(() => page.locator('#hero-back').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
       await page.locator('#hamburger').click();
       await expect(page.locator('#ham-menu a[href="help.html"]')).toBeVisible();

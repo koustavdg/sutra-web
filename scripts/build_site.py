@@ -95,7 +95,11 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
          'breadcrumb': {'@id': url + '#breadcrumb'}},
         {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE_URL + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': data['link_name'], 'item': url}]}]}
+            {'@type': 'ListItem', 'position': 2, 'name': data['link_name'], 'item': url}]},
+        {'@type': 'FAQPage', '@id': url + '#faq', 'mainEntity': [
+            {'@type': 'Question', 'name': item['q'], 'url': f'{url}#{anchor}',
+             'acceptedAnswer': {'@type': 'Answer', 'text': item['a']}}
+            for item, anchor in zip(data['faq'], faq_ids)]}]}
     related = "".join(f'<li><a href="{esc(name)}.html">{esc(all_pages[name]["link_name"])}</a></li>'
                       for name in data["related"])
     substitutions = {
