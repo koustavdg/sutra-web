@@ -41,6 +41,8 @@ PUBLIC_ASSETS = [
     "assets/read-aloud/read-aloud-demo.mp4", "assets/read-aloud/read-aloud-demo-poster.jpg",
     "assets/read-aloud/reader.webp", "assets/read-aloud/player.webp", "assets/read-aloud/voices.webp",
     "assets/read-aloud/fix-name.webp", "assets/read-aloud/promo.webp",
+    "assets/koreader-sync/koreader-demo.mp4", "assets/koreader-sync/koreader-demo-poster.jpg", "assets/koreader-sync/koreader-demo.vtt",
+    "assets/koreader-sync/kavita-demo.mp4", "assets/koreader-sync/kavita-demo-poster.jpg", "assets/koreader-sync/kavita-demo.vtt",
     "assets/koreader-sync/settings.webp", "assets/koreader-sync/resume.webp",
     "assets/koreader-sync/ipad-settings.webp", "assets/koreader-sync/ipad-resume.webp",
     "assets/koreader-sync/android-settings.webp", "assets/koreader-sync/android-resume.webp",

@@ -36,12 +36,12 @@
     {"q": "Is Kavita support free in Sutra?", "a": "Kavita library connection is free on iOS and Android. Full CBZ and DRM-free MOBI reading require Sutra Pro; EPUB and PDF reading are free."},
     {"q": "Can I use Kavita over Tailscale?", "a": "Sutra can connect when the Kavita server is reachable from the device over your network or VPN. Follow the setup guidance for your server and keep its OPDS key private."}
   ],
-  "image": "assets/demos/reading-demo-ios.mp4",
-  "poster": "assets/demos/reading-demo-ios.jpg",
-  "captions": "assets/demos/reading-demo-ios.vtt",
-  "pricing_note": "Connecting Kavita is free. A one-time Pro purchase adds full CBZ, DRM-free MOBI and comic page streaming.", "image_alt": "A comic opened and read in Sutra on an iPhone",
-  "proof_intro": "See Sutra stream a comic on iPhone: reading starts without downloading the whole book first. The demonstration does not identify the server; streaming requires a supported server setup and Sutra Pro.",
-  "transcript": "On an iPhone, a comic's details screen appears. The reader opens the comic without first downloading the full book, dismisses introductory navigation tips, and moves from the cover through several streamed pages. The server is not identified in the recording.",
+  "image": "assets/koreader-sync/kavita-demo.mp4",
+  "poster": "assets/koreader-sync/kavita-demo-poster.jpg",
+  "captions": "assets/koreader-sync/kavita-demo.vtt",
+  "pricing_note": "Connecting Kavita is free. A one-time Pro purchase adds full CBZ, DRM-free MOBI and comic page streaming.", "image_alt": "A book moving between Kavita's web reader and Sutra on iPhone at the same paragraph",
+  "proof_intro": "Read an EPUB in Kavita's web reader, carry on in Sutra, then go back. Each one opens at the paragraph where you stopped. EPUB position sync with Kavita is free.",
+  "transcript": "A novel is read in Kavita's web reader. The same book is opened in Sutra on an iPhone, which says the reading position changed and offers Stay here or Resume there. Resuming opens the same paragraph, highlighted on both screens. Reading continues in Sutra, and when the book is reopened in Kavita it lands on the paragraph last read in Sutra. There is no sound.",
   "help_url": "help.html#kavita",
   "related": ["komga-reader", "opds-reader", "calibre-reader"],
   "claim_ids": ["kavita-catalog-ios", "kavita-catalog-android", "kavita-sync-ios", "kavita-sync-android", "kavita-stream-ios", "kavita-stream-android", "epub-pdf-ios", "epub-pdf-android", "cbz-full-ios", "cbz-full-android", "mobi-full-ios", "mobi-full-android", "drm-ios", "drm-android"]
