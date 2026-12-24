@@ -164,12 +164,20 @@ class PublicationEnhancementTests(unittest.TestCase):
 
     def test_release_and_tablet_facts_are_shared_and_owner_confirmed(self):
         values = product_values()
-        self.assertEqual(values['ios_release'], '2.9.0')
+        self.assertEqual(values['ios_release'], '2.7.0')
         self.assertEqual(values['android_release'], '1.7.0')
         for name in ['index.html', 'help.html', 'llms.txt', 'llms-full.txt']:
             text = expand_facts((ROOT / name).read_text())
             self.assertIn(values['tablet_layout'], text)
             self.assertIn(values['comic_spread_status'], text)
+
+    def test_sync_pages_say_ios_is_in_review_until_it_ships(self):
+        values = product_values()
+        in_review = values['ios_release'] != '2.9.0'
+        for name in ['index', 'help', 'koreader-sync', 'read-aloud', 'kavita-reader', 'komga-reader',
+                     'calibre-reader', 'webdav-reader', 'opds-reader', 'eink-reader', 'private-reader', 'sutra-vs-koreader']:
+            source = (ROOT / f'_site/{name}.html').read_text()
+            self.assertEqual('now in App Store review' in source, in_review, name)
 
     def test_built_assets_are_responsive_and_fonts_are_local(self):
         for page in (ROOT / '_site').glob('*.html'):

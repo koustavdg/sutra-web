@@ -62,7 +62,7 @@
   },
   {
    "q": "Does Sutra sync across devices?",
-   "a": "On iOS, iCloud can sync reading position, bookmarks and highlights. On both platforms, Sutra can sync your reading position through a server you choose, such as Kavita, Komga or a KOReader sync server. Android has no iCloud sync and offers manual data export."
+   "a": "On iOS, iCloud can sync reading position, bookmarks and highlights. On both platforms, Sutra can sync your reading position with Kavita or Komga. It can also use a KOReader sync server you choose.{{product.ios_review_note}} Android has no iCloud sync and offers manual data export."
   }
  ],
  "image": "assets/optimized/ios-library.webp",

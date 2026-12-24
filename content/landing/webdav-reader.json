@@ -61,7 +61,7 @@
   },
   {
    "q": "Can Sutra sync my reading position for a WebDAV library?",
-   "a": "Yes, with a separate KOReader sync server. WebDAV has no progress sync of its own. In Edit Library, turn on Sync with KOReader, choose Other, and enter the sync server's address and login."
+   "a": "Yes, with a separate KOReader sync server. WebDAV has no progress sync of its own. In Edit Library, turn on Sync with KOReader, choose Other, and enter the sync server's address and login.{{product.ios_review_note}}"
   },
   {
    "q": "Is WebDAV free in Sutra?",

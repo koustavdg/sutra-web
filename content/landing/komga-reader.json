@@ -10,7 +10,7 @@
     "Stream supported comic pages on demand instead of waiting for the full CBZ download. Individual pages still transfer and may be cached; download the complete book for offline reading.",
     "Browse Komga libraries from Sutra using your server address and account credentials.",
     "Read full CBZ comics with Sutra Pro and use panel-by-panel reading on supported content.",
-    "Reading progress syncs with Komga: comics and PDFs by page, and downloaded EPUBs by chapter and how far through it you are. Server permissions and network reachability apply."
+    "Reading progress syncs with Komga: comics and PDFs by page, and downloaded EPUBs by chapter and how far through it you are.{{product.ios_finer_sync_note}} Server permissions and network reachability apply."
   ],
   "compatibility": [
     ["Komga connection", "iOS · Pro", "Android · Pro"],
