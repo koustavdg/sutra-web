@@ -80,8 +80,8 @@ Firefox build, not Firefox for Android. Mobile profiles do not reproduce every
 real-device policy. Autoplay can be denied by user/site settings, Low Power Mode,
 data-saving settings or OS policy; the site must not bypass them. Keep native
 controls and a poster for that case. With reduced motion, playback is purposely
-manual. Streaming setup-guide videos remain user-controlled (they include
-spoken audio/captions); only the muted homepage previews auto-start.
+manual. Demo videos on the other pages use `assets/video-autoplay.js`: they start
+muted, keep their controls, and leave playback alone once a visitor pauses or unmutes.
 
 Before release, check a physical iPhone in Safari and Firefox, Android Chrome
 and Firefox, and desktop Safari/Firefox/Chrome: normal power, Low Power Mode,

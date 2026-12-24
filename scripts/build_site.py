@@ -6,6 +6,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 from datetime import date
 from pathlib import Path
 from comparison_pages import render_comparisons
@@ -21,7 +22,7 @@ PUBLIC_FILES = [
     "7967774caec5b198d5114f406735e218.txt",
 ]
 PUBLIC_ASSETS = [
-    "assets/packs.js", "assets/site-header.css", "assets/site-header.js",
+    "assets/packs.js", "assets/site-header.css", "assets/site-header.js", "assets/video-autoplay.js",
     "assets/social-card.png", "assets/optimized/ios-hero.webp", "assets/optimized/ios-library.webp",
     "assets/optimized/ios-pro.webp", "assets/optimized/ios-read-aloud.webp", "assets/optimized/iphone-duo.webp", "assets/optimized/ios-autoscroll.jpg",
     "assets/optimized/android-autoscroll.jpg", "assets/optimized/android-comics.jpg",
@@ -60,10 +61,18 @@ def li(items: list[str]) -> str:
     return "".join(f"<li>{esc(item)}</li>" for item in items)
 
 
+def last_modified(page: str) -> str:
+    """<lastmod> from the last commit to the page's own source, or nothing outside a git checkout."""
+    slug = page.strip("/").removesuffix(".html") or "index"
+    source = next(p for p in (f"{slug}.html", f"content/landing/{slug}.json", "content/comparisons.json") if (ROOT / p).is_file())
+    result = subprocess.run(["git", "log", "-1", "--format=%cs", "--", source], cwd=ROOT, capture_output=True, text=True)
+    return f"<lastmod>{result.stdout.strip()}</lastmod>" if result.stdout.strip() else ""
+
+
 def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
     slug = data["slug"]
     image = data["image"]
-    media = (f'<video controls playsinline preload="metadata" poster="{esc(data["poster"])}" aria-label="{esc(data["image_alt"])}">'
+    media = (f'<video controls muted loop playsinline preload="metadata" poster="{esc(data["poster"])}" aria-label="{esc(data["image_alt"])}">'
              f'<source src="{esc(image)}" type="video/mp4"><track kind="captions" srclang="en" label="English captions" src="{esc(data["captions"])}" default></video>') if image.endswith(".mp4") else (
              f'<img src="{esc(image)}" alt="{esc(data["image_alt"])}" loading="lazy">')
     transcript = (f'<details><summary>Video transcript</summary><p>{esc(data["transcript"])}</p></details>'
@@ -179,7 +188,7 @@ def main() -> None:
         source = source.replace('{{responsive_images}}', json.dumps(responsive_media()))
         source = expand_facts(source)
         source = source.replace('{{privacy_policies}}', privacy_panels())
-        path.write_text(enhance_page(source), encoding='utf-8')
+        path.write_text(enhance_page(source, path.name), encoding='utf-8')
     for name in ('llms.txt', 'llms-full.txt'):
         path = OUT / name
         path.write_text(expand_facts(path.read_text()), encoding='utf-8')
@@ -200,7 +209,7 @@ def main() -> None:
     if len(urls) != len(set(urls)) or set(urls) != published:
         raise ValueError(f"Every public page must be in exactly one sitemap section; missing {sorted(published - set(urls))}, unknown {sorted(set(urls) - published)}")
     for name, paths in sections:
-        entries = "\n".join(f"  <url><loc>{SITE_URL}{path}</loc></url>" for path in paths)
+        entries = "\n".join(f"  <url><loc>{SITE_URL}{path}</loc>{last_modified(path)}</url>" for path in paths)
         (OUT / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '\n</urlset>\n', encoding="utf-8")
     index = "\n".join(f"  <sitemap><loc>{SITE_URL}/{name}</loc></sitemap>" for name, _ in sections)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + index + '\n</sitemapindex>\n', encoding="utf-8")

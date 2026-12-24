@@ -37,7 +37,7 @@ test('mobile homepage keeps both hero images visible and offers playback if auto
 
 test('Help structured data matches its content and deep links', async ({ page }) => {
   await page.goto('/help.html');
-  const graph = await page.locator('script[type="application/ld+json"]').evaluate(el => JSON.parse(el.textContent)['@graph']);
+  const graph = await page.locator('script[type="application/ld+json"]').evaluateAll(els => els.flatMap(el => JSON.parse(el.textContent)['@graph']));
   const normalize = text => text.replace(/\s+/g, ' ').trim();
   const howTos = graph.filter(item => item['@type'] === 'HowTo');
   expect(howTos).toHaveLength(2);

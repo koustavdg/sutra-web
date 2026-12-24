@@ -7,7 +7,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOCIAL_IMAGE = 'https://sutra-reader.com/assets/social-card.png'
+SITE_URL = 'https://sutra-reader.com'
+SOCIAL_IMAGE = SITE_URL + '/assets/social-card.png'
 
 
 def responsive_manifest():
@@ -169,8 +170,52 @@ class Images(HTMLParser):
             self.replacements.append((raw, updated[:-1] + f' width="{width}" height="{height}">'))
 
 
-def enhance_page(source):
+# Demo videos described for search engines: path -> (name, description, first published, seconds).
+VIDEOS = {
+    'assets/sutra-preview-ios.mp4': ('Sutra app preview', 'A short tour of Sutra on iPhone, including full-page and panel-by-panel comics.', '2026-10-23', 23),
+    'assets/read-aloud/read-aloud-demo.mp4': ('Read Aloud in Sutra', 'Read Aloud narrates a book in Sutra on iPhone, with the spoken sentence highlighted on the page.', '2026-12-09', 29),
+    'assets/koreader-sync/koreader-demo.mp4': ('KOReader sync in Sutra', 'A book moves between KOReader and Sutra on iPhone and opens at the same paragraph.', '2026-12-24', 27),
+    'assets/koreader-sync/kavita-demo.mp4': ('Kavita sync in Sutra', "A book moves between Kavita's web reader and Sutra on iPhone and opens at the same paragraph.", '2026-12-24', 27),
+    'assets/demos/reading-demo-ios.mp4': ('Streaming a comic in Sutra', 'A comic opens in Sutra on iPhone without downloading the whole file first.', '2026-10-27', 28),
+    'assets/screenshots/05-comics-muted.mp4': ('Panel-by-panel comics in Sutra', 'Sutra moves through a comic page one panel at a time.', '2026-10-27', 18),
+}
+
+
+def page_schema(source, name):
+    """JSON-LD for the page's demo videos, plus page identity where the page has none of its own."""
+    graph = []
+    if name != 'index.html' and 'BreadcrumbList' not in source:
+        url = f'{SITE_URL}/{name}'
+        title = html.unescape(re.search(r'<title>(.*?)</title>', source)[1])
+        description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', source)[1])
+        heading = html.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1\b.*?</h1>', source, re.S)[0])).strip()
+        graph += [
+            {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': description,
+             'inLanguage': 'en', 'about': {'@id': SITE_URL + '/#sutra-app'},
+             'publisher': {'@id': SITE_URL + '/#organization'}, 'breadcrumb': {'@id': url + '#breadcrumb'}},
+            {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE_URL + '/'},
+                {'@type': 'ListItem', 'position': 2, 'name': heading, 'item': url}]}]
+    for tag, path in re.findall(r'(<video\b[^>]*>)\s*<source[^>]*\bsrc="/?([^"?]+)', source):
+        if path not in VIDEOS:
+            if name == 'index.html':
+                continue  # the home page's smaller clips repeat what its app preview shows
+            raise ValueError(f'{name}: describe {path} in VIDEOS')
+        title, description, published, seconds = VIDEOS[path]
+        poster = re.search(r'\bposter="/?([^"]+)"', tag)[1]
+        graph.append({'@type': 'VideoObject', 'name': title, 'description': description, 'uploadDate': published,
+                      'duration': f'PT{seconds}S', 'thumbnailUrl': f'{SITE_URL}/{poster}', 'contentUrl': f'{SITE_URL}/{path}'})
+    if not graph:
+        return ''
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
+    return f'<script type="application/ld+json">{data}</script>\n'
+
+
+def enhance_page(source, name='index.html'):
     source = local_fonts(source)
+    if '<video' in source and name != 'index.html':
+        source = source.replace('</head>', '<script src="assets/video-autoplay.js" defer></script>\n</head>', 1)
+    source = source.replace('</head>', page_schema(source, name) + '</head>', 1)
     # Preserve the timeline's lane IDs for JavaScript, but put the newer iOS
     # release ahead of the old shared release in the no-JavaScript reading order.
     pattern = r'(<div class="version-list" id="lane-parity">.*?)(<div class="version-list" id="lane-ios-post">.*?)(?=<div class="version-list" id="lane-ios">)'

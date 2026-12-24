@@ -62,6 +62,19 @@ class PublicationEnhancementTests(unittest.TestCase):
             self.assertEqual(page['about']['@id'], 'https://sutra-reader.com/#sutra-app')
             self.assertFalse(any(item['@type'] in ('AggregateRating', 'Review', 'FAQPage') for item in graph))
 
+    def test_every_page_has_identity_and_videos_are_described(self):
+        for path in (ROOT / '_site').glob('*.html'):
+            source = path.read_text()
+            blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)]
+            nodes = [node for block in blocks for node in block.get('@graph', [block])]
+            if path.name != 'index.html':
+                self.assertEqual(sum(n['@type'] == 'BreadcrumbList' for n in nodes), 1, path.name)
+                self.assertEqual(sum(n['@type'] == 'VideoObject' for n in nodes), source.count('<video'), path.name)
+                self.assertEqual('assets/video-autoplay.js' in source, '<video' in source, path.name)
+            for video in (n for n in nodes if n['@type'] == 'VideoObject'):
+                for key in ('contentUrl', 'thumbnailUrl'):
+                    self.assertTrue((ROOT / '_site' / video[key].split('.com/')[1]).is_file(), video[key])
+
     def test_guide_navigation_and_answer_links_have_unique_targets(self):
         for path in (ROOT / 'content/landing').glob('*.json'):
             source = (ROOT / '_site' / (path.stem + '.html')).read_text()
