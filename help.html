@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Help and FAQ — Sutra</title>
-<meta name="description" content="Connect Sutra to your server and find answers about iPhone Duo two-page reading, libraries, catalogs, file formats, and troubleshooting.">
+<meta name="description" content="Connect Sutra to your server and find answers about KOReader sync, iPhone Duo two-page reading, libraries, catalogs, file formats, and troubleshooting.">
 <link rel="canonical" href="https://sutra-reader.com/help.html">
 <script type="application/ld+json">
 {
@@ -106,6 +106,78 @@
           "name": "Does Sutra collect my reading data?",
           "url": "https://sutra-reader.com/help.html#developer-data",
           "acceptedAnswer": {"@type": "Answer", "text": "No. The developer collects no reading data, and Sutra has no account system, analytics or telemetry. Some features contact other services at your request: the online dictionary (only after you say yes, and you can change it with the Look up unknown words online switch in Settings → Privacy & Data), voice downloads, iCloud sync on iPhone and iPad, and the servers you connect. Each one is listed in the privacy policy."}
+        },
+        {
+          "@type": "Question",
+          "name": "How do I sync with KOReader?",
+          "url": "https://sutra-reader.com/help.html#koreader-sync",
+          "acceptedAnswer": {"@type": "Answer", "text": "Open the library's settings, choose Edit Library (Edit on Android), and turn on Sync with KOReader. Pick your server, enter its login, and tap Check Connection. Sync starts once the check succeeds. Then point KOReader at the same sync server. It is free on iOS and Android, and off until you turn it on."}
+        },
+        {
+          "@type": "Question",
+          "name": "Which servers work with KOReader sync?",
+          "url": "https://sutra-reader.com/help.html#koreader-servers",
+          "acceptedAnswer": {"@type": "Answer", "text": "Calibre-Web-Automated, Grimmory, Booklore, or your own KOReader sync server. Kavita and Komga libraries don't show this setting, because Sutra syncs with them directly. Plain Calibre has no KOReader sync server."}
+        },
+        {
+          "@type": "Question",
+          "name": "How do I set up KOReader sync with Calibre-Web-Automated?",
+          "url": "https://sutra-reader.com/help.html#koreader-cwa",
+          "acceptedAnswer": {"@type": "Answer", "text": "An admin first switches on KOReader sync in the Calibre-Web-Automated settings. In Sutra, open Edit Library, turn on Sync with KOReader, and tap Check Connection. Sutra uses your library login. On your KOReader device, install the plugin your server offers at <your-server>/kosync, because the standard plugin may not sign in."}
+        },
+        {
+          "@type": "Question",
+          "name": "How do I set up KOReader sync with Grimmory or Booklore?",
+          "url": "https://sutra-reader.com/help.html#koreader-grimmory",
+          "acceptedAnswer": {"@type": "Answer", "text": "Create a KOReader sync username and password in your user settings on the server. They are separate from your OPDS login. In Sutra, open Edit Library, turn on Sync with KOReader, enter that username and password, and tap Check Connection. In KOReader, use <your-server>/api/koreader as the custom sync server."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my own KOReader sync server, or sync a WebDAV library?",
+          "url": "https://sutra-reader.com/help.html#koreader-own-server",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Edit Library, turn on Sync with KOReader, choose Other, and enter the sync server's address, login type and credentials. The sync server can run on a different host from your books, so this also works for a WebDAV library."}
+        },
+        {
+          "@type": "Question",
+          "name": "How do I sync KOReader with Kavita or Komga?",
+          "url": "https://sutra-reader.com/help.html#koreader-kavita-komga",
+          "acceptedAnswer": {"@type": "Answer", "text": "Sutra needs no extra setup, because it syncs with Kavita and Komga directly. To add a KOReader device, use the KOReader sync that those servers have built in. For Kavita 0.8.7 or later, run a force scan on each library once. Then set <your-kavita>/api/koreader/<api-key> as KOReader's custom sync server. For Komga, turn on the library's KOReader hash option and rescan, then use <your-komga>/koreader with your Komga login. Komga libraries need Sutra Pro."}
+        },
+        {
+          "@type": "Question",
+          "name": "Which books sync with KOReader?",
+          "url": "https://sutra-reader.com/help.html#koreader-books",
+          "acceptedAnswer": {"@type": "Answer", "text": "Downloaded EPUB, PDF and CBZ books. Sutra matches the paragraph in EPUBs and the page in PDFs and comics. If the other app saved only the chapter, an EPUB opens at that chapter. MOBI books and files you import from your device don't sync this way, and highlights and notes are not included."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does “Reading position changed” mean?",
+          "url": "https://sutra-reader.com/help.html#reading-position-changed",
+          "acceptedAnswer": {"@type": "Answer", "text": "Another device or app saved a different position for this book. Tap Resume there to jump to it, or Stay here to keep your page. Sutra doesn't move you until you choose."}
+        },
+        {
+          "@type": "Question",
+          "name": "How does Sutra sync my place with Kavita, Komga and Calibre?",
+          "url": "https://sutra-reader.com/help.html#server-position-sync",
+          "acceptedAnswer": {"@type": "Answer", "text": "Kavita syncs EPUBs to the paragraph with its web reader. Komga, which needs Sutra Pro, syncs downloaded EPUBs by chapter and how far through it you are, and comics and PDFs by page. Calibre Content Server syncs your place in EPUBs once you turn it on in Edit Library."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I sync highlights with Kavita?",
+          "url": "https://sutra-reader.com/help.html#kavita-highlights",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes, for EPUBs. Turn on Sync highlights in Edit Library to share highlights both ways between Sutra and Kavita."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does Sutra sync progress with Calibre or any OPDS server?",
+          "url": "https://sutra-reader.com/help.html#opds-progress-sync",
+          "acceptedAnswer": {"@type": "Answer", "text": "Calibre Content Server can share your place in EPUBs once you turn it on in Edit Library. An OPDS catalog does not sync progress by itself, but you can turn on KOReader sync for that library if you have a KOReader sync server. Kavita and Komga sync directly."}
+        },
+        {
+          "@type": "Question",
+          "name": "My reading position isn't syncing.",
+          "url": "https://sutra-reader.com/help.html#position-not-syncing",
+          "acceptedAnswer": {"@type": "Answer", "text": "Kavita and Komga sync directly. For Calibre and KOReader sync, open Edit Library and check that sync is on and, for KOReader, that Check Connection succeeds. KOReader sync matches books by the contents of the file, so download the book from the same server on both devices. Grimmory and Booklore use a separate KOReader login, and Calibre-Web-Automated needs an admin to switch sync on. Between Apple devices, turn on iCloud Progress Sync on iOS. Android does not support iCloud sync; Android data can be exported from the app."}
         }
       ]
     }
@@ -332,6 +404,7 @@
             <li>The default port is <strong>8084</strong> (Calibre-Web's is 8083).</li>
             <li>In Sutra, tap <strong>Add Library</strong>, enter an address such as <code>http://&lt;server-ip&gt;:8084</code> — adding <code>/opds</code> yourself also works — and sign in with that account's credentials.</li>
             <li><strong>Behind a login page?</strong> If you reach CWA through a separate sign-in portal (Authelia, Authentik, Cloudflare Access, and the like), Sutra can't authenticate through it. Point Sutra at the server directly, or allow the OPDS path through the portal.</li>
+            <li>To share your place with KOReader, follow the <a href="#koreader-cwa">KOReader sync steps</a>.</li>
           </ol><div class="help-related"><a href="calibre-reader.html">Read the Calibre family guide →</a></div></div>
         </details>
 
@@ -364,6 +437,7 @@
             <li>If the server uses a self-signed HTTPS certificate, Sutra shows its fingerprint the first time and asks you to confirm you trust it — a one-time check per server.</li>
             <li>Sutra lists every EPUB, PDF, CBZ, and MOBI file it finds in the folder tree. WebDAV is <strong>read-only</strong> in Sutra: books can be browsed and read, but not uploaded, renamed, or deleted.</li>
             <li><strong>Synology DSM:</strong> enable the WebDAV package first — it commonly runs on a non-standard port (<strong>5006</strong> by default), e.g. <code>https://&lt;host&gt;:5006</code>.</li>
+            <li>To share your place with KOReader, follow the <a href="#koreader-own-server">KOReader sync steps</a>.</li>
           </ol></div>
         </details>
 
@@ -375,6 +449,7 @@
             <li>Note the OPDS endpoint shown (typically ending in <code>/api/v1/opds</code>).</li>
             <li>In Sutra, tap <strong>Add Library</strong>, enter your Grimmory server's URL, and sign in with the <strong>OPDS account's</strong> username and password — not your regular Grimmory login.</li>
             <li>Your Grimmory <strong>shelves</strong> appear automatically under Library's <strong>Collections</strong> sort — one entry per shelf, kept in sync with your server (read-only here).</li>
+            <li>To share your place with KOReader, follow the <a href="#koreader-grimmory">KOReader sync steps</a>.</li>
           </ol></div>
         </details>
 
@@ -384,6 +459,7 @@
             <li>In Booklore, go to <strong>Settings → OPDS</strong> and turn it on.</li>
             <li>Create a dedicated OPDS account, separate from your main login.</li>
             <li>In Sutra, tap <strong>Add Library</strong>, enter your Booklore server's URL, and sign in with the OPDS account's credentials.</li>
+            <li>To share your place with KOReader, follow the <a href="#koreader-grimmory">KOReader sync steps</a>.</li>
           </ol></div>
         </details>
 
@@ -420,6 +496,23 @@
       <div class="help-tip"><strong>Tip:</strong> Sutra supports EPUB, PDF, DRM-free MOBI, and CBZ comic archives with different free/Pro limits. CBR isn't supported.</div>
     </section>
 
+    <section class="help-section" id="reading-sync">
+      <h2 class="help-section-head">Reading position sync</h2>
+      <div class="help-list">
+        <details class="help-card" id="koreader-sync"><summary>How do I sync with KOReader?</summary><div class="help-answer"><p>Open the library's settings, choose <strong>Edit Library</strong> (<strong>Edit</strong> on Android), and turn on <strong>Sync with KOReader</strong>. Pick your server, enter its login, and tap <strong>Check Connection</strong>. Sync starts once the check succeeds. Then point KOReader at the same sync server. It is free on iOS and Android, and off until you turn it on.</p><div class="help-related"><a href="koreader-sync.html">See supported servers and setup steps →</a></div></div></details>
+        <details class="help-card" id="koreader-servers"><summary>Which servers work with KOReader sync?</summary><div class="help-answer"><p>Calibre-Web-Automated, Grimmory, Booklore, or your own KOReader sync server. Kavita and Komga libraries don't show this setting, because Sutra syncs with them directly. Plain Calibre has no KOReader sync server.</p><div class="help-related"><a href="koreader-sync.html">See supported servers and setup steps →</a></div></div></details>
+        <details class="help-card" id="koreader-cwa"><summary>How do I set up KOReader sync with Calibre-Web-Automated?</summary><div class="help-answer"><p>An admin first switches on KOReader sync in the Calibre-Web-Automated settings. In Sutra, open <strong>Edit Library</strong>, turn on <strong>Sync with KOReader</strong>, and tap <strong>Check Connection</strong>. Sutra uses your library login. On your KOReader device, install the plugin your server offers at <code>&lt;your-server&gt;/kosync</code>, because the standard plugin may not sign in.</p><div class="help-related"><a href="koreader-sync.html#setup">See the setup steps →</a></div></div></details>
+        <details class="help-card" id="koreader-grimmory"><summary>How do I set up KOReader sync with Grimmory or Booklore?</summary><div class="help-answer"><p>Create a KOReader sync username and password in your user settings on the server. They are separate from your OPDS login. In Sutra, open <strong>Edit Library</strong>, turn on <strong>Sync with KOReader</strong>, enter that username and password, and tap <strong>Check Connection</strong>. In KOReader, use <code>&lt;your-server&gt;/api/koreader</code> as the custom sync server.</p><div class="help-related"><a href="koreader-sync.html#setup">See the setup steps →</a></div></div></details>
+        <details class="help-card" id="koreader-own-server"><summary>Can I use my own KOReader sync server, or sync a WebDAV library?</summary><div class="help-answer"><p>Yes. In <strong>Edit Library</strong>, turn on <strong>Sync with KOReader</strong>, choose <strong>Other</strong>, and enter the sync server's address, login type and credentials. The sync server can run on a different host from your books, so this also works for a WebDAV library.</p><div class="help-related"><a href="webdav-reader.html">Read the WebDAV guide →</a></div></div></details>
+        <details class="help-card" id="koreader-kavita-komga"><summary>How do I sync KOReader with Kavita or Komga?</summary><div class="help-answer"><p>Sutra needs no extra setup, because it syncs with Kavita and Komga directly. To add a KOReader device, use the KOReader sync that those servers have built in.</p><p>For Kavita 0.8.7 or later, run a force scan on each library once. Then set <code>&lt;your-kavita&gt;/api/koreader/&lt;api-key&gt;</code> as KOReader's custom sync server. For Komga, turn on the library's KOReader hash option and rescan, then use <code>&lt;your-komga&gt;/koreader</code> with your Komga login. Komga libraries need Sutra Pro.</p><div class="help-related">See the <a href="kavita-reader.html">Kavita</a> and <a href="komga-reader.html">Komga</a> guides.</div></div></details>
+        <details class="help-card" id="koreader-books"><summary>Which books sync with KOReader?</summary><div class="help-answer"><p>Downloaded EPUB, PDF and CBZ books. Sutra matches the paragraph in EPUBs and the page in PDFs and comics. If the other app saved only the chapter, an EPUB opens at that chapter. MOBI books and files you import from your device don't sync this way, and highlights and notes are not included.</p></div></details>
+        <details class="help-card" id="reading-position-changed"><summary>What does “Reading position changed” mean?</summary><div class="help-answer"><p>Another device or app saved a different position for this book. Tap <strong>Resume there</strong> to jump to it, or <strong>Stay here</strong> to keep your page. Sutra doesn't move you until you choose.</p></div></details>
+        <details class="help-card" id="server-position-sync"><summary>How does Sutra sync my place with Kavita, Komga and Calibre?</summary><div class="help-answer"><p>Kavita syncs EPUBs to the paragraph with its web reader. Komga, which needs Sutra Pro, syncs downloaded EPUBs by chapter and how far through it you are, and comics and PDFs by page. Calibre Content Server syncs your place in EPUBs once you turn it on in <strong>Edit Library</strong>.</p><div class="help-related">See the <a href="kavita-reader.html">Kavita</a>, <a href="komga-reader.html">Komga</a> and <a href="calibre-reader.html">Calibre</a> guides.</div></div></details>
+        <details class="help-card" id="kavita-highlights"><summary>Can I sync highlights with Kavita?</summary><div class="help-answer"><p>Yes, for EPUBs. Turn on <strong>Sync highlights</strong> in <strong>Edit Library</strong> to share highlights both ways between Sutra and Kavita.</p><div class="help-related"><a href="kavita-reader.html">Read the Kavita reader guide →</a></div></div></details>
+        <details class="help-card" id="opds-progress-sync"><summary>Does Sutra sync progress with Calibre or any OPDS server?</summary><div class="help-answer"><p>Calibre Content Server can share your place in EPUBs once you turn it on in <strong>Edit Library</strong>. An OPDS catalog does not sync progress by itself, but you can turn on KOReader sync for that library if you have a KOReader sync server. Kavita and Komga sync directly.</p><div class="help-related">See the <a href="calibre-reader.html">Calibre reader guide</a> and <a href="opds-reader.html">OPDS reader guide</a>.</div></div></details>
+      </div>
+    </section>
+
     <section class="help-section" id="iphone-duo">
       <h2 class="help-section-head">iPhone Duo and tablet layouts</h2>
       <div class="help-list">
@@ -443,8 +536,6 @@
         <details class="help-card" id="komga-streaming"><summary>How do I enable CBZ streaming in Komga?</summary><div class="help-answer"><p>The Komga account you use in Sutra must have the <strong>Page Streaming</strong> permission enabled. In Komga, open <strong>Settings → Users</strong>, edit that account, and turn on <strong>Page Streaming</strong>. The account must also be allowed to access the library containing the comics. Without this permission, Sutra cannot request individual pages and will offer the complete CBZ download instead.</p><div class="help-related"><a href="komga-reader.html">Read the Komga comic reader guide →</a></div></div></details>
         <details class="help-card" id="offline-reading"><summary>Can I read books offline?</summary><div class="help-answer"><p>Yes. After you download or acquire a supported book to your device, you can read it offline. Page-by-page comic streaming needs a reachable server; download the full CBZ first if you want to read it without a connection. Full CBZ and DRM-free MOBI reading require Sutra Pro.</p><div class="help-related">Learn more in the <a href="opds-reader.html">OPDS reader guide</a> and <a href="komga-reader.html">Komga comic reader guide</a>.</div></div></details>
         <details class="help-card" id="remote-server"><summary>Can I use Sutra with my server away from home?</summary><div class="help-answer"><p>Yes, when your device can securely reach your server remotely, for example over a VPN such as Tailscale. Check the server address, port, and credentials, and avoid exposing an unauthenticated server to the public internet. Connection requirements depend on your device and network.</p><div class="help-related"><a href="#server-connection">See server connection and Tailscale troubleshooting →</a></div></div></details>
-        <details class="help-card" id="koreader-sync"><summary>How do I sync with KOReader?</summary><div class="help-answer"><p>Open the library's settings, choose <strong>Edit Library</strong> (<strong>Edit</strong> on Android), and turn on <strong>Sync with KOReader</strong>. Pick your server, enter its login, and tap <strong>Check Connection</strong>. Sync starts once the check succeeds. It covers downloaded EPUB, PDF and CBZ books, and both devices need the same file.</p><div class="help-related"><a href="koreader-sync.html">See supported servers and setup steps →</a></div></div></details>
-        <details class="help-card" id="opds-progress-sync"><summary>Does Sutra sync progress with Calibre or any OPDS server?</summary><div class="help-answer"><p>Calibre Content Server can share your place in EPUBs once you turn it on in <strong>Edit Library</strong>. An OPDS catalog does not sync progress by itself, but you can turn on KOReader sync for that library if you have a KOReader sync server. Kavita and Komga sync directly.</p><div class="help-related">See the <a href="calibre-reader.html">Calibre reader guide</a> and <a href="opds-reader.html">OPDS reader guide</a>.</div></div></details>
         <details class="help-card"><summary>How do I refresh my libraries?</summary><div class="help-answer"><p>Pull down from the top of the Library screen and release. Sutra re-syncs every connected library at once — watch each server's green status dot on the <strong>Settings</strong> screen turn into a spinner while it's refreshing.</p></div></details>
         <details class="help-card"><summary>How do I connect to a WebDAV server?</summary><div class="help-answer"><p>Tap <strong>Add Library → WebDAV Server</strong> and enter the server's address, username, and password (for example, a Synology NAS's WebDAV share or Nextcloud). Sutra browses the folder tree and lists EPUB, PDF, CBZ, and MOBI files it finds. If the server uses a self-signed HTTPS certificate, Sutra shows its fingerprint the first time and asks you to confirm you trust it before connecting — this is a one-time check per server. WebDAV is read-only in Sutra: books can be browsed and read, but not uploaded, renamed, or deleted.</p></div></details>
         <details class="help-card" id="supported-formats"><summary>Which file formats are supported?</summary><div class="help-answer"><p>Sutra reads <strong>EPUB</strong> and <strong>PDF</strong> for free. <strong>CBZ</strong> comic archives and DRM-free <strong>MOBI</strong> need <strong>Sutra Pro</strong> (a one-time purchase — see below). DRM-protected files can't be opened — only files you're free to read without restriction. Sutra doesn't endorse piracy: it's built for content you already own or have the legal right to read, and takes no responsibility for the files you load. CBR isn't supported.</p><div class="help-related">See the <a href="index.html#compare">Free vs. Pro comparison</a> and <a href="drm-free.html">where to find legal DRM-free books</a>.</div></div></details>
@@ -472,7 +563,7 @@
         <details class="help-card"><summary>Online search returns nothing.</summary><div class="help-answer"><p>Some servers don't support server-side search; Sutra still filters the books it has loaded. Searching Gutenberg or other online catalogs requires an internet connection. If a source fails, the reason now appears under <strong>Online Catalogs</strong> in the results.</p></div></details>
         <details class="help-card"><summary>Project Gutenberg books aren't loading.</summary><div class="help-answer"><p>Gutenberg's free catalog is served by community services (the Gutendex API and gutenberg.org) that sometimes go down for maintenance or get slow. Sutra automatically falls back between them, but if both are unavailable you'll see a “couldn't reach” message — just try again later and pull down to refresh. Your own Kavita/Calibre libraries and any downloaded books are unaffected.</p></div></details>
         <details class="help-card"><summary>Why am I only seeing a small number of books in the grid when I add Gutenberg?</summary><div class="help-answer"><p>That's expected — Sutra's Gutenberg Library grid only shows an initial pull of its most popular titles (around 30), not the whole catalog. The rest of Gutenberg's roughly 75,000 books are there — use <strong>Search</strong> to reach the full catalog by title or author, and download anything you find from the results.</p></div></details>
-        <details class="help-card"><summary>My reading position isn't syncing.</summary><div class="help-answer"><p><strong>Kavita</strong> and <strong>Komga</strong> sync directly. For <strong>Calibre</strong> and <strong>KOReader sync</strong>, open <strong>Edit Library</strong> and check that sync is on and, for KOReader, that <strong>Check Connection</strong> succeeds. KOReader sync needs the same downloaded file on both devices. Between Apple devices, turn on <strong>iCloud Progress Sync</strong> on iOS. Android does not support iCloud sync; Android data can be exported from the app.</p><div class="help-related">See the <a href="kavita-reader.html">Kavita</a>, <a href="komga-reader.html">Komga</a>, and <a href="opds-reader.html">OPDS</a> guides.</div></div></details>
+        <details class="help-card" id="position-not-syncing"><summary>My reading position isn't syncing.</summary><div class="help-answer"><p><strong>Kavita</strong> and <strong>Komga</strong> sync directly. For <strong>Calibre</strong> and <strong>KOReader sync</strong>, open <strong>Edit Library</strong> and check that sync is on and, for KOReader, that <strong>Check Connection</strong> succeeds. KOReader sync matches books by the contents of the file, so download the book from the same server on both devices. Grimmory and Booklore use a separate KOReader login, and Calibre-Web-Automated needs an admin to switch sync on. Between Apple devices, turn on <strong>iCloud Progress Sync</strong> on iOS. Android does not support iCloud sync; Android data can be exported from the app.</p><div class="help-related">See the <a href="kavita-reader.html">Kavita</a>, <a href="komga-reader.html">Komga</a>, and <a href="opds-reader.html">OPDS</a> guides.</div></div></details>
         <details class="help-card"><summary>Some covers show a warning triangle and won't open.</summary><div class="help-answer"><p>That means Sutra couldn't reach that book's library on the most recent sync — the cover still shows (from what was loaded last time) so you know it exists, but there's nothing to actually read until the connection recovers. Tap the book for the option to sync again right away. If a library stays unreachable across two app opens in a row, its books are hidden from the Library grid entirely (already-downloaded books stay available regardless) — nothing is deleted, and they reappear automatically the next time that library syncs successfully.</p></div></details>
       </div>
     </section>

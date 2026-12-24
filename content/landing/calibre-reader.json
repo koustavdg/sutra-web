@@ -34,6 +34,7 @@
     {"q": "Which Calibre servers can I connect to?", "a": "Sutra supports reachable Calibre Content Server, Calibre-Web, and Calibre-Web-Automated catalogs where OPDS or a compatible catalog endpoint is enabled."},
     {"q": "Should I enter a base URL or a full OPDS feed URL?", "a": "It depends on the server variant and configuration. Use the address and endpoint shown in that server's settings or the Sutra Help guide for that specific variant."},
     {"q": "Does Sutra sync reading progress back to Calibre?", "a": "Yes, once you turn it on in Edit Library. Sutra shares your place in EPUBs with Calibre Content Server's web reader, and syncs with KOReader through Calibre-Web-Automated."},
+    {"q": "How do I sync Calibre-Web-Automated with KOReader and Sutra?", "a": "Ask an admin to switch on KOReader sync in Calibre-Web-Automated. In Sutra, open Edit Library, turn on Sync with KOReader and tap Check Connection. On KOReader, install the plugin your server offers at /kosync."},
     {"q": "Can I use Calibre-Web-Automated behind a separate login portal?", "a": "The catalog must be reachable by Sutra. A separate authentication portal may block the OPDS request; configure a secure route that allows the OPDS endpoint rather than sharing credentials publicly."},
     {"q": "Which formats and tiers are supported?", "a": "EPUB and PDF reading are free. {{product.pro_formats}} Only compatible file links exposed by the server can be opened."}
   ],

@@ -84,6 +84,22 @@ The following items are development or planning work, not released capabilities.
 
 The Help page includes setup information for Grimmory, Booklore, BookOrbit, and OPDShelf. Feed formats, credentials, endpoints, acquisition links, and compatibility vary by server. Generic OPDS access does not guarantee server-specific progress sync or streaming.
 
+### KOReader sync
+
+Available in Sutra 2.9.0 for iOS and 1.7.0 for Android. Free, off by default, and set per library. Guide: https://sutra-reader.com/koreader-sync.html
+
+1. Connect the library in Sutra and download the book.
+2. Open Edit Library (Edit on Android), turn on Sync with KOReader, choose the server, and tap Check Connection. Sync starts only after a successful check.
+3. Point KOReader at the same sync server and open the same file. Books are matched by file contents, so a different edition or a re-edited copy does not match.
+
+- Calibre-Web-Automated: uses the library login. An admin must switch on KOReader sync. On KOReader, use the plugin the server offers at /kosync.
+- Grimmory and Booklore: use a KOReader username and password created in the server's user settings, separate from the OPDS login. KOReader's custom sync server address ends in /api/koreader.
+- Self-hosted KOReader sync server: choose Other. It can be on a different host from the books, which also covers WebDAV libraries.
+- Kavita and Komga: Sutra syncs directly, so this setting is not shown. Both servers have a KOReader sync server built in for KOReader devices. A position KOReader saves to Komga for an EPUB lands at the start of the chapter.
+- Plain Calibre has no KOReader sync server.
+
+Limits: downloaded EPUB, PDF and CBZ only. EPUBs match by paragraph, or by chapter when the other app saved no more; PDFs and comics match by page. MOBI books, local imports, highlights and notes do not sync through KOReader sync. When the server has a different position, Sutra asks Resume there or Stay here and does not move the reader on its own. Offline progress is saved and sent later.
+
 ### Remote access and VPNs
 
 A server must be reachable from the device, whether over a local network or an appropriately configured VPN. The Sutra Help page describes iOS-specific Tailscale/MagicDNS and App Transport Security considerations. Check the current Help guidance and secure your network; do not assume the same network restrictions apply to Android.

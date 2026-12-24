@@ -203,7 +203,7 @@
       ],
       "table_note": "Based on KOReader's published project page and wiki, checked December 22, 2026. A feature not listed there is not proved absent; plugins may add to it.",
       "choose_title": "When KOReader may fit you better",
-      "choose": "If you read on a Kindle or Kobo, need DjVu or FB2, or want to adjust margins, fonts and styles in detail, KOReader is the better fit [K1].",
+      "choose": "If you read on a Kindle or Kobo, need DjVu or FB2, or want to adjust margins, fonts and styles in detail, KOReader is the better fit [K1]. You can also use both: Sutra shares your reading position with KOReader through a sync server you choose.",
       "caveat": "Sutra does not run on Kindle or Kobo e-readers. CBR and DRM-protected books are not supported today. We have not run a hands-on comparison of both apps with the same library.",
       "proof_title": "Guided comics on a phone",
       "proof": "See Sutra's existing panel-reading demonstration. It shows Sutra's workflow and is not a side-by-side test.",

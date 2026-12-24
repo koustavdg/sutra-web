@@ -60,6 +60,10 @@
    "a": "Yes. Sutra shows the certificate fingerprint the first time and asks you to confirm that you trust it. Verify the fingerprint before accepting."
   },
   {
+   "q": "Can Sutra sync my reading position for a WebDAV library?",
+   "a": "Yes, with a separate KOReader sync server. WebDAV has no progress sync of its own. In Edit Library, turn on Sync with KOReader, choose Other, and enter the sync server's address and login."
+  },
+  {
    "q": "Is WebDAV free in Sutra?",
    "a": "Yes. WebDAV library access is free. Full CBZ and DRM-free MOBI files from the server require Sutra Pro."
   }

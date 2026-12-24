@@ -39,8 +39,61 @@
       ]
     },
     {
+      "@type": "HowTo",
+      "name": "How to sync Sutra with KOReader",
+      "description": "Share your reading position between Sutra on iOS or Android and KOReader through a KOReader sync server.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "text": "Connect your library in Sutra and download the book.",
+          "url": "https://sutra-reader.com/koreader-sync.html#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "text": "Open the library's settings and choose Edit Library (Edit on Android).",
+          "url": "https://sutra-reader.com/koreader-sync.html#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "text": "Turn on Sync with KOReader and pick your server.",
+          "url": "https://sutra-reader.com/koreader-sync.html#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "text": "Tap Check Connection. Sync starts once the check succeeds.",
+          "url": "https://sutra-reader.com/koreader-sync.html#setup"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "text": "On your e-reader, point KOReader at the same sync server and open the same file.",
+          "url": "https://sutra-reader.com/koreader-sync.html#setup"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I sync KOReader with my iPhone or Android phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Connect your library in Sutra, open Edit Library (Edit on Android), and turn on Sync with KOReader. Enter your sync server's login and tap Check Connection. Then point KOReader at the same server and open the same file on both devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a KOReader app for iPhone or iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KOReader's project page lists e-readers, Android and Linux, not iOS. Sutra is a separate reading app for iPhone, iPad and Android that can share your reading position with KOReader."
+          }
+        },
         {
           "@type": "Question",
           "name": "Is KOReader sync free?",
@@ -55,6 +108,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Calibre-Web-Automated, Grimmory, Booklore, or your own KOReader sync server. Kavita and Komga do not need this setting, because Sutra syncs with them directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I sync KOReader with Kavita or Komga?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Kavita and Komga each have a KOReader sync server built in, so point KOReader at your Kavita or Komga server. Sutra syncs with both directly and needs no extra setup. Komga libraries need Sutra Pro."
           }
         },
         {
@@ -103,6 +164,7 @@
 }
   </script>
   <style>
+    .sync-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 1.25rem;align-items:start}.sync-shots .android img{width:100%;max-width:260px;border-radius:13%/7.2%}.sync-shots .ipad img{border-radius:7.5%/5.7%}
     .ra-figure.phone img{max-width:min(100%,300px)}.ra-pair{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}.ra-pair .ra-figure{flex:0 1 300px;min-width:0;max-width:100%;margin:1.5rem auto 0}.ra-figure.phone img{width:100%}.ra-pair>div{flex:1 1 18rem}
     .body table{width:100%;border-collapse:collapse;margin:1.2rem 0;color:var(--soft)}.body th,.body td{text-align:left;vertical-align:top;padding:.7rem .8rem .7rem 0;border-top:1px solid var(--line)}.body th{color:var(--ink)}.body h3{font:600 1.25rem/1.3 Spectral,Georgia,serif;margin:1.8rem 0 .4rem}.body code{font-size:.88em;overflow-wrap:anywhere}
     .ra-figure{margin:1.5rem 0 0;text-align:center}.ra-figure img{display:block;max-width:100%;height:auto;margin:auto;border-radius:12px}.ra-figure.outer img{max-width:min(100%,410px)}.ra-figure figcaption{margin-top:.65rem;color:var(--soft);font-size:.9rem}
@@ -116,14 +178,18 @@
 <main class="wrap"><div class="body">
   <section><h2>Read on both. Keep one place.</h2><div class="ra-pair"><div><p>Read on your e-reader at home and on your phone everywhere else. Sutra and KOReader share your position through a sync server you choose.</p><ul><li>EPUBs open at the same paragraph.</li><li>PDFs and comics open at the same page.</li><li>It works with Calibre-Web-Automated, Grimmory, Booklore or your own KOReader sync server.</li><li>You turn it on one library at a time, and Sutra sends your position only to the server you set.</li></ul></div><figure class="ra-figure phone"><img src="assets/koreader-sync/settings.webp" width="650" height="1257" loading="lazy" alt="Edit Library in Sutra with Sync with KOReader turned on, Calibre-Web-Automated chosen as the server, and the message Connected. Sync is on for this library"><figcaption>Turn it on in Edit Library.</figcaption></figure></div></section>
   <section><h2>Sync that asks first.</h2><div class="ra-pair"><figure class="ra-figure phone"><img src="assets/koreader-sync/resume.webp" width="650" height="1286" loading="lazy" alt="An open book in Sutra with a Reading position changed prompt showing the server at 52% and two buttons, Stay here and Resume there"><figcaption>You decide whether to move.</figcaption></figure><div><p>Sutra checks for a new position when you open a book and while you read. If it finds one, it asks. Tap Resume there to jump, or Stay here to keep reading where you are.</p><p>If you read offline, Sutra keeps your progress and sends it when the server is back in reach.</p></div></div></section>
+  <section id="devices"><h2>On iPad and Android too.</h2><p>The setting and the prompt work the same way on iPad and Android. On an Android phone, choose Edit instead of Edit Library.</p><div class="sync-shots"><figure class="ra-figure ipad"><img src="assets/koreader-sync/ipad-settings.webp" width="900" height="1183" loading="lazy" alt="Sutra on iPad with the Edit Library window open, Calibre-Web-Automated chosen as the sync server, and the message Connected. Sync is on for this library"><figcaption>Setup on iPad.</figcaption></figure><figure class="ra-figure ipad"><img src="assets/koreader-sync/ipad-resume.webp" width="900" height="1183" loading="lazy" alt="Sutra on iPad with an open book and a Reading position changed prompt showing the server at 52%, with Stay here and Resume there buttons"><figcaption>The prompt on iPad.</figcaption></figure><figure class="ra-figure android"><img src="assets/koreader-sync/android-settings.webp" width="650" height="1231" loading="lazy" alt="KOReader Sync settings in Sutra on an Android phone, with sync turned on, CWA selected, and the message Connected. Sync is on for this library"><figcaption>Setup on Android.</figcaption></figure><figure class="ra-figure android"><img src="assets/koreader-sync/android-resume.webp" width="650" height="1146" loading="lazy" alt="Sutra on an Android phone with an open book and a Reading position changed prompt showing the server at 52%, with Stay here and Resume there buttons"><figcaption>The prompt on Android.</figcaption></figure></div></section>
   <section id="setup"><h2>How to set it up.</h2><ol><li>Connect your library in Sutra and download the book.</li><li>Open the library's settings and choose Edit Library (Edit on Android).</li><li>Turn on Sync with KOReader and pick your server.</li><li>Tap Check Connection. Sync starts once the check succeeds.</li><li>On your e-reader, point KOReader at the same sync server and open the same file.</li></ol>
     <h3>Calibre-Web-Automated</h3><p>Sutra uses your library login. An admin has to switch on KOReader sync in the server's settings. On KOReader, install the plugin your server offers at <code>&lt;your-server&gt;/kosync</code>.</p>
     <h3>Grimmory and Booklore</h3><p>Create a KOReader sync username and password in your user settings on the server, then enter those in Sutra. They are separate from your OPDS login. In KOReader, use <code>&lt;your-server&gt;/api/koreader</code> as the custom sync server.</p>
     <h3>Your own KOReader sync server</h3><p>Choose Other, then enter the server's address, login type and credentials. It can run on a different host from your books, so this is also the way to sync a WebDAV library.</p></section>
   <section id="servers"><h2>Kavita, Komga and Calibre too.</h2><p>Some servers have readers of their own. Sutra shares your place with those directly.</p><table><thead><tr><th scope="col">Server</th><th scope="col">What syncs</th></tr></thead><tbody><tr><th scope="row">Kavita</th><td>Your place in an EPUB, to the paragraph, with Kavita's web reader. Turn on Sync highlights to share EPUB highlights both ways.</td></tr><tr><th scope="row">Calibre Content Server</th><td>Your place in EPUBs, with Calibre's web reader. Turn it on in Edit Library.</td></tr><tr><th scope="row">Komga (Sutra Pro)</th><td>Downloaded EPUBs sync by chapter and how far through it you are. Comics and PDFs sync by page.</td></tr><tr><th scope="row">Grimmory</th><td>Grimmory's web reader opens at the place Sutra saved.</td></tr></tbody></table><p>Setup guides: <a href="kavita-reader.html">Kavita</a>, <a href="komga-reader.html">Komga</a> and <a href="calibre-reader.html">Calibre</a>.</p></section>
   <section class="faq"><h2>Questions about KOReader sync.</h2>
+    <details><summary>How do I sync KOReader with my iPhone or Android phone?</summary><p>Connect your library in Sutra, open Edit Library (Edit on Android), and turn on Sync with KOReader. Enter your sync server's login and tap Check Connection. Then point KOReader at the same server and open the same file on both devices.</p></details>
+    <details><summary>Is there a KOReader app for iPhone or iPad?</summary><p>KOReader's project page lists e-readers, Android and Linux, not iOS. Sutra is a separate reading app for iPhone, iPad and Android that can share your reading position with KOReader.</p></details>
     <details><summary>Is KOReader sync free?</summary><p>Yes. KOReader sync is free on iOS and Android. It is off until you turn it on for a library. Komga libraries need Sutra Pro.</p></details>
     <details><summary>Which servers does it work with?</summary><p>Calibre-Web-Automated, Grimmory, Booklore, or your own KOReader sync server. Kavita and Komga do not need this setting, because Sutra syncs with them directly.</p></details>
+    <details><summary>Can I sync KOReader with Kavita or Komga?</summary><p>Yes. Kavita and Komga each have a KOReader sync server built in, so point KOReader at your Kavita or Komga server. Sutra syncs with both directly and needs no extra setup. Komga libraries need Sutra Pro.</p></details>
     <details><summary>Which books sync?</summary><p>Downloaded EPUB, PDF and CBZ books. Sutra matches the paragraph in EPUBs and the page in PDFs and comics. MOBI books and files you import from your device do not sync this way.</p></details>
     <details><summary>Will Sutra move my page without asking?</summary><p>No. When Sutra finds a different position on the server, it shows a prompt with Resume there and Stay here. Nothing moves until you choose.</p></details>
     <details><summary>Does it sync highlights and notes with KOReader?</summary><p>No. KOReader sync carries your reading position only. EPUB highlights can be shared with Kavita, which is a separate setting called Sync highlights.</p></details>

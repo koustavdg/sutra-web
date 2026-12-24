@@ -71,6 +71,10 @@
    "a": "The developer has used Sutra on a Boox Palma. Sutra has not published a full list of supported e-ink devices, so ask through Feedback or the Reddit community about other devices."
   },
   {
+   "q": "Can I read in KOReader on my e-reader and in Sutra on my phone?",
+   "a": "Yes. Sutra can share your reading position with KOReader through Calibre-Web-Automated, Grimmory, Booklore or your own KOReader sync server. It is free, and you turn it on for each library."
+  },
+  {
    "q": "Is the e-ink mode free?",
    "a": "Yes. E-ink Display is free, as are EPUB and PDF reading. Full CBZ and DRM-free MOBI reading require Sutra Pro."
   }

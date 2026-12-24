@@ -51,7 +51,7 @@ test('Help structured data matches its content and deep links', async ({ page })
     }
   }
   const faq = graph.find(item => item['@type'] === 'FAQPage');
-  expect(faq.mainEntity).toHaveLength(12);
+  expect(faq.mainEntity).toHaveLength(24);
   for (const question of faq.mainEntity) {
     const url = new URL(question.url);
     expect(url.origin + url.pathname).toBe('https://sutra-reader.com/help.html');
@@ -108,6 +108,7 @@ for (const width of [390, 1440]) {
 }
 
 test('landing pages pass axe and overflow checks at mobile, 200%-zoom width, and desktop', async ({ page }) => {
+  test.slow(); // axe on every landing page at three widths does not reliably fit in 30 s
   for (const width of [390, 720, 1440]) {
     for (const path of pages) {
       await page.setViewportSize({ width, height: 900 });
