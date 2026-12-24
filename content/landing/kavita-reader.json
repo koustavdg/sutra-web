@@ -9,7 +9,7 @@
   "benefits": [
     "Connect with Kavita's personal OPDS URL; the URL contains a private API key.",
     "Browse a Kavita catalog and open supported books in Sutra.",
-    "Your place in an EPUB syncs with Kavita's web reader to the paragraph, and you can share EPUB highlights both ways.{{product.ios_review_note}}"
+    "Your place in an EPUB syncs with Kavita's web reader to the paragraph, and you can share EPUB highlights both ways."
   ],
   "compatibility": [
     ["Kavita library connection", "iOS · Free", "Android · Free"],
@@ -30,7 +30,7 @@
   ],
   "faq": [
     {"q": "How do I connect Sutra to Kavita?", "a": "Copy your personal OPDS URL from Kavita's 3rd Party Clients (OPDS) settings. In Sutra, choose Add Library and paste the URL. Treat it like a password because it contains your API key."},
-    {"q": "Does Sutra sync reading progress with Kavita?", "a": "Yes. EPUBs sync to the paragraph with Kavita's web reader, and page-based formats sync by page. Turn on Sync highlights in Edit Library to share EPUB highlights both ways. Sutra asks before it moves you.{{product.ios_finer_sync_note}}"},
+    {"q": "Does Sutra sync reading progress with Kavita?", "a": "Yes. EPUBs sync to the paragraph with Kavita's web reader, and page-based formats sync by page. Turn on Sync highlights in Edit Library to share EPUB highlights both ways. Sutra asks before it moves you."},
     {"q": "Can I use Kavita with both Sutra and KOReader?", "a": "Yes. Sutra syncs with Kavita directly. Kavita 0.8.7 or later also has a KOReader sync server built in, so you can point KOReader at the same Kavita server. Run a force scan on each library once so existing books can match."},
     {"q": "Does Kavita CBZ streaming work on every server?", "a": "No. Streaming depends on supported server endpoints and network access. If streaming is unavailable, use the download option."},
     {"q": "Is Kavita support free in Sutra?", "a": "Kavita library connection is free on iOS and Android. Full CBZ and DRM-free MOBI reading require Sutra Pro; EPUB and PDF reading are free."},
@@ -40,7 +40,7 @@
   "poster": "assets/koreader-sync/kavita-demo-poster.jpg",
   "captions": "assets/koreader-sync/kavita-demo.vtt",
   "pricing_note": "Connecting Kavita is free. A one-time Pro purchase adds full CBZ, DRM-free MOBI and comic page streaming.", "image_alt": "A book moving between Kavita's web reader and Sutra on iPhone at the same paragraph",
-  "proof_intro": "Read an EPUB in Kavita's web reader, carry on in Sutra, then go back. Each one opens at the paragraph where you stopped. EPUB position sync with Kavita is free.{{product.ios_review_note}}",
+  "proof_intro": "Read an EPUB in Kavita's web reader, carry on in Sutra, then go back. Each one opens at the paragraph where you stopped. EPUB position sync with Kavita is free.",
   "transcript": "A novel is read in Kavita's web reader. The same book is opened in Sutra on an iPhone, which says the reading position changed and offers Stay here or Resume there. Resuming opens the same paragraph, highlighted on both screens. Reading continues in Sutra, and when the book is reopened in Kavita it lands on the paragraph last read in Sutra. There is no sound.",
   "help_url": "help.html#kavita",
   "related": ["komga-reader", "opds-reader", "calibre-reader"],

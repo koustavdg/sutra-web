@@ -15,8 +15,8 @@
     ["Calibre Content Server", "iOS · Free", "Android · Free"],
     ["Calibre-Web", "iOS · Free", "Android · Free"],
     ["Calibre-Web-Automated with OPDS enabled", "iOS · Free", "Android · Free"],
-    ["EPUB position sync with Calibre Content Server", "iOS · {{product.ios_sync_access}}", "Android · Free"],
-    ["KOReader sync with Calibre-Web-Automated", "iOS · {{product.ios_sync_access}}", "Android · Free"]
+    ["EPUB position sync with Calibre Content Server", "iOS · Free", "Android · Free"],
+    ["KOReader sync with Calibre-Web-Automated", "iOS · Free", "Android · Free"]
   ],
   "steps": [
     "Start the relevant Calibre server or enable OPDS in the Calibre-Web variant you use.",
@@ -26,15 +26,15 @@
   ],
   "limitations": [
     "URL shape, authentication, OPDS availability, and behavior depend on the server variant and its configuration.",
-    "Position sync is off until you turn it on in Edit Library. Calibre Content Server syncs EPUBs only, and plain Calibre-Web has no built-in sync that Sutra uses.{{product.ios_review_note}}",
+    "Position sync is off until you turn it on in Edit Library. Calibre Content Server syncs EPUBs only, and plain Calibre-Web has no built-in sync that Sutra uses.",
     "Do not expose an unauthenticated server directly to the public internet. Use a secure, reachable server or VPN configuration.",
     "CBR archives and DRM-protected files in a Calibre library will not open."
   ],
   "faq": [
     {"q": "Which Calibre servers can I connect to?", "a": "Sutra supports reachable Calibre Content Server, Calibre-Web, and Calibre-Web-Automated catalogs where OPDS or a compatible catalog endpoint is enabled."},
     {"q": "Should I enter a base URL or a full OPDS feed URL?", "a": "It depends on the server variant and configuration. Use the address and endpoint shown in that server's settings or the Sutra Help guide for that specific variant."},
-    {"q": "Does Sutra sync reading progress back to Calibre?", "a": "Yes, once you turn it on in Edit Library. Sutra shares your place in EPUBs with Calibre Content Server's web reader, and syncs with KOReader through Calibre-Web-Automated.{{product.ios_review_note}}"},
-    {"q": "How do I sync Calibre-Web-Automated with KOReader and Sutra?", "a": "Ask an admin to switch on KOReader sync in Calibre-Web-Automated. In Sutra, open Edit Library, turn on Sync with KOReader and tap Check Connection. On KOReader, install the plugin your server offers at /kosync.{{product.ios_review_note}}"},
+    {"q": "Does Sutra sync reading progress back to Calibre?", "a": "Yes, once you turn it on in Edit Library. Sutra shares your place in EPUBs with Calibre Content Server's web reader, and syncs with KOReader through Calibre-Web-Automated."},
+    {"q": "How do I sync Calibre-Web-Automated with KOReader and Sutra?", "a": "Ask an admin to switch on KOReader sync in Calibre-Web-Automated. In Sutra, open Edit Library, turn on Sync with KOReader and tap Check Connection. On KOReader, install the plugin your server offers at /kosync."},
     {"q": "Can I use Calibre-Web-Automated behind a separate login portal?", "a": "The catalog must be reachable by Sutra. A separate authentication portal may block the OPDS request; configure a secure route that allows the OPDS endpoint rather than sharing credentials publicly."},
     {"q": "Which formats and tiers are supported?", "a": "EPUB and PDF reading are free. {{product.pro_formats}} Only compatible file links exposed by the server can be opened."}
   ],
