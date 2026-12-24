@@ -115,8 +115,14 @@
       "pro": "Included"
     },
     {
-      "label": "Reading progress sync to your server",
-      "note": "Kavita, Calibre and KOReader sync servers, plus Komga with Pro",
+      "label": "KOReader sync",
+      "note": "Your place in EPUB, PDF and CBZ books. Full CBZ reading needs Pro.{{product.ios_review_note}}",
+      "free": "Included",
+      "pro": "Included"
+    },
+    {
+      "label": "Closer EPUB position sync",
+      "note": "Kavita, Calibre-Web-Automated and Grimmory, to the paragraph. Calibre, your place in the book. Komga (Pro), by chapter and how far through it you are.{{product.ios_review_note}}",
       "free": "Included",
       "pro": "Included"
     },
