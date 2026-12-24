@@ -69,7 +69,7 @@ class PacksPageTests(unittest.TestCase):
             home = page.name == "index.html"
             self.assertEqual(any(l.endswith("#pro") for l in links), home, page.name)      # Sutra Pro and Roadmap: home page only
             self.assertEqual(any(l.endswith("#roadmap") for l in links), home, page.name)
-            self.assertEqual(len(links), 16 if home else 14, page.name)                   # 13 or 15 links plus the "Get the app" button
+            self.assertEqual(len(links), 17 if home else 15, page.name)                   # 14 or 16 links plus the "Get the app" button
             self.assertNotIn(">Home<", menu, page.name)
         for name in ("read-aloud.html", "packs.html", "about.html", "iphone-duo.html", "help.html", "changelog.html", "drm-free.html", "feedback.html", "privacy.html"):
             menu = re.search(r'<nav class="ham-menu".*?</nav>', (SITE / name).read_text(encoding="utf-8"), re.S).group(0)

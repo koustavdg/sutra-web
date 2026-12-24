@@ -180,7 +180,7 @@ for (const width of [320, 1280]) {
   });
 }
 
-const HEADER_PAGES = ['index.html', 'help.html', 'read-aloud.html', 'packs.html', 'about.html', 'iphone-duo.html', 'changelog.html', 'privacy.html', 'kavita-reader.html', 'compare-readers.html', 'sutra-vs-panels.html'];
+const HEADER_PAGES = ['index.html', 'help.html', 'read-aloud.html', 'koreader-sync.html', 'packs.html', 'about.html', 'iphone-duo.html', 'changelog.html', 'privacy.html', 'kavita-reader.html', 'compare-readers.html', 'sutra-vs-panels.html'];
 for (const name of HEADER_PAGES) {
   for (const [width, height] of [[320, 568], [390, 800]]) {
     test(`${name}: one-row header and a grouped, reachable menu at ${width}px`, async ({ page }) => {

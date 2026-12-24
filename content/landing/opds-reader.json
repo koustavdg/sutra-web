@@ -31,7 +31,7 @@
   "faq": [
     {"q": "What OPDS URL should I enter?", "a": "Use the OPDS feed address supplied by the server or catalog administrator. Some servers require a server-specific endpoint and credentials."},
     {"q": "Does Sutra support every OPDS server?", "a": "OPDS servers vary in feed format, authentication, and acquisition links. Compatibility depends on what the server exposes; consult its documentation and test the feed."},
-    {"q": "Does generic OPDS sync my reading progress?", "a": "Generic OPDS catalog access does not guarantee reading-progress synchronization. Sutra's server-specific sync integrations are separate from generic OPDS."},
+    {"q": "Does generic OPDS sync my reading progress?", "a": "Generic OPDS catalog access does not guarantee reading-progress synchronization. You can turn on KOReader sync for an OPDS library if you have a KOReader sync server; it covers downloaded EPUB, PDF and CBZ books."},
     {"q": "Which formats can I read from OPDS?", "a": "Sutra supports EPUB, PDF, CBZ, and DRM-free MOBI files where the catalog exposes compatible file links. EPUB and PDF are free; full CBZ and DRM-free MOBI require Pro."},
     {"q": "Can I read OPDS books offline?", "a": "A compatible book can be read offline after it has been downloaded or acquired to the device."}
   ],

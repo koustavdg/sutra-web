@@ -9,6 +9,7 @@ GROUPS = [
     ("Sutra", [
         ("index.html#features", "Features", None, False),
         ("read-aloud.html", "Read Aloud", "read-aloud.html", False),
+        ("koreader-sync.html", "KOReader Sync", "koreader-sync.html", False),
         ("packs.html", "Pronunciation Packs", "packs.html", False),
         ("iphone-duo.html", "iPhone Duo", "iphone-duo.html", False),
         ("index.html#pro", "Sutra Pro", None, True),

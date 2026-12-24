@@ -9,7 +9,7 @@
   "benefits": [
     "Connect with Kavita's personal OPDS URL; the URL contains a private API key.",
     "Browse a Kavita catalog and open supported books in Sutra.",
-    "Reading progress syncs with Kavita. The exact progress representation can vary by format."
+    "Your place in an EPUB syncs with Kavita's web reader to the paragraph, and you can share EPUB highlights both ways."
   ],
   "compatibility": [
     ["Kavita library connection", "iOS · Free", "Android · Free"],
@@ -30,7 +30,7 @@
   ],
   "faq": [
     {"q": "How do I connect Sutra to Kavita?", "a": "Copy your personal OPDS URL from Kavita's 3rd Party Clients (OPDS) settings. In Sutra, choose Add Library and paste the URL. Treat it like a password because it contains your API key."},
-    {"q": "Does Sutra sync reading progress with Kavita?", "a": "Yes. Sutra supports Kavita reading-progress sync. EPUB position is reflowable; page-based formats use their own page progress. Exact behavior can depend on the format."},
+    {"q": "Does Sutra sync reading progress with Kavita?", "a": "Yes. EPUBs sync to the paragraph with Kavita's web reader, and page-based formats sync by page. Turn on Sync highlights in Edit Library to share EPUB highlights both ways. Sutra asks before it moves you."},
     {"q": "Does Kavita CBZ streaming work on every server?", "a": "No. Streaming depends on supported server endpoints and network access. If streaming is unavailable, use the download option."},
     {"q": "Is Kavita support free in Sutra?", "a": "Kavita library connection is free on iOS and Android. Full CBZ and DRM-free MOBI reading require Sutra Pro; EPUB and PDF reading are free."},
     {"q": "Can I use Kavita over Tailscale?", "a": "Sutra can connect when the Kavita server is reachable from the device over your network or VPN. Follow the setup guidance for your server and keep its OPDS key private."}

@@ -146,8 +146,8 @@ class PublicationEnhancementTests(unittest.TestCase):
 
     def test_release_and_tablet_facts_are_shared_and_owner_confirmed(self):
         values = product_values()
-        self.assertEqual(values['ios_release'], '2.7.0')
-        self.assertEqual(values['android_release'], '1.5.0')
+        self.assertEqual(values['ios_release'], '2.9.0')
+        self.assertEqual(values['android_release'], '1.7.0')
         for name in ['index.html', 'help.html', 'llms.txt', 'llms-full.txt']:
             text = expand_facts((ROOT / name).read_text())
             self.assertIn(values['tablet_layout'], text)

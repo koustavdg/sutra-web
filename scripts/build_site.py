@@ -16,7 +16,7 @@ from site_enhancements import enhance_page, privacy_panels, entitlement_rows, re
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
 PUBLIC_FILES = [
-    "index.html", "help.html", "iphone-duo.html", "read-aloud.html", "packs.html", "changelog.html", "feedback.html",
+    "index.html", "help.html", "iphone-duo.html", "read-aloud.html", "koreader-sync.html", "packs.html", "changelog.html", "feedback.html",
     "privacy.html", "drm-free.html", "about.html", "llms.txt", "llms-full.txt", "CNAME", "BingSiteAuth.xml",
     "7967774caec5b198d5114f406735e218.txt",
 ]
@@ -41,6 +41,7 @@ PUBLIC_ASSETS = [
     "assets/read-aloud/read-aloud-demo.mp4", "assets/read-aloud/read-aloud-demo-poster.jpg",
     "assets/read-aloud/reader.webp", "assets/read-aloud/player.webp", "assets/read-aloud/voices.webp",
     "assets/read-aloud/fix-name.webp", "assets/read-aloud/promo.webp",
+    "assets/koreader-sync/settings.webp", "assets/koreader-sync/resume.webp",
 ]
 STORE_IOS = ""
 STORE_ANDROID = ""
@@ -186,7 +187,7 @@ def main() -> None:
     # /sitemap.xml is an index; each section of the site has its own child sitemap, in site order.
     sections = [
         ("sitemap-pages.xml", ["/", "/about.html", "/help.html", "/changelog.html", "/feedback.html", "/privacy.html", "/drm-free.html"]),
-        ("sitemap-features.xml", ["/read-aloud.html", "/packs.html", "/iphone-duo.html"]),
+        ("sitemap-features.xml", ["/read-aloud.html", "/koreader-sync.html", "/packs.html", "/iphone-duo.html"]),
         ("sitemap-guides.xml", [f"/{slug}.html" for slug in page_data]),
         ("sitemap-comparisons.xml", [f"/{slug}.html" for slug in comparison_slugs]),
     ]

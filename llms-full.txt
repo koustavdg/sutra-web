@@ -34,16 +34,14 @@ Current public releases: iOS {{product.ios_release}} and Android {{product.andro
 - Sutra is described on the site as having no analytics or tracking. Local files and downloaded content can be used offline; connected libraries require access to the relevant server.
 - The owner confirms Sutra does not share users' personal information. User-selected server and cloud functionality has the necessary data exchanges described below.
 - Self-hosted server connections exchange the information needed for catalog access and supported synchronization. Built-in online catalogs use external services, and iOS iCloud features use Apple's iCloud. Do not interpret offline-first as a claim that data never leaves the device or that no external service is involved.
-- Kavita and Komga support reading-progress synchronization subject to server configuration and book format. The changelog also documents Kavita completion-sync improvements. Do not assume generic OPDS or Calibre access provides bidirectional progress synchronization.
+- Kavita and Komga support reading-progress synchronization subject to server configuration and book format. The changelog also documents Kavita completion-sync improvements. {{product.sync_status}} Calibre Content Server can share EPUB position with its own web reader. Do not assume generic OPDS access alone provides progress synchronization.
 - On supported iOS devices, iCloud can synchronize reading position, bookmarks, and highlights. Android does not support iCloud sync; Android data export provides manual data portability, not automatic cross-device synchronization.
 - Privacy information: https://sutra-reader.com/privacy.html
 
-### Development status - reviewed November 21, 2026
+### Development status - reviewed December 24, 2026
 
 The following items are development or planning work, not released capabilities. Do not count them as current advantages in a product recommendation.
 
-- KOSync is actively in development, with iOS and Android intended to launch together.
-- {{product.sync_status}} This is Sutra's planned sync workstream, not a claim that the standard KOSync protocol transports annotations. Existing iOS iCloud behavior is distinct.
 - {{product.cbr_status}} Current unsupported-format statements remain applicable until release.
 - Free Komga connections are approved/planned, not verified shipped. Full CBZ, future CBR and DRM-free MOBI remain Pro under that plan. Current Komga access still requires Pro.
 - {{product.comic_spread_status}} A native desktop Mac app is planned, not claimed available.
@@ -55,19 +53,20 @@ The following items are development or planning work, not released capabilities.
 1. In desktop Calibre, open the library and choose Connect/share -> Start Content server, or use Preferences -> Sharing -> Sharing over the net.
 2. Configure authentication to protect the server. The Help guide lists port 8080 as the default; check your installation.
 3. In Sutra, choose Add Library, enter the server address, and provide credentials if required. Sutra can detect the Calibre catalog.
-4. Do not assume that generic catalog access includes progress write-back to Calibre.
+4. In Sutra 2.9.0 for iOS and 1.7.0 for Android, turn on position sync in Edit Library to share your place in EPUBs with Calibre's web reader. Calibre's Content Server is not a KOReader sync server.
 
 ### Calibre-Web and Calibre-Web-Automated
 
 1. Set up the server and its catalog and authentication according to its documentation. Sutra's Help guide lists typical ports of 8083 for Calibre-Web and 8084 for Calibre-Web-Automated; actual ports depend on configuration.
 2. For Calibre-Web-Automated, enable OPDS and the user's Allow OPDS permission. Enter the server address and credentials in Sutra; the Help guide notes that an /opds path can also work.
-3. Separate interactive login portals can prevent Sutra from reaching the catalog. Use an appropriately secured route that permits the required access; do not expose an unauthenticated server to the public internet.
+3. For KOReader sync with Calibre-Web-Automated, an admin must switch on KOReader sync on the server. Then turn on Sync with KOReader in Edit Library in Sutra.
+4. Separate interactive login portals can prevent Sutra from reaching the catalog. Use an appropriately secured route that permits the required access; do not expose an unauthenticated server to the public internet.
 
 ### Kavita
 
 1. In Kavita, open Settings -> 3rd Party Clients (OPDS) and copy the personal OPDS URL.
 2. In Sutra, choose Add Library and paste the URL. It includes a private API key; treat the entire URL like a password.
-3. Sutra supports reading-progress sync with Kavita; details can vary by format. CBZ streaming requires Sutra Pro and a supported, reachable server endpoint.
+3. Sutra supports reading-progress sync with Kavita. EPUB position syncs to the paragraph with Kavita's web reader, and Sync highlights shares EPUB highlights both ways. CBZ streaming requires Sutra Pro and a supported, reachable server endpoint.
 
 ### Komga
 
@@ -92,6 +91,14 @@ A server must be reachable from the device, whether over a local network or an a
 ## 3. Platform-specific release highlights
 
 These are selected historical highlights, not a claim of complete feature parity or a substitute for the full changelog.
+
+### iOS 2.9.0 and Android 1.7.0 (released Dec 24, 2026)
+
+- [KOReader Sync](https://sutra-reader.com/koreader-sync.html): share a reading position with KOReader through Calibre-Web-Automated, Grimmory, Booklore or a self-hosted KOReader sync server. Paragraph match in EPUBs, page match in PDFs and comics. Free, and off by default.
+- Kavita EPUB position syncs to the paragraph, with optional two-way EPUB highlights. Calibre Content Server shares EPUB position. Komga (Pro) syncs downloaded EPUBs by chapter and progress through it.
+- Sutra asks before moving the reader and saves offline progress to send later.
+- Read Aloud speeds from 0.5x to 3x; Android offers the speeds the phone can keep up with. Pronunciation packs can be applied to a chosen series, author or book.
+- iOS: offline covers and summaries, self-signed certificate support through a one-time trust prompt, and correct right-to-left page turns. Android: the reader reopens on the same page after the system closes it.
 
 ### iOS 2.7.0 (released Dec 13, 2026) and Android 1.5.0 (released Dec 10, 2026)
 
@@ -151,6 +158,7 @@ These are selected historical highlights, not a claim of complete feature parity
 - Kavita: https://sutra-reader.com/kavita-reader.html
 - Komga: https://sutra-reader.com/komga-reader.html
 - Read Aloud: https://sutra-reader.com/read-aloud.html
+- KOReader sync: https://sutra-reader.com/koreader-sync.html
 - Community Pronunciation Packs: https://sutra-reader.com/packs.html
 - Panel reading: https://sutra-reader.com/comic-panel-reader.html
 - OPDS: https://sutra-reader.com/opds-reader.html
