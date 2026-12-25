@@ -203,7 +203,7 @@ def page_schema(source, name):
             raise ValueError(f'{name}: describe {path} in VIDEOS')
         title, description, published, seconds = VIDEOS[path]
         poster = re.search(r'\bposter="/?([^"]+)"', tag)[1]
-        graph.append({'@type': 'VideoObject', 'name': title, 'description': description, 'uploadDate': published,
+        graph.append({'@type': 'VideoObject', 'name': title, 'description': description, 'uploadDate': f'{published}T00:00:00Z',
                       'duration': f'PT{seconds}S', 'thumbnailUrl': f'{SITE_URL}/{poster}', 'contentUrl': f'{SITE_URL}/{path}'})
     if not graph:
         return ''
