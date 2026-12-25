@@ -77,6 +77,7 @@ class PublicationEnhancementTests(unittest.TestCase):
                 self.assertEqual(sum(n['@type'] == 'VideoObject' for n in nodes), source.count('<video'), path.name)
                 self.assertEqual('assets/video-autoplay.js' in source, '<video' in source, path.name)
             for video in (n for n in nodes if n['@type'] == 'VideoObject'):
+                self.assertRegex(video['uploadDate'], r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$')
                 for key in ('contentUrl', 'thumbnailUrl'):
                     self.assertTrue((ROOT / '_site' / video[key].split('.com/')[1]).is_file(), video[key])
 
