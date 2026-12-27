@@ -13,10 +13,10 @@ export const ERRORS = {
   duplicateKey: "This file repeats a field name, so Sutra would reject it.",
   notAPack: "This is not a Sutra pronunciation pack.",
   badVersion: "This pack was made by a newer version of Sutra than this page knows.",
-  schema: "This pack has missing, extra or wrongly typed fields.",
+  schema: "This pack has missing, extra, too long or wrongly typed fields.",
   tooManyEntries: "This pack has more than 5,000 entries.",
   controlChars: "A title, word or name contains hidden control characters.",
-  badCharacters: "A word or respelling contains characters Sutra does not accept (markup, digits or symbols).",
+  badCharacters: "A word, phrase or respelling is not written in a way Sutra accepts.",
   duplicateEntry: "Two entries fix the same word or phrase for the same scope.",
   empty: "This pack has no entries, so there is nothing to share.",
 };

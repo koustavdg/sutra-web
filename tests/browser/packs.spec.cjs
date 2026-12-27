@@ -139,7 +139,7 @@ test('upload flow: validate, consent, human check, publish, then the pack is lis
   await expect(page.locator('#preview')).toBeHidden();
   await page.locator('#file').setInputFiles({ name: 'x.sutrapack', mimeType: 'application/json',
     buffer: Buffer.from('{"format":"sutra-pronunciation-pack","version":1,"title":"t","entries":[{"word":"<b>","respelling":"bob","scope":"global"}]}') });
-  await expect(page.locator('#file-status')).toContainText('characters Sutra does not accept');
+  await expect(page.locator('#file-status')).toContainText('not written in a way Sutra accepts');
   await page.locator('#file').setInputFiles(FIXTURE);
   await expect(page.locator('#preview-summary')).toContainText('P. G. Wodehouse');
   await expect(page.locator('#preview-rows tr')).toHaveCount(11);
