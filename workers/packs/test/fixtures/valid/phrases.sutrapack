@@ -1,0 +1,29 @@
+{
+ "format": "sutra-pronunciation-pack",
+ "version": 2,
+ "title": "Phrases",
+ "entries": [
+  {
+   "word": "Hercule Poirot",
+   "respelling": "HUR-kyool PWAH-roh",
+   "scope": "global"
+  },
+  {
+   "word": "Poirot",
+   "respelling": "PWAH-roh",
+   "scope": "global"
+  },
+  {
+   "word": "Cat Among the Pigeons",
+   "respelling": "KAT uh-MUNG ðuh PIJ-unz",
+   "scope": "author",
+   "author": "Agatha Christie"
+  },
+  {
+   "word": "King’s Abbot",
+   "respelling": "KINGZ AB-ut",
+   "scope": "author",
+   "author": "Agatha Christie"
+  }
+ ]
+}

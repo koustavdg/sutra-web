@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { validatePack, wordKey, authorKey, seriesKey, summarize, contentHash } from "../src/validate.js";
+import { validatePack, fixKey, authorKey, seriesKey, summarize, contentHash } from "../src/validate.js";
 
 const dir = new URL("./fixtures/", import.meta.url);
 const read = (p) => new Uint8Array(readFileSync(new URL(p, dir)));
@@ -54,9 +54,9 @@ test("hostile text is refused", () => {
 });
 
 test("keys match the app's normalise.tsv goldens", () => {
-  const fns = { word: wordKey, author: authorKey, series: seriesKey };
+  const fns = { word: fixKey, author: authorKey, series: seriesKey };
   const rows = readFileSync(new URL("normalise.tsv", dir), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
-  assert.ok(rows.length === 40);
+  assert.equal(rows.length, 54);
   for (const row of rows) {
     const [kind, input, key = ""] = row.split("\t");
     assert.equal(fns[kind](input), key, `${kind}: ${input}`);
@@ -85,10 +85,12 @@ test("failures say which entries are at fault", () => {
   assert.match(validatePack(read("invalid/markup-in-word.sutrapack")).detail, /entry 1: "<b>x<\/b>"/);
 });
 
-test("multi-word entries get an explanation, not a bare 'duplicate'", () => {
-  const two = enc({ ...BASE, entries: [{ ...ENTRY, word: "Abu Simbel" }, { ...ENTRY, word: "Mon Dieu" }, ENTRY] });
-  const r = validatePack(two);
-  assert.equal(r.code, "duplicateEntry"); // same code the app's reference validator gives
-  assert.match(r.detail, /2 entries are more than one word.*"Abu Simbel" and "Mon Dieu".*one word at a time/);
-  assert.equal(validatePack(enc({ ...BASE, entries: [{ ...ENTRY, word: "Abu Simbel" }, ENTRY] })).ok, true); // a single spaced word passes, as in the app
+test("a phrase needs a version 2 pack, and the message says how to get one", () => {
+  const pack = (version, ...words) => validatePack(enc({ ...BASE, version, entries: words.map((word) => ({ ...ENTRY, word })) }));
+  assert.equal(pack(1, "Abu Simbel").code, "badCharacters");
+  assert.match(pack(1, "Abu Simbel").detail, /"Abu Simbel" is a phrase.*Sutra 3\.0.*1\.8/);
+  const ok = pack(2, "Abu Simbel", "Mon Dieu", "Gazeka");
+  assert.deepEqual([ok.ok, ok.version, ok.entries.map((e) => e.wordKey)], [true, 2, ["abu simbel", "mon dieu", "gazeka"]]);
+  assert.equal(pack(2, "Abu Simbel", "ABU SIMBEL").code, "duplicateEntry");
+  assert.match(pack(2, "a b c d e f g h j").detail, /at most 8 words/);
 });

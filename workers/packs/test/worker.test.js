@@ -55,6 +55,17 @@ test("publishes the original bytes and the catalog in ONE fast-forward commit", 
   assert.deepEqual(net.writes.at(-1), ["ref", { sha: "newcommit", force: false }]);
 });
 
+test("the catalog records the pack's format version, and the same phrases are refused as a repeat", async () => {
+  const phrases = readFileSync(new URL("./fixtures/valid/phrases.sutrapack", import.meta.url));
+  fakeNet();
+  assert.equal((await (await worker.fetch(request(), baseEnv())).json()).entry.format, 1);
+  const { entry } = await (await worker.fetch(request({ bytes: phrases }), baseEnv())).json();
+  assert.equal(entry.format, 2);
+  fakeNet({ catalog: { version: 1, packs: [entry] } });
+  const renamed = JSON.parse(phrases); renamed.title = "Other"; renamed.entries.reverse();
+  assert.equal(await code(await worker.fetch(request({ bytes: Buffer.from(JSON.stringify(renamed)) }), baseEnv())), "duplicatePack");
+});
+
 test("stores an optional description in the catalog and refuses links in it", async () => {
   fakeNet();
   const res = await worker.fetch(request({ extra: { description: "Names from the nine novels" } }), baseEnv());
