@@ -27,7 +27,7 @@ export function catalogEntry(env, { id, bytes, sha256, hash, result, displayName
     id, title: s.title, authors: s.authors, series: s.series, entryCount: s.entryCount, scopes: s.scopes, sampleWords: s.sampleWords,
     ...(description ? { description } : {}),
     ...(displayName ? { contributor: displayName } : {}),
-    format: 1, fileSize: bytes.length, sha256, contentHash: hash, submittedAt: now, updatedAt: now,
+    format: result.version, fileSize: bytes.length, sha256, contentHash: hash, submittedAt: now, updatedAt: now,
     filePath: `packs/${id}.sutrapack`, downloadUrl: `https://raw.githubusercontent.com/${env.GITHUB_REPO}/main/packs/${id}.sutrapack`, status: "published",
   };
 }

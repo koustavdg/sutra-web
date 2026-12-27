@@ -1,0 +1,38 @@
+{
+ "format": "sutra-pronunciation-pack",
+ "version": 1,
+ "title": "Other names",
+ "entries": [
+  {
+   "word": "Ged",
+   "respelling": "GED",
+   "scope": "series",
+   "series": "Earthsea Quartet",
+   "author": "Ursula Le Guin"
+  },
+  {
+   "word": "Ged",
+   "respelling": "JED",
+   "scope": "series",
+   "series": "Earthsea Quartet",
+   "author": "U. Le Guin"
+  },
+  {
+   "word": "Ged",
+   "respelling": "GEED",
+   "scope": "author",
+   "author": "Ursula Le Guin"
+  },
+  {
+   "word": "Ripton",
+   "respelling": "RIP-tun",
+   "scope": "author",
+   "author": "Ursula Le Guin"
+  },
+  {
+   "word": "Gazeka",
+   "respelling": "guh-ZEE-kuh",
+   "scope": "global"
+  }
+ ]
+}

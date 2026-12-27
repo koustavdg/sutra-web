@@ -1,28 +1,32 @@
-// Sutra pronunciation pack (.sutrapack v1) validator. Single source of truth for the Worker AND the
+// Sutra pronunciation pack (.sutrapack versions 1 and 2) validator. Single source of truth for the Worker AND the
 // website (build copies this file to assets/packs-validate.js). Mirrors koustavdg/sutra
 // shared/pronunciation/CONTRACT.md + reference/pron.py: same checks, same order, same error codes.
 // Pure ES module, no dependencies: runs in Workers, browsers and Node.
 
 export const FORMAT = "sutra-pronunciation-pack";
-export const LIMITS = { bytes: 1 << 20, entries: 5000, title: 80, word: 40, respelling: 80, name: 120, depth: 4 };
+export const LIMITS = { bytes: 1 << 20, entries: 5000, title: 80, word: 40, respelling: 80, name: 120, depth: 4,
+  phraseWords: 8, phrase: 80, phraseRespelling: 160 }; // a phrase needs a version 2 pack
 export const ERRORS = {
   tooLarge: "This file is too large.",
   notJson: "This is not a readable JSON file. Export it again from Sutra without editing it.",
   tooDeep: "This file is nested too deeply to be a pronunciation pack.",
   duplicateKey: "This file repeats a field name, so Sutra would reject it.",
   notAPack: "This is not a Sutra pronunciation pack.",
-  badVersion: "This pack version is not supported yet (only version 1).",
+  badVersion: "This pack was made by a newer version of Sutra than this page knows.",
   schema: "This pack has missing, extra or wrongly typed fields.",
   tooManyEntries: "This pack has more than 5,000 entries.",
   controlChars: "A title, word or name contains hidden control characters.",
   badCharacters: "A word or respelling contains characters Sutra does not accept (markup, digits or symbols).",
-  duplicateEntry: "Two entries fix the same word for the same scope.",
+  duplicateEntry: "Two entries fix the same word or phrase for the same scope.",
   empty: "This pack has no entries, so there is nothing to share.",
 };
 
 const SCOPES = ["series", "author", "global"];
 const LETTER = "\\p{L}\\p{Nl}\\p{No}"; // Python [^\W\d_]: alphanumerics minus decimal digits and underscore
-const WORD_RE = new RegExp(`^[${LETTER}](?:[${LETTER}]|['’\\- ])*$`, "u");
+const WORD = `[${LETTER}]+(?:['’\\-][${LETTER}]+)*`; // letters, with single hyphens or apostrophes between them
+const WORD_RE = new RegExp(`^${WORD}$`, "u");
+const PHRASE_RE = new RegExp(`^${WORD}(?: ${WORD})*$`, "u"); // exactly one plain space between words
+const SPECIAL_WORDS = new Set(["the", "a", "an", "to", "of", "i"]); // Sutra never overrides these on their own
 const RESPELL_RE = new RegExp(`^[${LETTER}](?:[${LETTER}]|['’\\- ])*$`, "u");
 const CONTROL_RE = /[\u0000-\u001f\u007f\u2028\u2029]/;
 const len = (s) => [...s].length; // code points, as Python len()
@@ -35,6 +39,16 @@ export function wordKey(word) {
   let s = nfkc(word).toLowerCase().replace(/^[^\p{L}\p{N}_]+|[^\p{L}\p{N}_]+$/gu, "");
   s = s.replace(new RegExp(`(?<=[${LETTER}])'s$`, "u"), "");
   return new RegExp(`^[${LETTER}]+(?:['\\-][${LETTER}]+)*$`, "u").test(s) ? s : "";
+}
+/** The key of a fix: a word's own key, or a phrase's words joined with one space. Empty when Sutra could never match it. */
+export function fixKey(text) {
+  const words = squash(nfkc(text).replace(/^[^\p{L}\p{N}_]+|[^\p{L}\p{N}_]+$/gu, "")).toLowerCase().split(" ");
+  if (words.length === 1) return wordKey(text);
+  words.push(wordKey(words.pop())); // only the last word loses a possessive 's
+  const one = new RegExp(`^${WORD}$`, "u");
+  if (words.length > LIMITS.phraseWords || !words.every((w) => one.test(w)) || words.every((w) => SPECIAL_WORDS.has(w))) return "";
+  const key = words.join(" ");
+  return len(key) <= LIMITS.phrase ? key : "";
 }
 export function authorKey(name) {
   let s = nfkc(name);
@@ -95,7 +109,7 @@ export function validatePack(bytes, opts = {}) {
   try { pack = JSON.parse(raw); } catch { return fail("notJson"); }
   if (hasDuplicateKey(raw)) return fail("duplicateKey");
   if (!isObject(pack) || pack.format !== FORMAT) return fail("notAPack");
-  if (typeof pack.version !== "number" || pack.version !== 1) return fail("badVersion");
+  if (typeof pack.version !== "number" || ![1, 2].includes(pack.version)) return fail("badVersion");
   const keys = Object.keys(pack);
   if (keys.length !== 4 || !["format", "version", "title", "entries"].every((k) => keys.includes(k))) return fail("schema");
   if (!Array.isArray(pack.entries)) return fail("schema");
@@ -112,26 +126,25 @@ export function validatePack(bytes, opts = {}) {
     const want = ["word", "respelling", "scope", ...need].sort().join();
     if (Object.keys(e).sort().join() !== want) return fail("schema", `entry ${n}: wrong fields`);
     if (!Object.values(e).every((v) => typeof v === "string")) return fail("schema", `entry ${n}: not text`);
-    for (const [k, lim] of [["word", LIMITS.word], ["respelling", LIMITS.respelling], ["author", LIMITS.name], ["series", LIMITS.name]]) {
+    const spaced = e.word.trim().includes(" "), phrase = pack.version === 2 && spaced;
+    for (const [k, lim] of [["word", phrase ? LIMITS.phrase : LIMITS.word], ["respelling", phrase ? LIMITS.phraseRespelling : LIMITS.respelling], ["author", LIMITS.name], ["series", LIMITS.name]]) {
       if (k in e) {
         if (len(e[k]) > lim || !e[k].trim()) return fail("schema", `entry ${n}: ${k} is empty or too long`);
         if (!clean(e[k], lim)) return fail("controlChars", `entry ${n}`);
       }
     }
-    if (!WORD_RE.test(e.word) || !RESPELL_RE.test(e.respelling)) return fail("badCharacters", `entry ${n}: "${e.word.slice(0, 40)}" / "${e.respelling.slice(0, 40)}"`);
-    const slot = [wordKey(e.word), e.scope, e.scope === "series" ? seriesKey(e.series) : "", "author" in e ? authorKey(e.author) : ""].join("\u0001");
+    if (phrase && e.word.split(" ").length > LIMITS.phraseWords) return fail("schema", `entry ${n}: a phrase can have at most ${LIMITS.phraseWords} words`);
+    if (spaced && !phrase && PHRASE_RE.test(e.word)) return fail("badCharacters", `entry ${n}: "${e.word.slice(0, 40)}" is a phrase. Phrases need a pack exported from Sutra 3.0 or later on iPhone and iPad, or 1.8 or later on Android`);
+    if (!(phrase ? PHRASE_RE : WORD_RE).test(e.word) || !fixKey(e.word) || !RESPELL_RE.test(e.respelling)) return fail("badCharacters", `entry ${n}: "${e.word.slice(0, 40)}" / "${e.respelling.slice(0, 40)}"`);
+    const slot = [fixKey(e.word), e.scope, e.scope === "series" ? seriesKey(e.series) : "", "author" in e ? authorKey(e.author) : ""].join("\u0001");
     if (seen.has(slot)) {
       const first = seen.get(slot);
-      if (!slot.split("\u0001")[0]) { // empty word key = the word has a space (or digit/odd joiner): Sutra can only fix single words
-        const spaced = pack.entries.filter((x) => isObject(x) && typeof x.word === "string" && !wordKey(x.word)).length;
-        return fail("duplicateEntry", `${spaced} entries are more than one word (for example "${first.word}" and "${e.word}"). Sutra fixes one word at a time, so those entries can't be used and count as repeats. Remove them or list each word separately`);
-      }
       return fail("duplicateEntry", `"${first.word}" (entry ${first.n}) and "${e.word}" (entry ${n}), ${e.scope === "global" ? "every book" : e.scope + ": " + (e.series ? e.series + " / " : "") + e.author}`);
     }
     seen.set(slot, { word: e.word, n });
     entries.push({ ...e, wordKey: slot.split("\u0001")[0], slot });
   }
-  return { ok: true, title: pack.title, entries };
+  return { ok: true, title: pack.title, version: pack.version, entries };
 }
 
 /** Facts for the catalog and the preview. Packs have no pack-level author: derive it from the entries. */

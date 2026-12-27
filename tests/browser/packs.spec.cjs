@@ -273,6 +273,21 @@ test('the preview says what the pack is for, and the names can be edited', async
   expect(posted).toContain('"series":"Expanse","author":"James Corey"');
 });
 
+test('a pack with phrases can be checked, and says which app versions can open it', async ({ page }) => {
+  await stub(page, { packs: [entry(ID1, 'Plain'), entry(ID2, 'Phrases', { format: 2, sampleWords: ['Abu Simbel'] })] });
+  await page.goto('/packs.html');
+  const need = 'Needs Sutra 3.0 on iPhone and iPad, or 1.8 on Android';
+  await expect(page.locator(`#pack-${ID2}`)).toContainText(need);
+  await expect(page.locator(`#pack-${ID1}`)).not.toContainText(need);
+  const file = (version) => ({ name: 'p.sutrapack', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({
+    format: 'sutra-pronunciation-pack', version, title: 'P', entries: [{ word: 'Abu Simbel', respelling: 'AH-boo SIM-bel', scope: 'global' }] })) });
+  await page.locator('#file').setInputFiles(file(1));
+  await expect(page.locator('#file-status')).toContainText('"Abu Simbel" is a phrase');
+  await page.locator('#file').setInputFiles(file(2));
+  await expect(page.locator('#preview-rows')).toContainText('Abu Simbel');
+  await expect(page.locator('#file-status')).toBeEmpty();
+});
+
 test('only packs marked verified in the catalog show Checked by Sutra', async ({ page }) => {
   await stub(page, { packs: [entry(ID1, 'Checked', { verified: true }), entry(ID2, 'Other', { verified: 'true', submittedAt: '2026-12-17T10:00:00Z' })] });
   await page.goto('/packs.html');
