@@ -12,14 +12,19 @@ All switches are in `content/product.json`. A deploy stops while any page still 
 
 ## Only one app is live
 
-1. Set that app's date and `shared_release_date` (for example "iOS Jan 5, 2027 · Android soon").
-   Set the other app's date to "Coming soon".
-2. Put the other app's `current_releases` value back to its live version (iOS 2.9.0 or Android 1.7.0),
-   and change the expected version in `tests/test_publication_enhancements.py` and `tests/browser/performance.spec.cjs`.
-3. Set `availability_note` to say so, for example
-   "New in Sutra 3.0.0 for iOS. On Android these arrive with 1.8.0, coming soon."
-4. When the second app is live, follow "Both apps are live" and restore the note to
-   "New in Sutra 3.0.0 for iOS and 1.8.0 for Android."
+Example: iOS is live and Android is not.
+
+1. Set `ios_release_date` to the date, `android_release_date` to "Coming soon" and `shared_release_date` to "iOS Jan 5, 2027 · Android soon".
+2. Put `current_releases.android` back to 1.7.0, and change the expected version in
+   `tests/test_publication_enhancements.py` and `tests/browser/performance.spec.cjs` (its first check).
+3. Set `site_notice`. It shows at the top of every page, and the build stops without it. For example:
+   "On Android, the new panel engine, CBR comics, free Komga and phrases arrive with Sutra 1.8.0, coming soon. Until then, Komga on Android needs Sutra Pro."
+4. Set `availability_note` to "New in Sutra 3.0.0 for iOS. On Android this arrives with 1.8.0, coming soon."
+5. Set `new_features_status` to "Available now · iOS. Android soon".
+
+When the second app is live: undo steps 2 to 5 (`site_notice` back to empty, `availability_note` to
+"New in Sutra 3.0.0 for iOS and 1.8.0 for Android.", `new_features_status` to "Available now · iOS and Android")
+and follow "Both apps are live".
 
 ## Every time
 

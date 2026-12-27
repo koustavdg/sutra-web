@@ -157,7 +157,7 @@ class PublicationEnhancementTests(unittest.TestCase):
             self.assertEqual(expand_facts(entitlement_rows()).count('$8.99 USD'), 1)
 
     def test_no_page_still_says_komga_needs_pro_or_cbr_is_unsupported(self):
-        old = r"Komga (access |library access |libraries )?(currently )?(requires?|needs?) (Sutra )?Pro|CBR (archives )?(is|are|isn't) not supported|CBR isn't supported|Free Komga"
+        old = r"Komga (access |library access |libraries )?(currently )?(requires?|needs?) (Sutra )?Pro|CBR (archives )?(is|are|isn't) not supported|CBR isn't supported|Free Komga (connections|access) (is|are)"
         for path in list((ROOT / '_site').glob('*.html')) + list((ROOT / '_site').glob('*.txt')):
             self.assertIsNone(re.search(old, re.sub(r'<[^>]+>', '', path.read_text())), path.name)
 

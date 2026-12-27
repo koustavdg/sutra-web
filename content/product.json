@@ -11,7 +11,7 @@
     "komga_access": "Connecting a Komga server is free.",
     "cbr_status": "CBR comics open like CBZ: a free 7-page preview, and the full comic with Sutra Pro. CBR files that are password protected, split into parts, or made with the RAR 4 solid option do not open.",
     "read_aloud_status": "Read Aloud with the on-device Kokoro voice is available in Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android.",
-    "sync_status": "Sutra 2.9.0 for iOS and 1.7.0 for Android sync your reading position with KOReader through a KOReader sync server, for downloaded EPUB, PDF, CBZ and CBR books. EPUB highlights can be shared with Kavita. KOReader sync carries your place only.",
+    "sync_status": "Sutra 2.9.0 for iOS and 1.7.0 for Android sync your reading position with KOReader through a KOReader sync server, for downloaded EPUBs, PDFs and comics. EPUB highlights can be shared with Kavita. KOReader sync carries your place only.",
     "duo_release": "2.5.0",
     "tablet_layout": "Two-page side-by-side layouts are available on iPad and Android tablets in landscape.",
     "comic_spread_status": "Improved comic-spread detection and page pairing are in development; these enhancements are distinct from the two-page layouts already available.",
@@ -20,7 +20,9 @@
     "availability_note": "New in Sutra 3.0.0 for iOS and 1.8.0 for Android.",
     "ios_release_date": "Date to be set",
     "android_release_date": "Date to be set",
-    "shared_release_date": "Date to be set"
+    "shared_release_date": "Date to be set",
+    "site_notice": "",
+    "new_features_status": "Available now · iOS and Android"
   },
   "current_releases": {
     "ios": "3.0.0",
@@ -112,7 +114,7 @@
     },
     {
       "label": "OPDS, Kavita, Komga, Calibre, WebDAV",
-      "note": "Plus Project Gutenberg and Standard Ebooks",
+      "note": "Plus Project Gutenberg and Standard Ebooks. Free Komga: {{product.availability_note}}",
       "free": "Included",
       "pro": "Included"
     },
@@ -145,7 +147,7 @@
     },
     {
       "label": "CBZ and CBR comics",
-      "note": "The first 7 pages are free; the full comic requires Pro",
+      "note": "The first 7 pages are free; the full comic requires Pro. {{product.availability_note}}",
       "free": "Preview",
       "pro": "Full"
     },

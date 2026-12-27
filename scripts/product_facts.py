@@ -13,6 +13,9 @@ def product_values():
               and set(offer['platforms']) == {'ios', 'android'}]
     if len(offers) != 1:
         raise ValueError('Expected one shared, verified USD Pro price')
+    releases = product['current_releases']
+    if (releases['ios'], releases['android']) in {('3.0.0', '1.7.0'), ('2.9.0', '1.8.0')} and not product['publication_facts']['site_notice']:
+        raise ValueError('Only one app has the new release: set site_notice (docs/release-go-live.md)')
     return {**product['publication_facts'], 'pro_price_usd': offers[0]['amount'],
             'ios_release': product['current_releases']['ios'],
             'android_release': product['current_releases']['android'],

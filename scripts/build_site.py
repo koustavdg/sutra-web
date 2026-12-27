@@ -181,11 +181,13 @@ def main() -> None:
         (OUT / f'{data["slug"]}.html').write_text(render_page(data, template, page_data), encoding="utf-8")
 
     comparison_slugs = render_comparisons(OUT)
+    notice = product["publication_facts"]["site_notice"]
+    notice = notice and f'\n<p class="site-notice" role="note" style="margin:0;padding:12px 20px;background:#efe8fb;color:#2b1b46;text-align:center;font:500 15px/1.5 Inter,sans-serif">{esc(notice)}</p>'
     for path in OUT.glob("*.html"):  # the one site header, rendered per page so it can mark the current page
         source = path.read_text(encoding="utf-8")
         if "{{site_header}}" not in source:
             raise ValueError(f"{path.name} has no {{{{site_header}}}} placeholder")
-        path.write_text(source.replace("{{site_header}}", render_header(path.name, STORE_IOS, STORE_ANDROID)), encoding="utf-8")
+        path.write_text(source.replace("{{site_header}}", render_header(path.name, STORE_IOS, STORE_ANDROID) + notice), encoding="utf-8")
 
     for path in OUT.glob('*.html'):
         source = path.read_text(encoding='utf-8').replace('{{home_entitlements}}', entitlement_rows())

@@ -44,7 +44,7 @@
   "WebDAV is read-only in Sutra.",
   "HTTPS is required by default. Plain HTTP needs the Allow HTTP Connections setting, so only use it where appropriate.",
   "The server must be reachable from your device, on the local network or through a VPN.",
-  "A shared folder may hold CBR archives or DRM-protected books. Sutra does not open them."
+  "A shared folder may hold DRM-protected books. Sutra does not open them."
  ],
  "faq": [
   {
