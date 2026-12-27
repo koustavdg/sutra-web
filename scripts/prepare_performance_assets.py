@@ -28,6 +28,14 @@ SOURCES = {
     'comics-poster': ('assets/screenshots/05-comics-poster.jpg', [240, 480]),
     'ios-scroll': ('assets/optimized/ios-autoscroll.jpg', [240, 480]),
     'android-scroll': ('assets/optimized/android-autoscroll.jpg', [240, 480]),
+    'ios-read-aloud': ('assets/optimized/ios-read-aloud.webp', [200, 400, 600]),
+    'android-read-aloud': ('assets/screenshots/android/08-read-aloud.webp', [200, 400, 600]),
+    'ko-demo-poster': ('assets/koreader-sync/koreader-demo-poster.jpg', [320, 480]),
+    'ko-kavita-poster': ('assets/koreader-sync/kavita-demo-poster.jpg', [320, 480]),
+    'ko-resume': ('assets/koreader-sync/resume.webp', [320, 650]),
+    'ko-settings': ('assets/koreader-sync/settings.webp', [320, 650]),
+    'ko-ipad-resume': ('assets/koreader-sync/ipad-resume.webp', [320, 640, 900]),
+    'ko-ipad-settings': ('assets/koreader-sync/ipad-settings.webp', [320, 640, 900]),
     'android-comics': ('assets/optimized/android-comics.jpg', [240, 480]),
 }
 

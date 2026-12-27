@@ -12,7 +12,7 @@ from pathlib import Path
 from comparison_pages import render_comparisons
 from product_facts import expand_facts
 from site_header import render_header
-from site_enhancements import enhance_page, privacy_panels, entitlement_rows, responsive_media
+from site_enhancements import add_csp, enhance_page, privacy_panels, entitlement_rows, responsive_media
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
@@ -193,6 +193,8 @@ def main() -> None:
         source = expand_facts(source)
         source = source.replace('{{privacy_policies}}', privacy_panels())
         path.write_text(enhance_page(source, path.name), encoding='utf-8')
+    for path in OUT.glob('*.html'):  # last HTML step: the hashes must cover the final script text
+        path.write_text(add_csp(path.read_text(encoding='utf-8'), path.name), encoding='utf-8')
     for name in ('llms.txt', 'llms-full.txt'):
         path = OUT / name
         path.write_text(expand_facts(path.read_text()), encoding='utf-8')

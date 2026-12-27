@@ -147,6 +147,102 @@
       "path": "assets/responsive/android-scroll-480.webp"
     }
   ],
+  "assets/optimized/ios-read-aloud.webp": [
+    {
+      "width": 200,
+      "path": "assets/responsive/ios-read-aloud-200.webp"
+    },
+    {
+      "width": 400,
+      "path": "assets/responsive/ios-read-aloud-400.webp"
+    },
+    {
+      "width": 600,
+      "path": "assets/responsive/ios-read-aloud-600.webp"
+    }
+  ],
+  "assets/screenshots/android/08-read-aloud.webp": [
+    {
+      "width": 200,
+      "path": "assets/responsive/android-read-aloud-200.webp"
+    },
+    {
+      "width": 400,
+      "path": "assets/responsive/android-read-aloud-400.webp"
+    },
+    {
+      "width": 600,
+      "path": "assets/responsive/android-read-aloud-600.webp"
+    }
+  ],
+  "assets/koreader-sync/koreader-demo-poster.jpg": [
+    {
+      "width": 320,
+      "path": "assets/responsive/ko-demo-poster-320.webp"
+    },
+    {
+      "width": 480,
+      "path": "assets/responsive/ko-demo-poster-480.webp"
+    }
+  ],
+  "assets/koreader-sync/kavita-demo-poster.jpg": [
+    {
+      "width": 320,
+      "path": "assets/responsive/ko-kavita-poster-320.webp"
+    },
+    {
+      "width": 480,
+      "path": "assets/responsive/ko-kavita-poster-480.webp"
+    }
+  ],
+  "assets/koreader-sync/resume.webp": [
+    {
+      "width": 320,
+      "path": "assets/responsive/ko-resume-320.webp"
+    },
+    {
+      "width": 650,
+      "path": "assets/responsive/ko-resume-650.webp"
+    }
+  ],
+  "assets/koreader-sync/settings.webp": [
+    {
+      "width": 320,
+      "path": "assets/responsive/ko-settings-320.webp"
+    },
+    {
+      "width": 650,
+      "path": "assets/responsive/ko-settings-650.webp"
+    }
+  ],
+  "assets/koreader-sync/ipad-resume.webp": [
+    {
+      "width": 320,
+      "path": "assets/responsive/ko-ipad-resume-320.webp"
+    },
+    {
+      "width": 640,
+      "path": "assets/responsive/ko-ipad-resume-640.webp"
+    },
+    {
+      "width": 900,
+      "path": "assets/responsive/ko-ipad-resume-900.webp"
+    }
+  ],
+  "assets/koreader-sync/ipad-settings.webp": [
+    {
+      "width": 320,
+      "path": "assets/responsive/ko-ipad-settings-320.webp"
+    },
+    {
+      "width": 640,
+      "path": "assets/responsive/ko-ipad-settings-640.webp"
+    },
+    {
+      "width": 900,
+      "path": "assets/responsive/ko-ipad-settings-900.webp"
+    }
+  ],
   "assets/optimized/android-comics.jpg": [
     {
       "width": 240,

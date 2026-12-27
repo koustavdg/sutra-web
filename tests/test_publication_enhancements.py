@@ -1,4 +1,5 @@
 import json
+import base64
 import hashlib
 import re
 import unittest
@@ -159,6 +160,16 @@ class PublicationEnhancementTests(unittest.TestCase):
         old = r"Komga (access |library access |libraries )?(currently )?(requires?|needs?) (Sutra )?Pro|CBR (archives )?(is|are|isn't) not supported|CBR isn't supported|Free Komga"
         for path in list((ROOT / '_site').glob('*.html')) + list((ROOT / '_site').glob('*.txt')):
             self.assertIsNone(re.search(old, re.sub(r'<[^>]+>', '', path.read_text())), path.name)
+
+    def test_every_page_has_a_security_policy_covering_its_inline_scripts(self):
+        for path in (ROOT / '_site').glob('*.html'):
+            source = path.read_text()
+            policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', source)
+            self.assertIsNotNone(policy, path.name)
+            self.assertNotRegex(source, r'<[a-z][^>]*\son[a-z]+="', path.name)
+            for body in re.findall(r'<script>(.*?)</script>', source, re.S):
+                digest = base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
+                self.assertIn(digest, policy[1], path.name)
 
     def test_entitlement_cells_have_real_text(self):
         rows = expand_facts(entitlement_rows())

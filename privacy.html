@@ -205,6 +205,15 @@
     <div class="prose" id="prose">
       {{privacy_policies}}
     </div>
+    <div class="prose" id="website">
+      <h2>This website</h2>
+      <p>The policies above cover the apps. This website sets no cookies and has no analytics, ads or trackers, and its fonts, pictures and videos come from the site itself.</p>
+      <ul>
+        <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub receives ordinary request information, such as your network address, and handles it under its own privacy policy. The Feedback page and this page also ask GitHub for the current issue list and policy text.</li>
+        <li><strong>Pronunciation packs.</strong> The pack list, downloads and uploads go through GitHub and Cloudflare. The human check from Cloudflare Turnstile loads only when you share a pack, and Cloudflare uses your network address for that check and to limit repeated uploads. A pack you share, with its description and any display name you type, is public.</li>
+        <li><strong>Links.</strong> The newsletter, the app stores, Reddit and other linked sites follow their own privacy policies.</li>
+      </ul>
+    </div>
     <noscript>
       <style>.prose-loading{display:none}</style>
       <p>The current policies are available here: <a href="https://github.com/koustavdg/sutra-support/blob/main/PRIVACY.md">iOS privacy policy</a> and <a href="https://github.com/koustavdg/sutra-support/blob/main/PRIVACY-ANDROID.md">Android privacy policy</a>.</p>
@@ -244,7 +253,8 @@
     return String(s)
       .replace(/&/g,'&amp;')
       .replace(/</g,'&lt;')
-      .replace(/>/g,'&gt;');
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
   }
 
   function inline(s){
@@ -252,7 +262,7 @@
       .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
       .replace(/\*(.+?)\*/g,'<em>$1</em>')
       .replace(/`(.+?)`/g,'<code>$1</code>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+      .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|#)[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
   }
 
   function render(md){
