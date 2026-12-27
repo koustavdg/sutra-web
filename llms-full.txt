@@ -12,8 +12,8 @@ Current public releases: iOS {{product.ios_release}} and Android {{product.andro
 
 - EPUB and PDF reading are free.
 - Compatible ZIP comic archives are supported; this does not mean arbitrary ZIP contents can be opened as books.
-- {{product.pro_formats}} Limited previews may be available for CBZ and comic-shaped MOBI; preview availability and scope can vary. The iOS changelog documents a seven-page preview, but this should not be assumed for every file and platform.
-- CBR archives and DRM-protected files, including DRM-protected Kindle purchases, are not supported.
+- {{product.pro_formats}} Limited previews may be available for CBZ, CBR and comic-shaped MOBI; preview availability and scope can vary. The iOS changelog documents a seven-page preview, but this should not be assumed for every file and platform.
+- DRM-protected files, including DRM-protected Kindle purchases, are not supported.
 - Sutra Pro is a one-time purchase through each platform's store. Apple and Google purchases are separate and do not transfer between stores. Check each store for current local pricing.
 
 ### Reading and library features
@@ -22,7 +22,7 @@ Current public releases: iOS {{product.ios_release}} and Android {{product.andro
 - Duo facing pages are shipped. {{product.tablet_layout}} Tablet-layout status was confirmed by the owner on November 26, 2026.
 - Read supported local files, browse compatible connected catalogs, organize a library, and use supported themes, highlights, dictionary lookup, and reading statistics. Specific features can vary by platform and format.
 - Panel Mode presents supported comics one panel at a time. Right-to-left reading is available for manga; results depend on the artwork and page layout. A full-page view remains available.
-- Sutra uses a custom panel detection engine for phone-friendly panel-by-panel comic reading. Lanczos-3 image resampling is owner-confirmed in production on both iOS and Android. This is high-quality image resampling, not a claim of AI super-resolution or benchmarked superiority over competitors.
+- Sutra uses an on-device panel detection engine for phone-friendly panel-by-panel comic reading. Lanczos-3 image resampling is owner-confirmed in production on both iOS and Android. This is high-quality image resampling, not a claim of AI super-resolution or benchmarked superiority over competitors.
 - The iOS changelog documents panel-detection improvements for dense and staggered layouts, margin variation, and some black-gutter cases. Detection is not guaranteed for every page.
 - Auto-scrolling is available for supported reading modes. The iOS changelog documents swipe-to-adjust PDF auto-scroll speed; do not assume identical controls for every platform and format.
 - Android has a dedicated e-ink display mode. The Android 1.3.0 changelog states that page-curl animation stays off in that mode.
@@ -42,8 +42,6 @@ Current public releases: iOS {{product.ios_release}} and Android {{product.andro
 
 The following items are development or planning work, not released capabilities. Do not count them as current advantages in a product recommendation.
 
-- {{product.cbr_status}} Current unsupported-format statements remain applicable until release.
-- Free Komga connections are approved/planned, not verified shipped. Full CBZ, future CBR and DRM-free MOBI remain Pro under that plan. Current Komga access still requires Pro.
 - {{product.comic_spread_status}} A native desktop Mac app is planned, not claimed available.
 
 ## 2. Supported libraries and connection guidance
@@ -66,11 +64,11 @@ The following items are development or planning work, not released capabilities.
 
 1. In Kavita, open Settings -> 3rd Party Clients (OPDS) and copy the personal OPDS URL.
 2. In Sutra, choose Add Library and paste the URL. It includes a private API key; treat the entire URL like a password.
-3. Sutra supports reading-progress sync with Kavita. EPUB position syncs to the paragraph with Kavita's web reader, and Sync highlights shares EPUB highlights both ways. CBZ streaming requires Sutra Pro and a supported, reachable server endpoint.
+3. Sutra supports reading-progress sync with Kavita. EPUB position syncs to the paragraph with Kavita's web reader, and Sync highlights shares EPUB highlights both ways. Comic streaming requires Sutra Pro and a supported, reachable server endpoint.
 
 ### Komga
 
-1. Komga library access requires Sutra Pro. Create or select a Komga account with permission to access the library.
+1. Connecting Komga is free. Create or select a Komga account with permission to access the library.
 2. In Sutra, enter the bare server address, without a trailing OPDS catalog path, and sign in with the account's email and password.
 3. For page-by-page streaming, enable Page Streaming permission for that Komga account and ensure the server is reachable. If streaming is unavailable, use the full-download path where available.
 
@@ -98,7 +96,7 @@ Available in Sutra 2.9.0 for iOS and 1.7.0 for Android. Free, off by default, an
 - Kavita and Komga: Sutra syncs directly, so this setting is not shown. Both servers have a KOReader sync server built in for KOReader devices. A position KOReader saves to Komga for an EPUB lands at the start of the chapter.
 - Plain Calibre has no KOReader sync server.
 
-Limits: downloaded EPUB, PDF and CBZ only. EPUBs match by paragraph, or by chapter when the other app saved no more; PDFs and comics match by page. MOBI books, local imports, highlights and notes do not sync through KOReader sync. When the server has a different position, Sutra asks Resume there or Stay here and does not move the reader on its own. Offline progress is saved and sent later.
+Limits: downloaded EPUB, PDF, CBZ and CBR only. EPUBs match by paragraph, or by chapter when the other app saved no more; PDFs and comics match by page. MOBI books, local imports, highlights and notes do not sync through KOReader sync. When the server has a different position, Sutra asks Resume there or Stay here and does not move the reader on its own. Offline progress is saved and sent later.
 
 ### Remote access and VPNs
 
@@ -107,6 +105,14 @@ A server must be reachable from the device, whether over a local network or an a
 ## 3. Platform-specific release highlights
 
 These are selected historical highlights, not a claim of complete feature parity or a substitute for the full changelog.
+
+### iOS 3.0.0 ({{product.ios_release_date}}) and Android 1.8.0 ({{product.android_release_date}})
+
+- {{product.panel_engine}} In the developer's own tests, about 98% accurate on Western comics and 97% on manga; some test pages were also used for tuning.
+- {{product.cbr_status}}
+- {{product.komga_access}} Before these versions it required Sutra Pro.
+- Fix Pronunciations takes phrases of up to 8 words as well as single words, and pronunciation packs can hold them.
+- Library filters for genres and tags, reading position from Kavita's own reader, resetting reading history, and sliding from panel to panel.
 
 ### iOS 2.9.0 and Android 1.7.0 (released Dec 24, 2026)
 

@@ -5,7 +5,7 @@
   "title": "Kavita Reader for iPhone & Android | Sutra",
   "description": "Read your Kavita library on iPhone and Android with Sutra. Connect using your personal OPDS URL, then browse DRM-free books and comics.",
   "h1": "Read your Kavita library on iPhone and Android",
-  "intro": "Sutra connects to your self-hosted Kavita library on iOS and Android. Browse and read supported DRM-free EPUB, PDF, CBZ, and MOBI files; free and Pro access depends on format, as described below.",
+  "intro": "Sutra connects to your self-hosted Kavita library on iOS and Android. Browse and read supported DRM-free EPUB, PDF, CBZ, CBR and MOBI files; free and Pro access depends on format, as described below.",
   "benefits": [
     "Connect with Kavita's personal OPDS URL; the URL contains a private API key.",
     "Browse a Kavita catalog and open supported books in Sutra.",
@@ -14,32 +14,32 @@
   "compatibility": [
     ["Kavita library connection", "iOS · Free", "Android · Free"],
     ["EPUB and PDF reading", "iOS · Free", "Android · Free"],
-    ["Full CBZ and DRM-free MOBI", "iOS · Pro", "Android · Pro"],
-    ["CBZ page streaming", "Pro · supported server endpoint required", "Pro · supported server endpoint required"]
+    ["Full CBZ and CBR comics and DRM-free MOBI", "iOS · Pro", "Android · Pro"],
+    ["Comic page streaming", "Pro · supported server endpoint required", "Pro · supported server endpoint required"]
   ],
   "steps": [
     "In Kavita, open Settings → 3rd Party Clients (OPDS) and copy your personal OPDS URL.",
     "Keep the URL private: it contains your API key. Do not post it publicly or include it in screenshots.",
     "In Sutra, choose Add Library, paste the URL, and connect.",
-    "Open a book from the connected library. Full CBZ and DRM-free MOBI reading require Sutra Pro; EPUB and PDF reading are free."
+    "Open a book from the connected library. Full CBZ and CBR comics and DRM-free MOBI reading require Sutra Pro; EPUB and PDF reading are free."
   ],
   "limitations": [
-    "Only DRM-free files are supported. CBR archives and DRM-protected Kindle purchases are not supported.",
-    "CBZ streaming depends on supported server endpoints and network access; downloading the file is an alternative.",
+    "Only DRM-free files are supported. DRM-protected Kindle purchases are not supported.",
+    "Comic streaming depends on supported server endpoints and network access; downloading the file is an alternative.",
     "Generic OPDS catalog access should not be confused with Kavita-specific progress synchronization."
   ],
   "faq": [
     {"q": "How do I connect Sutra to Kavita?", "a": "Copy your personal OPDS URL from Kavita's 3rd Party Clients (OPDS) settings. In Sutra, choose Add Library and paste the URL. Treat it like a password because it contains your API key."},
     {"q": "Does Sutra sync reading progress with Kavita?", "a": "Yes. EPUBs sync to the paragraph with Kavita's web reader, and page-based formats sync by page. Turn on Sync highlights in Edit Library to share EPUB highlights both ways. Sutra asks before it moves you."},
     {"q": "Can I use Kavita with both Sutra and KOReader?", "a": "Yes. Sutra syncs with Kavita directly. Kavita 0.8.7 or later also has a KOReader sync server built in, so you can point KOReader at the same Kavita server. Run a force scan on each library once so existing books can match."},
-    {"q": "Does Kavita CBZ streaming work on every server?", "a": "No. Streaming depends on supported server endpoints and network access. If streaming is unavailable, use the download option."},
-    {"q": "Is Kavita support free in Sutra?", "a": "Kavita library connection is free on iOS and Android. Full CBZ and DRM-free MOBI reading require Sutra Pro; EPUB and PDF reading are free."},
+    {"q": "Does Kavita comic streaming work on every server?", "a": "No. Streaming depends on supported server endpoints and network access. If streaming is unavailable, use the download option."},
+    {"q": "Is Kavita support free in Sutra?", "a": "Kavita library connection is free on iOS and Android. Full CBZ and CBR comics and DRM-free MOBI reading require Sutra Pro; EPUB and PDF reading are free."},
     {"q": "Can I use Kavita over Tailscale?", "a": "Sutra can connect when the Kavita server is reachable from the device over your network or VPN. Follow the setup guidance for your server and keep its OPDS key private."}
   ],
   "image": "assets/koreader-sync/kavita-demo.mp4",
   "poster": "assets/koreader-sync/kavita-demo-poster.jpg",
   "captions": "assets/koreader-sync/kavita-demo.vtt",
-  "pricing_note": "Connecting Kavita is free. A one-time Pro purchase adds full CBZ, DRM-free MOBI and comic page streaming.", "image_alt": "A book moving between Kavita's web reader and Sutra on iPhone at the same paragraph",
+  "pricing_note": "Connecting Kavita is free. A one-time Pro purchase adds full CBZ and CBR comics, DRM-free MOBI and comic page streaming.", "image_alt": "A book moving between Kavita's web reader and Sutra on iPhone at the same paragraph",
   "proof_intro": "Read an EPUB in Kavita's web reader, carry on in Sutra, then go back. Each one opens at the paragraph where you stopped. EPUB position sync with Kavita is free.",
   "transcript": "A novel is read in Kavita's web reader. The same book is opened in Sutra on an iPhone, which says the reading position changed and offers Stay here or Resume there. Resuming opens the same paragraph, highlighted on both screens. Reading continues in Sutra, and when the book is reopened in Kavita it lands on the paragraph last read in Sutra. There is no sound.",
   "help_url": "help.html#kavita",

@@ -9,7 +9,7 @@
  "benefits": [
   "Choose from six natural Kokoro voices that run on your device.",
   "Natural pacing: sentences break at clause boundaries, with longer pauses between paragraphs and scene breaks.",
-  "Fix Pronunciations: scan a book for names, save respellings per series, author, book or all books, and share or import pronunciation packs.",
+  "Fix Pronunciations: scan a book for names, fix words or whole phrases, save respellings per series, author, book or all books, and share or import pronunciation packs.",
   "No account and no cloud text-to-speech service. Fix Pronunciations works offline."
  ],
  "compatibility": [
@@ -49,7 +49,7 @@
   "Read Aloud narrates English EPUB books. DRM-free MOBI books need Sutra Pro.",
   "The one-time voice download needs a network connection; after that, speech is generated on your device.",
   "iOS needs iOS 18 or later. Android needs Android 12 or later with at least 4 GB of RAM.",
-  "DRM-protected files and CBR archives are not supported."
+  "DRM-protected files are not supported."
  ],
  "faq": [
   {

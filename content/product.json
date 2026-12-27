@@ -7,19 +7,24 @@
   "name": "Sutra",
   "website": "https://sutra-reader.com/",
   "publication_facts": {
-    "pro_formats": "Full CBZ and DRM-free MOBI reading require Sutra Pro.",
-    "komga_access": "Komga access currently requires Sutra Pro.",
-    "cbr_status": "CBR/RAR comic support is in development and planned for Pro.",
+    "pro_formats": "Full CBZ and CBR comics and DRM-free MOBI reading require Sutra Pro.",
+    "komga_access": "Connecting a Komga server is free.",
+    "cbr_status": "CBR comics open like CBZ: a free 7-page preview, and the full comic with Sutra Pro. CBR files that are password protected, split into parts, or made with the RAR 4 solid option do not open.",
     "read_aloud_status": "Read Aloud with the on-device Kokoro voice is available in Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android.",
-    "sync_status": "Sutra 2.9.0 for iOS and 1.7.0 for Android sync your reading position with KOReader through a KOReader sync server, for downloaded EPUB, PDF and CBZ books. EPUB highlights can be shared with Kavita. KOReader sync carries your place only.",
+    "sync_status": "Sutra 2.9.0 for iOS and 1.7.0 for Android sync your reading position with KOReader through a KOReader sync server, for downloaded EPUB, PDF, CBZ and CBR books. EPUB highlights can be shared with Kavita. KOReader sync carries your place only.",
     "duo_release": "2.5.0",
     "tablet_layout": "Two-page side-by-side layouts are available on iPad and Android tablets in landscape.",
     "comic_spread_status": "Improved comic-spread detection and page pairing are in development; these enhancements are distinct from the two-page layouts already available.",
-    "read_aloud_release": "Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android"
+    "read_aloud_release": "Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android",
+    "panel_engine": "Panel Mode finds panels with RF-DETR, a detection model that runs on your device, for Western comics and manga. Your pages are never uploaded.",
+    "availability_note": "New in Sutra 3.0.0 for iOS and 1.8.0 for Android.",
+    "ios_release_date": "Date to be set",
+    "android_release_date": "Date to be set",
+    "shared_release_date": "Date to be set"
   },
   "current_releases": {
-    "ios": "2.9.0",
-    "android": "1.7.0",
+    "ios": "3.0.0",
+    "android": "1.8.0",
     "verified_at": "2026-12-24",
     "verified_by": "owner"
   },
@@ -62,7 +67,7 @@
     },
     {
       "label": "Panel Mode & right-to-left manga",
-      "note": "Free for everyone",
+      "note": "Free for everyone. Panels are found on your device",
       "free": "Included",
       "pro": "Included"
     },
@@ -98,7 +103,7 @@
     },
     {
       "label": "Fix Pronunciations",
-      "note": "Correct names and places for Read Aloud, and share pronunciation packs",
+      "note": "Correct names, words and phrases for Read Aloud, and share pronunciation packs",
       "free": "Included",
       "pro": "Included"
     },
@@ -106,20 +111,20 @@
       "group": "Libraries & sync"
     },
     {
-      "label": "OPDS, Kavita, Calibre, WebDAV",
+      "label": "OPDS, Kavita, Komga, Calibre, WebDAV",
       "note": "Plus Project Gutenberg and Standard Ebooks",
       "free": "Included",
       "pro": "Included"
     },
     {
       "label": "KOReader sync",
-      "note": "Your place in EPUB, PDF and CBZ books. Full CBZ reading needs Pro.",
+      "note": "Your place in EPUB, PDF, CBZ and CBR books. Full comics need Pro.",
       "free": "Included",
       "pro": "Included"
     },
     {
       "label": "Closer EPUB position sync",
-      "note": "Kavita, Calibre-Web-Automated and Grimmory, to the paragraph. Calibre, your place in the book. Komga (Pro), by chapter and how far through it you are.",
+      "note": "Kavita, Calibre-Web-Automated and Grimmory, to the paragraph. Calibre, your place in the book. Komga, by chapter and how far through it you are.",
       "free": "Included",
       "pro": "Included"
     },
@@ -139,8 +144,8 @@
       "group": "Sutra Pro"
     },
     {
-      "label": "CBZ comics",
-      "note": "A limited preview may be available; full reading requires Pro",
+      "label": "CBZ and CBR comics",
+      "note": "The first 7 pages are free; the full comic requires Pro",
       "free": "Preview",
       "pro": "Full"
     },
@@ -151,14 +156,8 @@
       "pro": "Included"
     },
     {
-      "label": "Stream CBZ from Komga and Kavita",
+      "label": "Stream comics from Komga and Kavita",
       "note": "Supported endpoints required; Komga also requires Page Streaming permission",
-      "free": "Pro required",
-      "pro": "Included"
-    },
-    {
-      "label": "Komga server connection",
-      "note": "",
       "free": "Pro required",
       "pro": "Included"
     },
@@ -336,11 +335,11 @@
       "id": "komga-catalog-ios",
       "feature": "Komga library connection",
       "platform": "ios",
-      "tier": "pro",
+      "tier": "free",
       "server_requirement": "Bare server URL and account credentials",
       "offline_behavior": "Catalog needs network; downloads offline",
       "status": "verified",
-      "release_minimum": null,
+      "release_minimum": "3.0.0",
       "app_version": null,
       "server_version": null,
       "sync_direction": null,
@@ -348,11 +347,11 @@
       "proof_url": "https://sutra-reader.com/help.html#connect-a-server",
       "evidence_status": "owner-attested",
       "source_snapshot": "b92c7a7",
-      "verified_at": "2026-10-26",
+      "verified_at": "2026-12-27",
       "reviewer": "Koustav",
-      "approved_at": "2026-10-26",
+      "approved_at": "2026-12-27",
       "supported": true,
-      "approval_reference": "docs/marketing/capability-approval.md"
+      "approval_reference": "koustavdg/sutra#839, #1103"
     },
     {
       "id": "calibre-ios",
@@ -534,11 +533,11 @@
       "id": "komga-sync-ios",
       "feature": "Komga reading-progress sync",
       "platform": "ios",
-      "tier": "pro",
+      "tier": "free",
       "server_requirement": "Confirm formats, progress units, read/write direction and conflict handling",
       "offline_behavior": "Network required to synchronize",
       "status": "verified",
-      "release_minimum": null,
+      "release_minimum": "3.0.0",
       "app_version": null,
       "server_version": null,
       "sync_direction": null,
@@ -546,11 +545,11 @@
       "proof_url": "https://sutra-reader.com/index.html#compare",
       "evidence_status": "owner-attested",
       "source_snapshot": "b92c7a7",
-      "verified_at": "2026-10-26",
+      "verified_at": "2026-12-27",
       "reviewer": "Koustav",
-      "approved_at": "2026-10-26",
+      "approved_at": "2026-12-27",
       "supported": true,
-      "approval_reference": "docs/marketing/capability-approval.md"
+      "approval_reference": "koustavdg/sutra#839, #1103"
     },
     {
       "id": "kavita-stream-ios",
@@ -820,11 +819,11 @@
       "id": "komga-catalog-android",
       "feature": "Komga library connection",
       "platform": "android",
-      "tier": "pro",
+      "tier": "free",
       "server_requirement": "Bare server URL and account credentials",
       "offline_behavior": "Catalog needs network; downloads offline",
       "status": "verified",
-      "release_minimum": null,
+      "release_minimum": "1.8.0",
       "app_version": null,
       "server_version": null,
       "sync_direction": null,
@@ -832,11 +831,11 @@
       "proof_url": "https://sutra-reader.com/help.html#connect-a-server",
       "evidence_status": "owner-attested",
       "source_snapshot": "b92c7a7",
-      "verified_at": "2026-10-26",
+      "verified_at": "2026-12-27",
       "reviewer": "Koustav",
-      "approved_at": "2026-10-26",
+      "approved_at": "2026-12-27",
       "supported": true,
-      "approval_reference": "docs/marketing/capability-approval.md"
+      "approval_reference": "koustavdg/sutra#839, #1103"
     },
     {
       "id": "calibre-android",
@@ -1018,11 +1017,11 @@
       "id": "komga-sync-android",
       "feature": "Komga reading-progress sync",
       "platform": "android",
-      "tier": "pro",
+      "tier": "free",
       "server_requirement": "Confirm formats, progress units, read/write direction and conflict handling",
       "offline_behavior": "Network required to synchronize",
       "status": "verified",
-      "release_minimum": null,
+      "release_minimum": "1.8.0",
       "app_version": null,
       "server_version": null,
       "sync_direction": null,
@@ -1030,11 +1029,11 @@
       "proof_url": "https://sutra-reader.com/index.html#compare",
       "evidence_status": "owner-attested",
       "source_snapshot": "b92c7a7",
-      "verified_at": "2026-10-26",
+      "verified_at": "2026-12-27",
       "reviewer": "Koustav",
-      "approved_at": "2026-10-26",
+      "approved_at": "2026-12-27",
       "supported": true,
-      "approval_reference": "docs/marketing/capability-approval.md"
+      "approval_reference": "koustavdg/sutra#839, #1103"
     },
     {
       "id": "kavita-stream-android",
@@ -1282,11 +1281,11 @@
       "id": "cbr-ios",
       "feature": "CBR archives",
       "platform": "ios",
-      "tier": "not-applicable",
-      "status": "unsupported",
-      "server_requirement": "Not supported on this platform",
-      "offline_behavior": "Not applicable",
-      "release_minimum": null,
+      "tier": "pro",
+      "status": "verified",
+      "server_requirement": "Local file or supported library; not password protected, multi-part or RAR 4 solid",
+      "offline_behavior": "Offline after download/import",
+      "release_minimum": "3.0.0",
       "app_version": null,
       "server_version": null,
       "sync_direction": null,
@@ -1294,21 +1293,21 @@
       "proof_url": "https://sutra-reader.com/help.html#connect-a-server",
       "evidence_status": "owner-attested",
       "source_snapshot": "b92c7a7",
-      "verified_at": "2026-10-26",
+      "verified_at": "2026-12-27",
       "reviewer": "Koustav",
-      "approved_at": "2026-10-26",
-      "supported": false,
-      "approval_reference": "docs/marketing/capability-approval.md"
+      "approved_at": "2026-12-27",
+      "supported": true,
+      "approval_reference": "koustavdg/sutra#839, #1103"
     },
     {
       "id": "cbr-android",
       "feature": "CBR archives",
       "platform": "android",
-      "tier": "not-applicable",
-      "status": "unsupported",
-      "server_requirement": "Not supported on this platform",
-      "offline_behavior": "Not applicable",
-      "release_minimum": null,
+      "tier": "pro",
+      "status": "verified",
+      "server_requirement": "Local file or supported library; not password protected, multi-part or RAR 4 solid",
+      "offline_behavior": "Offline after download/import",
+      "release_minimum": "1.8.0",
       "app_version": null,
       "server_version": null,
       "sync_direction": null,
@@ -1316,11 +1315,11 @@
       "proof_url": "https://sutra-reader.com/help.html#connect-a-server",
       "evidence_status": "owner-attested",
       "source_snapshot": "b92c7a7",
-      "verified_at": "2026-10-26",
+      "verified_at": "2026-12-27",
       "reviewer": "Koustav",
-      "approved_at": "2026-10-26",
-      "supported": false,
-      "approval_reference": "docs/marketing/capability-approval.md"
+      "approved_at": "2026-12-27",
+      "supported": true,
+      "approval_reference": "koustavdg/sutra#839, #1103"
     },
     {
       "id": "duo-two-page-ios",
@@ -1478,7 +1477,7 @@
     },
     {
       "id": "pronunciation-fixes-ios",
-      "feature": "Fix Pronunciations: scan a book for names, save respellings per series, author, book or all books, and share or import pronunciation packs",
+      "feature": "Fix Pronunciations: scan a book for names, fix words or whole phrases, save respellings per series, author, book or all books, and share or import pronunciation packs",
       "platform": "ios",
       "tier": "not-applicable",
       "server_requirement": "Not applicable (runs on the device)",
@@ -1544,7 +1543,7 @@
     },
     {
       "id": "pronunciation-fixes-android",
-      "feature": "Fix Pronunciations: scan a book for names, save respellings per series, author, book or all books, and share or import pronunciation packs",
+      "feature": "Fix Pronunciations: scan a book for names, fix words or whole phrases, save respellings per series, author, book or all books, and share or import pronunciation packs",
       "platform": "android",
       "tier": "not-applicable",
       "server_requirement": "Not applicable (runs on the device)",

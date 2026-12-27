@@ -3,46 +3,46 @@
   "link_name": "Komga reader",
   "eyebrow": "Komga integration",
   "title": "Komga Comic Reader for iPhone & Android | Sutra",
-  "description": "Connect Sutra to Komga on iPhone or Android. Browse your comic library and read supported CBZ files, with Pro and streaming requirements explained.",
+  "description": "Connect Sutra to Komga on iPhone or Android. Connecting is free. Browse your library, read CBZ and CBR comics, and sync your progress.",
   "h1": "Read your Komga comics on iPhone and Android",
-  "intro": "Start reading supported Komga CBZ comics on iPhone, iPad or Android without downloading the whole archive first. Sutra loads comic pages on demand when your Komga account has Page Streaming permission and library access. Komga access and full CBZ reading require Sutra Pro, a one-time purchase per platform.",
+  "intro": "Start reading supported Komga comics on iPhone, iPad or Android without downloading the whole archive first. Sutra loads comic pages on demand when your Komga account has Page Streaming permission and library access. Connecting Komga is free. Full CBZ and CBR comics require Sutra Pro, a one-time purchase per platform. {{product.availability_note}}",
   "benefits": [
-    "Stream supported comic pages on demand instead of waiting for the full CBZ download. Individual pages still transfer and may be cached; download the complete book for offline reading.",
+    "Stream supported comic pages on demand instead of waiting for the full download. Individual pages still transfer and may be cached; download the complete book for offline reading.",
     "Browse Komga libraries from Sutra using your server address and account credentials.",
-    "Read full CBZ comics with Sutra Pro and use panel-by-panel reading on supported content.",
+    "Read full CBZ and CBR comics with Sutra Pro and use panel-by-panel reading on supported content.",
     "Reading progress syncs with Komga: comics and PDFs by page, and downloaded EPUBs by chapter and how far through it you are. Server permissions and network reachability apply."
   ],
   "compatibility": [
-    ["Komga connection", "iOS · Pro", "Android · Pro"],
-    ["Full CBZ reading", "iOS · Pro", "Android · Pro"],
-    ["CBZ preview", "Limited preview may be available", "Limited preview may be available"],
-    ["CBZ page streaming", "Pro · Page Streaming permission required", "Pro · Page Streaming permission required"]
+    ["Komga connection", "iOS · Free", "Android · Free"],
+    ["Full CBZ and CBR comics", "iOS · Pro", "Android · Pro"],
+    ["Comic preview", "First 7 pages free", "First 7 pages free"],
+    ["Comic page streaming", "Pro · Page Streaming permission required", "Pro · Page Streaming permission required"]
   ],
   "steps": [
     "Make sure your Komga server is reachable from the phone or tablet.",
     "In Komga, use an account with access to the library. Enable the Page Streaming permission if you want page-by-page streaming.",
     "In Sutra, choose Add Library, enter the bare server address without an OPDS path, then sign in with the Komga account.",
-    "Open a CBZ comic. If streaming is unavailable, Sutra can use the full-download path."
+    "Open a comic. If streaming is unavailable, Sutra can use the full-download path."
   ],
   "limitations": [
-    "Komga and full CBZ access require Sutra Pro. A limited preview may be available. Pro is purchased separately through each platform's store.",
+    "Full CBZ and CBR comics require Sutra Pro. The first 7 pages are free. Pro is purchased separately through each platform's store.",
     "Streaming requires the Komga account's Page Streaming permission and a supported server setup; otherwise download the complete file.",
-    "CBR archives and DRM-protected files are not supported."
+    "DRM-protected files are not supported."
   ],
   "faq": [
-    {"q": "Can I read a large Komga CBZ without downloading the whole file first?", "a": "Yes. Sutra can stream pages from supported Komga servers on iOS and Android, so reading can start before the complete CBZ archive downloads. Sutra Pro, library access and the Komga account's Page Streaming permission are required. Individual pages still use data and may be cached. Download the complete book for offline reading; if streaming is unavailable, use the full-download path."},
-    {"q": "Does Sutra work with Komga on iPhone and Android?", "a": "Sutra supports Komga on iOS and Android. Komga access requires Sutra Pro on the platform where you use it."},
+    {"q": "Can I read a large Komga CBZ without downloading the whole file first?", "a": "Yes. Sutra can stream pages from supported Komga servers on iOS and Android, so reading can start before the complete archive downloads. Sutra Pro, library access and the Komga account's Page Streaming permission are required. Individual pages still use data and may be cached. Download the complete book for offline reading; if streaming is unavailable, use the full-download path."},
+    {"q": "Does Sutra work with Komga on iPhone and Android?", "a": "Sutra supports Komga on iOS and Android. Connecting is free on both."},
     {"q": "How do I connect to Komga?", "a": "In Sutra, choose Add Library, enter the bare Komga server address (not a full OPDS catalog URL), then sign in with an account that can access the library."},
     {"q": "Can I use Komga with both Sutra and KOReader?", "a": "Yes. Sutra syncs with Komga directly. To add a KOReader device, turn on the library's KOReader hash option in Komga, rescan, and point KOReader at your Komga server. A position KOReader saves in an EPUB opens at the start of that chapter."},
-    {"q": "Why is Komga page streaming unavailable?", "a": "The Komga account used by Sutra must have Page Streaming permission and library access. Without that permission, use the complete CBZ download instead."},
-    {"q": "Is Komga support included in the free version?", "a": "No. Komga access and full CBZ reading require Sutra Pro. A limited CBZ preview may be available before purchase."},
+    {"q": "Why is Komga page streaming unavailable?", "a": "The Komga account used by Sutra must have Page Streaming permission and library access. Without that permission, use the complete download instead."},
+    {"q": "Is Komga support included in the free version?", "a": "Yes. You can connect a Komga server, browse it, and sync your progress for free. EPUB and PDF books are free to read. The first 7 pages of a CBZ or CBR comic are free, and the full comic needs Sutra Pro. {{product.availability_note}}"},
     {"q": "Does Pro transfer between iOS and Android?", "a": "No. Apple and Google purchases are separate; a Pro purchase on one platform does not carry over to the other."}
   ],
   "image": "assets/demos/reading-demo-ios.mp4",
   "poster": "assets/demos/reading-demo-ios.jpg",
   "captions": "assets/demos/reading-demo-ios.vtt",
-  "pricing_note": "Komga is a Pro feature. You buy it once in the App Store or Google Play, with no subscription.", "image_alt": "A comic opened and read in Sutra on an iPhone",
-  "proof_intro": "See Sutra stream a comic on iPhone: reading starts without downloading the whole book first. The demonstration does not identify the server; Komga streaming requires Sutra Pro and Page Streaming permission.",
+  "pricing_note": "Connecting Komga is free. Full comics need Pro, bought once in the App Store or Google Play, with no subscription.", "image_alt": "A comic opened and read in Sutra on an iPhone",
+  "proof_intro": "See Sutra stream a comic on iPhone: reading starts without downloading the whole book first. The demonstration does not identify the server; streaming full comics requires Sutra Pro and Page Streaming permission.",
   "transcript": "On an iPhone, a comic's details screen appears. The reader opens the comic without first downloading the full book, dismisses introductory navigation tips, and moves from the cover through several streamed pages. The server is not identified in the recording.",
   "help_url": "help.html#komga",
   "related": ["kavita-reader", "comic-panel-reader", "opds-reader"],

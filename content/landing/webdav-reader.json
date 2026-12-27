@@ -8,7 +8,7 @@
  "intro": "Sutra connects to WebDAV servers, including Synology NAS and Nextcloud, on iOS and Android. WebDAV access is read-only: you can browse and read supported books, but not upload, rename or delete them. WebDAV connections are free.",
  "benefits": [
   "Add a WebDAV server with its address, username and password.",
-  "Sutra lists the EPUB, PDF, CBZ and MOBI files it finds in the folder tree.",
+  "Sutra lists the EPUB, PDF, CBZ, CBR and MOBI files it finds in the folder tree.",
   "HTTPS is required by default, and a self-signed certificate can be trusted after you check its fingerprint.",
   "Downloaded files can be read offline."
  ],
@@ -24,7 +24,7 @@
    "Android · Free"
   ],
   [
-   "Full CBZ and DRM-free MOBI",
+   "Full CBZ and CBR comics and DRM-free MOBI",
    "iOS · Pro",
    "Android · Pro"
   ],
@@ -65,11 +65,11 @@
   },
   {
    "q": "Is WebDAV free in Sutra?",
-   "a": "Yes. WebDAV library access is free. Full CBZ and DRM-free MOBI files from the server require Sutra Pro."
+   "a": "Yes. WebDAV library access is free. Full CBZ and CBR comics and DRM-free MOBI files from the server require Sutra Pro."
   }
  ],
  "image": "assets/screenshots/02-connect-landing.jpg",
- "proof_intro": "The iPhone Add Library screen, where a server URL and optional sign-in are entered. It does not show a WebDAV folder listing.", "pricing_note": "WebDAV connections are free. Pro depends only on the format: full CBZ and DRM-free MOBI need it.", "image_alt": "Sutra's add-library screen for connecting a server",
+ "proof_intro": "The iPhone Add Library screen, where a server URL and optional sign-in are entered. It does not show a WebDAV folder listing.", "pricing_note": "WebDAV connections are free. Pro depends only on the format: full CBZ and CBR comics and DRM-free MOBI need it.", "image_alt": "Sutra's add-library screen for connecting a server",
  "help_url": "help.html",
  "related": [
   "opds-reader",

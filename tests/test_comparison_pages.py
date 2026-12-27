@@ -23,13 +23,13 @@ class ComparisonPublicationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             release_summary('<p>No release entries</p>')
 
-    def test_all_pages_show_koreader_sync_as_shipped_and_rar_as_development_work(self):
+    def test_all_pages_show_koreader_sync_as_shipped_and_cbr_as_shipped(self):
         out = self.render()
         for slug in HEADINGS:
             with self.subTest(slug=slug):
                 source = (out / f'{slug}.html').read_text()
                 self.assertIn('sync your reading position with KOReader through a KOReader sync server', source)
-                self.assertIn('CBR/RAR comic support is in development', source)
+                self.assertIn('CBR comics open like CBZ', source)
                 self.assertIn(html.escape(release_summary(), quote=True), source)
                 self.assertIn('Past updates do not guarantee a delivery date', source)
                 self.assertNotIn('KOSync covers progress, not highlights or notes', source)

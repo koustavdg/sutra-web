@@ -14,9 +14,9 @@ BASE = 'https://sutra-reader.com'
 HEADINGS = {'compare-readers': 'Compare Sutra, Readest and Panels', 'sutra-vs-readest': 'Sutra vs Readest', 'sutra-vs-panels': 'Sutra vs Panels', 'sutra-vs-koreader': 'Sutra vs KOReader', 'sutra-vs-kybook': 'Sutra vs KyBook 3'}
 QUESTIONS = {
     'compare-readers': [
-        ('Can one app read regular EPUB ebooks and panel-by-panel CBZ comics?', 'Yes. Sutra reads regular text EPUB ebooks and guides you through detected CBZ comic panels on iOS and Android. EPUB and PDF reading are free; full CBZ and DRM-free MOBI reading require a one-time Pro purchase per platform. Panel detection is not guaranteed for every page layout.'),
+        ('Can one app read regular EPUB ebooks and panel-by-panel CBZ comics?', 'Yes. Sutra reads regular text EPUB ebooks and guides you through detected comic panels on iOS and Android. EPUB and PDF reading are free; full CBZ and CBR comics and DRM-free MOBI reading require a one-time Pro purchase per platform. Panel detection is not guaranteed for every page layout.'),
         ('Can Sutra stream comics without downloading the whole archive?', 'Yes, with Sutra Pro and supported Kavita or Komga servers. Comic pages load on demand; individual pages still transfer and may be cached. Komga requires Page Streaming permission and library access. Download the complete comic for offline reading. Generic OPDS catalog access alone does not guarantee streaming.'),
-        ('Can I read ebooks and comics without a subscription?', 'Sutra has free EPUB and PDF reading and optional Pro features purchased once per platform. Full CBZ and DRM-free MOBI require Pro. Readest and Panels also offer ways to use their apps without a subscription; compare the specific features and limits.'),
+        ('Can I read ebooks and comics without a subscription?', 'Sutra has free EPUB and PDF reading and optional Pro features purchased once per platform. Full CBZ and CBR comics and DRM-free MOBI require Pro. Readest and Panels also offer ways to use their apps without a subscription; compare the specific features and limits.'),
         ('Which personal libraries can Sutra connect to?', 'Sutra supports Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV and compatible OPDS feeds. Catalog access does not guarantee page streaming or server progress sync. {{product.komga_access}}'),
         ('Can Sutra read books aloud, and can I fix a name it gets wrong?', 'Yes. Read Aloud is free for English EPUB on iOS and Android, and DRM-free MOBI needs Pro. The voice runs on your device, with no account. Open Fix Pronunciations to correct a name for a series, an author, one book or every book, then share your fixes as a pronunciation pack or import community packs from the Pronunciation Packs page on sutra-reader.com.'),
         ('Are Read Aloud and cross-platform sync available in Sutra?', 'Read Aloud is available: free on-device Kokoro voices for English EPUB on iOS and Android, with DRM-free MOBI on Pro, plus Fix Pronunciations and shareable pronunciation packs. {{product.sync_status}}')],
@@ -26,17 +26,17 @@ QUESTIONS = {
         ('Does Readest require a subscription?', 'No. Readest has a free plan and optional one-time purchases as well as subscriptions. Compare the features you need rather than treating it as subscription-only.'),
         ('Does Sutra sync progress, highlights and notes across platforms?', '{{product.sync_status}} On iOS, iCloud also syncs reading position, bookmarks and highlights between your Apple devices.')],
     'sutra-vs-panels': [
-        ('When is Sutra an alternative to Panels?', 'Consider Sutra when you want text ebooks and comics together, Android availability as well as iOS, and no app analytics. Panels may fit better if you need CBR today or an Apple-focused comic library with Mac reading.'),
+        ('When is Sutra an alternative to Panels?', 'Consider Sutra when you want text ebooks and comics together, Android availability as well as iOS, and no app analytics. Panels may fit better if you want an Apple-focused comic library with Mac reading.'),
         ('Does Panels read books aloud?', 'Panels\' App Store description does not list text to speech. It is built around comics and image-based ePUB rather than text ebooks. Sutra\'s Read Aloud is free for English EPUB on iOS and Android and runs on your device, with Fix Pronunciations for names it gets wrong.'),
-        ('Is panel-by-panel comic reading exclusive to Sutra?', 'No. Sutra uses a custom panel detection engine, while Panels also advertises guided navigation. No head-to-head detection accuracy or rendering benchmark is claimed here.'),
-        ('Can Sutra open CBR files today?', '{{product.cbr_status}} It should not be treated as an available reason to switch. Current comic support includes CBZ and compatible ZIP comic archives.')],
+        ('Is panel-by-panel comic reading exclusive to Sutra?', 'No. Sutra uses an on-device panel detection engine, while Panels also advertises guided navigation. No head-to-head detection accuracy or rendering benchmark is claimed here.'),
+        ('Can Sutra open CBR files today?', 'Yes, most of them. {{product.cbr_status}} Sutra also opens CBZ and compatible ZIP comic archives.')],
     'sutra-vs-koreader': [
         ('Can I use Sutra and KOReader together?', 'Yes. {{product.sync_status}} It works with Calibre-Web-Automated, Grimmory, Booklore or your own KOReader sync server, and it is off until you turn it on.'),
         ('Is there a KOReader alternative for iPhone?', 'KOReader\'s project page lists e-readers, Android and Linux, not iOS. Sutra reads EPUB and PDF for free on iPhone, iPad and Android.'),
         ('Does Sutra run on Kindle or Kobo e-readers?', 'No. Sutra runs on iOS and Android. For Kindle or Kobo e-readers, KOReader is the one of the two that lists support.')],
     'sutra-vs-kybook': [
         ('Is KyBook 3 still updated?', 'Its US App Store listing showed version 0.7.8 from February 2019 when checked on December 22, 2026.'),
-        ('Can Sutra replace KyBook 3?', 'For EPUB, PDF, CBZ and DRM-free MOBI from your device or a supported library, yes. Full CBZ and MOBI need Pro. Sutra does not open CBR, DjVu, FB2 or audiobooks.')]
+        ('Can Sutra replace KyBook 3?', 'For EPUB, PDF, CBZ, CBR and DRM-free MOBI from your device or a supported library, yes. Full comics and MOBI need Pro. Sutra does not open DjVu, FB2 or audiobooks.')]
 }
 
 def esc(value):

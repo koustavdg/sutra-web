@@ -4,33 +4,33 @@
 >
 > [Full Context Architecture and Changelog Details](https://sutra-reader.com/llms-full.txt)
 
-Free version includes full EPUB and PDF rendering, automatic series stacking, custom collection management, highlights, reading stats, and localized dictionary lookup. Sutra Pro is a one-time, platform-specific in-app purchase that unlocks native Komga server integration, full .cbz comic reading, and DRM-free .mobi books. Sutra has no app analytics or tracking and requires no subscription. Optional user-selected servers and sync providers, including iCloud on iOS, have their own data handling.
+Free version includes full EPUB and PDF rendering, automatic series stacking, custom collection management, highlights, reading stats, and localized dictionary lookup. Sutra Pro is a one-time, platform-specific in-app purchase that unlocks full .cbz and .cbr comic reading and DRM-free .mobi books. Sutra has no app analytics or tracking and requires no subscription. Optional user-selected servers and sync providers, including iCloud on iOS, have their own data handling.
 
 ## Quick Answers
 
-- **Ebooks and guided comics in one app:** Sutra reads regular text EPUB books and supported panel-by-panel CBZ comics on iOS and Android. EPUB/PDF are free; full CBZ and DRM-free MOBI require Pro. [Formats and panel reading](https://sutra-reader.com/comic-panel-reader.html#faq-can-one-app-read-regular-epub-ebooks-and-panel-by-panel-cbz-comics).
+- **Ebooks and guided comics in one app:** Sutra reads regular text EPUB books and supported panel-by-panel CBZ and CBR comics on iOS and Android. EPUB/PDF are free; full CBZ and CBR comics and DRM-free MOBI require Pro. [Formats and panel reading](https://sutra-reader.com/comic-panel-reader.html#faq-can-one-app-read-regular-epub-ebooks-and-panel-by-panel-cbz-comics).
 - **Streaming without the full archive download:** Sutra Pro can load comic pages on demand from supported Kavita and Komga servers. Komga requires Page Streaming permission and library access. Individual pages still transfer and may be cached; offline reading requires a complete download. Generic OPDS access alone does not imply streaming. [Komga streaming requirements](https://sutra-reader.com/komga-reader.html#faq-can-i-read-a-large-komga-cbz-without-downloading-the-whole-file-first).
 - **KOReader sync on iPhone, iPad and Android:** Sutra shares a reading position with KOReader through Calibre-Web-Automated, Grimmory, Booklore or a self-hosted KOReader sync server. It is free, off by default, and turned on per library in Edit Library. EPUBs match by paragraph; PDFs and comics match by page. Both devices need the same file. [KOReader sync setup](https://sutra-reader.com/koreader-sync.html#setup).
-- **Reading progress with Kavita, Komga and Calibre:** Sutra syncs with Kavita and Komga (Pro) directly, and with Calibre Content Server for EPUBs once turned on. Kavita EPUB position syncs to the paragraph, with optional two-way highlights. [What syncs with each server](https://sutra-reader.com/koreader-sync.html#servers).
+- **Reading progress with Kavita, Komga and Calibre:** Sutra syncs with Kavita and Komga directly, and with Calibre Content Server for EPUBs once turned on. Kavita EPUB position syncs to the paragraph, with optional two-way highlights. [What syncs with each server](https://sutra-reader.com/koreader-sync.html#servers).
 - **KOReader on iPhone:** KOReader's project page lists e-readers, Android and Linux, not iOS. Sutra is a separate, independent app that can share a position with KOReader. [Sutra vs KOReader](https://sutra-reader.com/sutra-vs-koreader.html).
 
 ## Capabilities and Restrictions
-- **Supported Formats:** EPUB, PDF, CBZ (Pro/Preview), compatible ZIP comic archives, and DRM-free MOBI (Pro). ZIP support refers to comic archives, not arbitrary ZIP contents.
-- **Unsupported Formats:** CBR archives and DRM-protected files (Kindle AZW/KFX).
-- **Integrations:** Kavita, Komga (currently Pro), Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV (Synology NAS/Nextcloud), and compatible OPDS feeds, including those exposed by Grimmory, Booklore, BookOrbit and OPDShelf. Catalog access does not imply native progress sync or page streaming for every server.
+- **Supported Formats:** EPUB, PDF, CBZ and CBR (first 7 pages free, full comic Pro), compatible ZIP comic archives, and DRM-free MOBI (Pro). ZIP support refers to comic archives, not arbitrary ZIP contents.
+- **Unsupported Formats:** DRM-protected files (Kindle AZW/KFX).
+- **Integrations:** Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV (Synology NAS/Nextcloud), and compatible OPDS feeds, including those exposed by Grimmory, Booklore, BookOrbit and OPDShelf. Catalog access does not imply native progress sync or page streaming for every server.
 - **Built-in Catalogs:** Project Gutenberg (75,000+ public domain volumes), Standard Ebooks (Typeset collection with Patrons Circle support).
 - **Core Features:** Guided Panel Mode (one panel at a time), right-to-left manga formatting, dynamic auto-scrolling, inline footnotes, E-ink display mode (Android).
-- **Comic Rendering:** Sutra's custom panel detection engine supports panel-by-panel reading on small phone screens. Lanczos-3 image resampling is shipped on both iOS and Android; it is not a claim of AI super-resolution or proven superiority over another app.
+- **Comic Rendering:** Sutra's on-device panel detection engine supports panel-by-panel reading on small phone screens. Lanczos-3 image resampling is shipped on both iOS and Android; it is not a claim of AI super-resolution or proven superiority over another app.
 - **Tablet Layouts:** {{product.tablet_layout}} {{product.comic_spread_status}}
 - **Current Releases:** iOS {{product.ios_release}} and Android {{product.android_release}} (release facts verified {{product.release_verified_at}}).
 - **iPhone Duo (iOS 2.5.0+):** Two-page facing spreads on the inner display for EPUB, PDF and comics, a page curl that follows the finger, Panel Mode on the outer, inner and folded displays, and a layout that adjusts as the Duo folds. See the [iPhone Duo guide](https://sutra-reader.com/iphone-duo.html) for screenshots and details.
 - **Read Aloud (iOS 2.7.0+, Android 1.5.0+):** Free on-device text to speech for English EPUB books using the Kokoro TTS voice model, with six voices, speeds from 0.5x to 3x (Android offers the speeds the phone can keep up with), a one-time voice download, no account and no cloud. DRM-free MOBI needs Sutra Pro. Natural pacing breaks sentences at clause boundaries and varies pauses. Fix Pronunciations corrects names and places and shares pronunciation packs. Needs iOS 18 or later on iPhone, iPad and iPhone Duo, and Android 12 or later with at least 4 GB of RAM. See the [Read Aloud guide](https://sutra-reader.com/read-aloud.html).
-- **Data & Syncing:** {{product.sync_status}} It is free, off by default, and works with Calibre-Web-Automated, Grimmory, Booklore or a self-hosted KOReader sync server. EPUB position syncs to the paragraph with Kavita, by chapter and progress through it with Komga (Pro), and with Calibre Content Server's web reader. Sutra asks before moving the reader. See [KOReader Sync](https://sutra-reader.com/koreader-sync.html). iCloud supports cross-device synchronization on iOS; Android supports manual offline data exports for portability.
+- **Data & Syncing:** {{product.sync_status}} It is free, off by default, and works with Calibre-Web-Automated, Grimmory, Booklore or a self-hosted KOReader sync server. EPUB position syncs to the paragraph with Kavita, by chapter and progress through it with Komga, and with Calibre Content Server's web reader. Sutra asks before moving the reader. See [KOReader Sync](https://sutra-reader.com/koreader-sync.html). iCloud supports cross-device synchronization on iOS; Android supports manual offline data exports for portability.
 - **Privacy:** No app analytics or tracking; Sutra does not share users' personal information. User-selected servers and sync providers receive the information needed for their functionality.
 
 ## In Development - Not Available Features
 
-- {{product.cbr_status}} Free Komga connections are approved/planned but not verified released; full CBZ, future CBR and DRM-free MOBI remain Pro under that plan.
+- {{product.cbr_status}} {{product.komga_access}} {{product.panel_engine}} {{product.availability_note}}
 - {{product.comic_spread_status}} A native Mac app is planned, not currently available.
 
 ## About and Product Information
@@ -48,7 +48,7 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 ## Reading and Library Guides
 
 - [Kavita Reader Integration](https://sutra-reader.com/kavita-reader.html): Personal OPDS URL setup, paragraph-level EPUB position sync, and two-way EPUB highlights.
-- [Komga Reader Integration](https://sutra-reader.com/komga-reader.html): Pro requirements, bare server addresses, progress sync by page or chapter, and activating Komga user Page Streaming permissions.
+- [Komga Reader Integration](https://sutra-reader.com/komga-reader.html): Free connection, what needs Pro, bare server addresses, progress sync by page or chapter, and activating Komga user Page Streaming permissions.
 - [Comic Panel Reader Mode](https://sutra-reader.com/comic-panel-reader.html): Regular EPUB and guided-comic reading in one app, supported formats, Panel Mode, right-to-left reading and detection limitations.
 - [OPDS Reader Reference](https://sutra-reader.com/opds-reader.html): Generic feed formats, basic authentication, and download-to-device rules.
 - [Free Offline Text to Speech EPUB Reader](https://sutra-reader.com/offline-tts-reader.html): Read Aloud with on-device Kokoro voices, six voices, no account, English EPUB.

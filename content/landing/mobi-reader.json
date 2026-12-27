@@ -49,7 +49,7 @@
   "Full MOBI reading requires Pro. A limited preview may be available for comic-shaped MOBI; preview availability and scope can vary.",
   "Only DRM-free files are supported. DRM-protected Kindle purchases do not open.",
   "Apple and Google purchases are separate and do not transfer between stores.",
-  "CBR archives are not supported."
+  "AZW3 files are not supported."
  ],
  "faq": [
   {
@@ -70,7 +70,7 @@
   }
  ],
  "image": "assets/optimized/ios-pro.webp",
- "proof_intro": "The Sutra Pro screen on iPhone lists MOBI format alongside CBZ comics and Komga libraries.", "pricing_note": "One Pro purchase covers MOBI, CBZ and Komga on that platform. There is no subscription.", "image_alt": "Sutra Pro screen on iPhone listing Komga libraries, CBZ comics and MOBI format",
+ "proof_intro": "The Sutra Pro screen on iPhone lists MOBI format alongside comics.", "pricing_note": "One Pro purchase covers MOBI and full CBZ and CBR comics on that platform. There is no subscription.", "image_alt": "Sutra Pro screen on iPhone listing comics and MOBI books",
  "help_url": "help.html",
  "related": [
   "comic-panel-reader",

@@ -16,11 +16,11 @@
         ["Consider Panels", "For an Apple-focused comic library, including CBR support and Mac reading. Subscription and current-major-version purchase options are available [P1]."]
       ],
       "lead_title": "A broad reader with a one-time Pro upgrade",
-      "lead": "Read EPUB and PDF for free. Full CBZ comics and DRM-free MOBI unlock with Sutra Pro, a one-time purchase per platform. Supported ZIP comic archives fit the same comic-reading workflow; ZIP is not a promise to open arbitrary files. Your source library can stay on a personal server, and Sutra adds no analytics or tracking.",
+      "lead": "Read EPUB and PDF for free. Full CBZ and CBR comics and DRM-free MOBI unlock with Sutra Pro, a one-time purchase per platform. Supported ZIP comic archives fit the same comic-reading workflow; ZIP is not a promise to open arbitrary files. Your source library can stay on a personal server, and Sutra adds no analytics or tracking.",
       "benefits": [
         ["Start large comics without the full download", "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission."],
         ["Connect the library you already have", "Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated and compatible OPDS catalogs. Grimmory and Booklore can be used where they expose a compatible, reachable OPDS feed."],
-        ["Read comics on a phone", "Sutra's custom panel detection engine lets you move through comics one panel at a time. Lanczos-3 image resampling is available on iOS and Android for crisp rendering."],
+        ["Read comics on a phone", "Sutra's on-device panel detection engine lets you move through comics one panel at a time. Lanczos-3 image resampling is available on iOS and Android for crisp rendering."],
         ["Listen to your books",
          "Read Aloud turns English EPUB books into speech with free, natural Kokoro voices that run on your device on iOS and Android; DRM-free MOBI needs Pro. There is no account and no cloud voice, so your book text stays on your device. Fix Pronunciations corrects names for a series, an author, one book or every book, and you can import free community pronunciation packs for popular authors and series."],
         ["Keep your reading personal", "No app analytics or tracking, and Sutra does not share your personal information. A server or cloud service you choose receives the information needed for that connection or sync feature."]
@@ -28,18 +28,18 @@
       "columns": ["What matters to you", "Sutra", "Readest", "Panels"],
       "rows": [
         ["No required subscription", "Free EPUB/PDF; optional ${{product.pro_price_usd}} US Pro per platform", "Free plan, optional subscriptions and one-time packs [R1]", "Free with subscription or major-version purchase options [P1]"],
-        ["Published reading focus", "Text ebooks plus custom panel-by-panel comic reading", "Broad-format ebook reader [R4]", "Comic-focused, including guided navigation [P1]"],
+        ["Published reading focus", "Text ebooks plus panel-by-panel comic reading", "Broad-format ebook reader [R4]", "Comic-focused, including guided navigation [P1]"],
         ["Mobile platforms", "iOS and Android", "iOS and Android, plus desktop/web [R1]", "iPhone, iPad and Mac [P1]"],
         ["Your own catalogs", "Named server integrations plus compatible OPDS; capabilities vary", "OPDS, Calibre plugin and documented OPDS-PSE streaming [R3]", "OPDS libraries [P1]"],
         ["Read aloud", "Free on-device Kokoro voices for English EPUB; DRM-free MOBI with Pro; no account", "AI read aloud on the free plan; paid plans add unlimited hours and premium voices [R1]", "Not listed in its App Store description [P1]"],
         ["Fixing mispronounced names", "Fixes for a series, author, book or all books, plus shareable and community pronunciation packs", "Proofread rules: find-and-replace patterns that can change what is spoken [R2]", "Not listed in its App Store description [P1]"],
         ["App analytics", "None", "Optional aggregated telemetry, off by default on new installs [R2]", "May collect analytics data, per developer's disclosure [P1]"],
-        ["Important trade-off", "CBR/RAR comics in development, not yet supported; no native desktop release claimed", "Useful when desktop/web and broader cloud sync matter [R1]", "Useful for an Apple-focused comic collection, including CBR [P1]"]
+        ["Important trade-off", "Some CBR files do not open (password protected, multi-part or RAR 4 solid); no native desktop release claimed", "Useful when desktop/web and broader cloud sync matter [R1]", "Useful for an Apple-focused comic collection, including CBR [P1]"]
       ],
       "table_note": "This is a decision guide based on published sources and owner-confirmed Sutra capabilities. It is not an independent review or a performance benchmark. A feature we have not verified is not a feature proved absent.",
       "choose_title": "Choose around the way you actually read",
       "choose": "Choose Sutra when your priorities are mobile books and comics, your own libraries, privacy and a one-time Pro purchase. Read the detailed comparisons if desktop reading, cloud synchronization or an Apple-only comic collection matters more to you.",
-      "caveat": "Current Komga connections still require Pro. Free Komga access is planned; full CBZ, future CBR and DRM-free MOBI remain Pro. General OPDS support means catalog access, not automatic streaming or server progress sync.",
+      "caveat": "Connecting Komga is free. Full CBZ and CBR comics and DRM-free MOBI need Pro. General OPDS support means catalog access, not automatic streaming or server progress sync.",
       "proof_title": "One panel at a time, on your phone",
       "proof": "See Sutra's guided comic reader using the existing panel-reading demonstration. This shows Sutra's workflow; it is not a side-by-side accuracy test against another app.",
       "sources": ["R1", "R2", "R3", "R4", "P1"]
@@ -56,10 +56,10 @@
         ["Consider Readest", "For desktop and web reading alongside mobile, cloud annotation sync. Features and limits depend on the plan [R1]."]
       ],
       "lead_title": "Choose Sutra for a mobile library of books and comics",
-      "lead": "Read an EPUB, open a PDF, then move through a comic panel by panel on your phone. Sutra combines these reading styles with direct access to supported personal libraries on iOS and Android. EPUB and PDF stay free; full CBZ and DRM-free MOBI require Pro. Supported ZIP comic archives use the comic workflow.",
+      "lead": "Read an EPUB, open a PDF, then move through a comic panel by panel on your phone. Sutra combines these reading styles with direct access to supported personal libraries on iOS and Android. EPUB and PDF stay free; full CBZ and CBR comics and DRM-free MOBI require Pro. Supported ZIP comic archives use the comic workflow.",
       "benefits": [
         ["Start large comics without the full download", "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission. Readest also documents streaming for compatible OPDS-PSE catalogs [R3]; streaming is not exclusive to Sutra."],
-        ["A comic reader built for small screens", "Sutra's custom panel detection lets you navigate comics one panel at a time. Lanczos-3 image resampling is available on both platforms. No comparative panel-detection or rendering benchmark is claimed."],
+        ["A comic reader built for small screens", "Sutra's on-device panel detection lets you navigate comics one panel at a time. Lanczos-3 image resampling is available on both platforms. No comparative panel-detection or rendering benchmark is claimed."],
         ["Connect your personal collection", "Use Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV and compatible OPDS catalogs. A compatible OPDS feed from Grimmory or Booklore is catalog access; KOReader sync is a separate setting you turn on for each library."],
         ["No app analytics", "Sutra adds no analytics or tracking and does not share personal information. Readest documents optional anonymous aggregated telemetry, off by default for new installs [R2]."]
       ],
@@ -70,7 +70,7 @@
         ["Where you read", "iPhone, iPad and Android", "iOS, Android, Windows, macOS, Linux and the web [R1]"],
         ["Library access", "Supported server integrations, WebDAV and OPDS", "OPDS catalogs and Calibre plugin [R3]"],
         ["Comic page streaming", "Supported Kavita/Komga endpoints with Pro", "OPDS-PSE streaming documented; compatible catalog required [R3]"],
-        ["Sync", "iCloud on iOS; Android export; Kavita and Komga (Pro) progress; KOReader and Calibre progress, and EPUB highlights with Kavita.", "Built-in cloud sync (Free plan: 500 MB, 3 devices). Syncing through your own WebDAV, Google Drive, OneDrive, iCloud Drive or S3 storage needs Plus, Pro or the one-time Full Customization [R1]"],
+        ["Sync", "iCloud on iOS; Android export; Kavita and Komga progress; KOReader and Calibre progress, and EPUB highlights with Kavita.", "Built-in cloud sync (Free plan: 500 MB, 3 devices). Syncing through your own WebDAV, Google Drive, OneDrive, iCloud Drive or S3 storage needs Plus, Pro or the one-time Full Customization [R1]"],
         ["Read Aloud", "Free on-device Kokoro voices for English EPUB on iOS and Android; DRM-free MOBI needs Pro", "AI read aloud on the free plan; paid plans add unlimited hours and premium voices [R1]"],
         ["Source code", "Not open source; bug reports and feature requests are tracked publicly on GitHub", "Open source under AGPL-3.0 [R1]"],
         ["Pronunciation workflow", "Series, author, book and all-books fixes, with shareable packs and a free community pack library", "TTS-only replacement rules with selection, book or library scope [R2]"]
@@ -78,7 +78,7 @@
       "table_note": "Readest does not require a subscription for ordinary reading. A one-time Readest pack does not include all subscription services. Prices and entitlements should be checked for your storefront and needs. Sources checked November 21, 2026.",
       "choose_title": "When Readest may fit you better",
       "choose": "Readest is worth considering if you want desktop and browser reading, translation, an open-source app, or a cloud library with highlights and notes across platforms. Sutra syncs your reading position through servers you choose, and shares EPUB highlights with Kavita, but it has no cloud library of its own.",
-      "caveat": "Sutra does not currently support CBR or DRM-protected books. CBR/RAR support is in active development. Komga remains Pro until the planned free-access change ships. We have not run a hands-on comparison of both apps with the same library.",
+      "caveat": "Sutra does not support DRM-protected books. {{product.cbr_status}} We have not run a hands-on comparison of both apps with the same library.",
       "proof_title": "See what guided comics look like in Sutra",
       "proof": "This Sutra demonstration shows panel-by-panel reading. For a personal-server setup, follow the Kavita, Komga or Calibre guide linked below.",
       "sources": ["R1", "R2", "R3", "R4"]
@@ -92,10 +92,10 @@
       "intro": "Choosing between Sutra and Panels? Compare a mixed ebook-and-comic library with a comic-focused Apple workflow. Your file formats and devices matter more than an overall winner.",
       "fit_summary": [
         ["Consider Sutra", "For text EPUB books, PDFs and guided comics in the same mobile app, Android as well as iOS, and no app analytics."],
-        ["Consider Panels", "For a comic-focused Apple library, CBR files available today and reading on a Mac as well as iPhone and iPad [P1]."]
+        ["Consider Panels", "For a comic-focused Apple library, and reading on a Mac as well as iPhone and iPad [P1]."]
       ],
       "lead_title": "One mobile reader across reading styles",
-      "lead": "Sutra combines reflowable EPUB books and DRM-free MOBI with PDFs and CBZ or supported ZIP comics. Its custom panel detection engine lets you navigate comics one panel at a time on your phone. EPUB/PDF are free, and full CBZ and MOBI reading use a one-time Pro upgrade.",
+      "lead": "Sutra combines reflowable EPUB books and DRM-free MOBI with PDFs and CBZ or CBR comics. Its on-device panel detection engine lets you navigate comics one panel at a time on your phone. EPUB/PDF are free, and full comics and MOBI books use a one-time Pro upgrade.",
       "benefits": [
         ["Start large comics without the full download", "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission. This describes Sutra's workflow, not an exclusive feature or a measured speed advantage over Panels."],
         ["Take the same app across mobile platforms", "Sutra runs on iOS and Android. Pro purchases are separate for Apple and Google; using the same app does not imply that your entire library or annotations automatically sync across platforms."],
@@ -107,18 +107,18 @@
         ["Reading focus", "Text ebooks and comics together", "Comics, PDF and image EPUB; not text ebooks [P1]"],
         ["Platforms", "iPhone, iPad and Android", "iPhone, iPad and Mac [P1]"],
         ["Paid options", "${{product.pro_price_usd}} US Pro once per platform", "$1.49/month, $14.99/year or $19.99 Panels 3 purchase [P1]"],
-        ["Guided comics", "Custom panel detection; panel-by-panel reading", "Guided navigation advertised [P1]"],
+        ["Guided comics", "On-device panel detection; panel-by-panel reading", "Guided navigation advertised [P1]"],
         ["Personal servers", "Kavita/Komga and compatible OPDS; capabilities vary", "OPDS access including Kavita/Komga [P1]"],
         ["Read aloud", "Free on-device Kokoro voices for English EPUB; DRM-free MOBI with Pro", "Not listed in its App Store description [P1]"],
-        ["CBR / RAR comics", "In development; planned Pro", "CBR supported [P1]"],
+        ["CBR / RAR comics", "Free 7-page preview; full comic needs Pro", "CBR supported [P1]"],
         ["Privacy disclosure", "No app analytics or tracking", "May collect analytics; developer-reported [P1]"]
       ],
       "table_note": "Panels has a one-time purchase option as well as subscriptions. Its listing says the one-time purchase unlocks the current major version's features. App Store privacy disclosures are supplied by the developer, not independently verified by Apple. Checked November 21, 2026.",
       "choose_title": "When Panels may fit you better",
-      "choose": "If your collection is mainly comics and you need CBR today or a Mac reader, Panels may fit better. Guided reading and OPDS are shared capabilities, not Sutra exclusives. This comparison explains product fit; we have not established that Sutra detects panels more accurately or renders pages better.",
-      "caveat": "Sutra's CBR support is development work, not an available reason to switch today. Read Aloud is available. {{product.tablet_layout}} {{product.comic_spread_status}} Current Komga access is Pro; making the connection free is planned separately.",
+      "choose": "If your collection is mainly comics and you need a Mac reader, Panels may fit better. Guided reading and OPDS are shared capabilities, not Sutra exclusives. This comparison explains product fit; we have not established that Sutra detects panels more accurately or renders pages better.",
+      "caveat": "{{product.cbr_status}} Read Aloud is available. {{product.tablet_layout}} {{product.comic_spread_status}} {{product.komga_access}}",
       "proof_title": "A small screen can still suit a big comic",
-      "proof": "Watch Sutra's existing panel-reading demonstration. Full CBZ reading requires Pro; compare the experience with your own authorized files and the devices you use.",
+      "proof": "Watch Sutra's existing panel-reading demonstration. Full comics require Pro; compare the experience with your own authorized files and the devices you use.",
       "sources": ["P1"]
     },
     {
@@ -140,7 +140,7 @@
         ]
       ],
       "lead_title": "A mobile reader for books and comics",
-      "lead": "Sutra reads EPUB and PDF for free on iOS and Android. Full CBZ comics and DRM-free MOBI unlock with a one-time Pro purchase per platform.",
+      "lead": "Sutra reads EPUB and PDF for free on iOS and Android. Full CBZ and CBR comics and DRM-free MOBI unlock with a one-time Pro purchase per platform.",
       "benefits": [
         [
           "Start large comics without the full download",
@@ -182,7 +182,7 @@
         ],
         [
           "Formats",
-          "EPUB, PDF, CBZ, DRM-free MOBI",
+          "EPUB, PDF, CBZ, CBR, DRM-free MOBI",
           "EPUB, PDF, DjVu, CBZ, CBT, FB2, MOBI, DOC, TXT and more [K1]"
         ],
         [
@@ -204,7 +204,7 @@
       "table_note": "Based on KOReader's published project page and wiki, checked December 22, 2026. A feature not listed there is not proved absent; plugins may add to it.",
       "choose_title": "When KOReader may fit you better",
       "choose": "If you read on a Kindle or Kobo, need DjVu or FB2, or want to adjust margins, fonts and styles in detail, KOReader is the better fit [K1]. You can also use both: Sutra shares your reading position with KOReader through a sync server you choose.",
-      "caveat": "Sutra does not run on Kindle or Kobo e-readers. CBR and DRM-protected books are not supported today. We have not run a hands-on comparison of both apps with the same library.",
+      "caveat": "Sutra does not run on Kindle or Kobo e-readers. DRM-protected books are not supported. We have not run a hands-on comparison of both apps with the same library.",
       "proof_title": "Guided comics on a phone",
       "proof": "See Sutra's existing panel-reading demonstration. It shows Sutra's workflow and is not a side-by-side test.",
       "sources": [
@@ -227,11 +227,11 @@
         ],
         [
           "Consider KyBook 3",
-          "For CBR, DjVu, FB2 or audiobook files, drawn annotations, or SMB shared folders on iPhone and iPad [Y1]."
+          "For DjVu, FB2 or audiobook files, drawn annotations, or SMB shared folders on iPhone and iPad [Y1]."
         ]
       ],
       "lead_title": "Current releases on iOS and Android",
-      "lead": "Sutra reads EPUB and PDF for free. Full CBZ comics and DRM-free MOBI unlock with a one-time Pro purchase per platform.",
+      "lead": "Sutra reads EPUB and PDF for free. Full CBZ and CBR comics and DRM-free MOBI unlock with a one-time Pro purchase per platform.",
       "benefits": [
         [
           "Start large comics without the full download",
@@ -273,7 +273,7 @@
         ],
         [
           "Formats",
-          "EPUB, PDF, CBZ, DRM-free MOBI",
+          "EPUB, PDF, CBZ, CBR, DRM-free MOBI",
           "EPUB, PDF, MOBI, AZW3, DjVu, FB2, CBR, CBZ, CBT, TXT, RTF and audiobooks [Y1]"
         ],
         [
@@ -289,8 +289,8 @@
       ],
       "table_note": "KyBook 3 details come from its US App Store listing, checked December 22, 2026. Prices vary by storefront.",
       "choose_title": "When KyBook 3 may fit you better",
-      "choose": "If you need CBR, DjVu, FB2 or audiobooks, or files on an SMB share, KyBook 3 lists them and Sutra does not [Y1].",
-      "caveat": "Sutra does not support CBR or DRM-protected books today. We have not tested how KyBook 3 behaves on current iOS releases.",
+      "choose": "If you need DjVu, FB2 or audiobooks, or files on an SMB share, KyBook 3 lists them and Sutra does not [Y1].",
+      "caveat": "Sutra does not support DRM-protected books. We have not tested how KyBook 3 behaves on current iOS releases.",
       "proof_title": "Guided comics on a phone",
       "proof": "See Sutra's existing panel-reading demonstration. It shows Sutra's workflow and is not a side-by-side test.",
       "sources": [
