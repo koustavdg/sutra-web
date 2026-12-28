@@ -108,7 +108,7 @@ class ComparisonPublicationTests(unittest.TestCase):
         parser.feed(source)
         graph = json.loads(parser.jsonld[0])['@graph']
         items = next(n for n in graph if n['@type'] == 'ItemList')['itemListElement']
-        self.assertEqual([item['position'] for item in items], [1, 2, 3, 4])
+        self.assertEqual([item['position'] for item in items], [1, 2, 3, 4, 5])
         for item in items:
             self.assertIn(item['url'].removeprefix(BASE + '/'), source)
 

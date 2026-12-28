@@ -84,6 +84,112 @@
       "sources": ["R1", "R2", "R3", "R4"]
     },
     {
+      "slug": "sutra-vs-moon-reader",
+      "reviewed": "2026-12-27",
+      "title": "Sutra vs Moon+ Reader | A Moon+ Reader Alternative",
+      "description": "Compare Sutra and Moon+ Reader on ads, read aloud, Pro price, comics, Kavita and Komga access, and iPhone support before you choose a reader.",
+      "eyebrow": "Sutra vs Moon+ Reader",
+      "heading": "Read aloud for free. No ads. iPhone too.",
+      "intro": "Which reader fits your needs? Both apps read your own books on Android. Sutra keeps ads out of the free app, includes Read Aloud for English EPUB at no cost, and also runs on iPhone and iPad.",
+      "fit_summary": [
+        [
+          "Consider Sutra",
+          "For a free reader with no ads, free on-device Read Aloud, panel-by-panel comics, direct Kavita or Komga connections, or the same app on iPhone, iPad and Android."
+        ],
+        [
+          "Consider Moon+ Reader",
+          "For CBR, AZW3, DjVu, FB2 or DOCX files, PDF annotation and forms, or very detailed control over gestures and page appearance [M1]."
+        ]
+      ],
+      "lead_title": "More included before you pay",
+      "lead": "Sutra reads EPUB and PDF for free, without ads. Moon+ Reader's free listing says it contains ads, and names ad-free reading and text-to-speech as Pro benefits [M2]. Sutra Pro adds full CBZ comics, DRM-free MOBI and Komga for ${{product.pro_price_usd}} US, once per platform.",
+      "benefits": [
+        [
+          "Read Aloud without paying",
+          "Sutra's Kokoro voices run on your device and are free for English EPUB, on iOS and Android. DRM-free MOBI needs Pro. Moon+ Reader lists text-to-speech as a Pro benefit [M2]."
+        ],
+        [
+          "No ads in the free app",
+          "Sutra shows no ads, free or Pro. It also adds no analytics or tracking. Moon+ Reader's developer also declares no data collection on Google Play, but its free version contains ads [M2]."
+        ],
+        [
+          "Read comics panel by panel",
+          "Sutra detects comic panels and moves through them one at a time. Detection is not guaranteed for every page layout. Moon+ Reader opens CBZ and CBR, but its listing does not mention guided panels [M1]."
+        ],
+        [
+          "Start large comics without the full download",
+          "With Sutra Pro, stream comic pages on demand from supported Kavita and Komga servers without downloading the whole archive first. Individual pages still transfer and may be cached; download the complete book for offline reading. Komga requires Page Streaming permission. This describes Sutra's workflow, not an exclusive feature or a measured speed advantage."
+        ],
+        [
+          "Your place, on iPhone and Android",
+          "Connect Kavita, Komga (Pro) or a KOReader sync server and pick up on another phone or tablet, including an iPhone or iPad. Moon+ Reader's own site describes it as an app for Android [M3]."
+        ]
+      ],
+      "columns": [
+        "Decision point",
+        "Sutra",
+        "Moon+ Reader"
+      ],
+      "rows": [
+        [
+          "Ads",
+          "None, free or Pro",
+          "Free version contains ads; Pro is ad-free [M2]"
+        ],
+        [
+          "Read aloud",
+          "Free on-device Kokoro voices for English EPUB; DRM-free MOBI with Pro",
+          "Text-to-speech listed as a Pro benefit; uses a TTS engine [M2]"
+        ],
+        [
+          "Pro price",
+          "${{product.pro_price_usd}} US once per platform",
+          "$11.99 US regular price; $6.00 in its December 2026 holiday sale [M1]"
+        ],
+        [
+          "Platforms",
+          "iPhone, iPad and Android",
+          "Android [M3]"
+        ],
+        [
+          "Comics",
+          "CBZ with panel-by-panel reading; full CBZ needs Pro",
+          "CBZ and CBR; guided panels not listed [M1]"
+        ],
+        [
+          "Your own libraries",
+          "Kavita, Komga, Calibre-family, WebDAV and compatible OPDS",
+          "OPDS and Calibre server; Kavita and Komga not named [M1]"
+        ],
+        [
+          "Position sync",
+          "With Kavita, Komga (Pro), Calibre and KOReader sync servers",
+          "Between phones and tablets through Dropbox or WebDAV [M1]"
+        ],
+        [
+          "File access on Android",
+          "Does not request All files access",
+          "Requests All files access for its file manager and saving to any folder [M1]"
+        ],
+        [
+          "Formats",
+          "EPUB, PDF, CBZ, DRM-free MOBI",
+          "EPUB, PDF, MOBI, AZW3, DjVu, FB2, CBZ, CBR, DOCX, TXT and more [M1]"
+        ]
+      ],
+      "table_note": "Moon+ Reader details come from its US Google Play listings and official website, checked December 27, 2026. A feature not listed there is not proved absent. Prices vary by country and sale.",
+      "choose_title": "When Moon+ Reader may fit you better",
+      "choose": "If you read CBR, AZW3, DjVu or FB2 files, fill in or annotate PDFs, or want to assign custom actions to gestures and keys and tune every detail of the page, Moon+ Reader lists more of that than Sutra does [M1]. Its website also lists syncing highlights and notes between Android devices [M3].",
+      "caveat": "Sutra does not open CBR or DRM-protected books today. Komga connections, full CBZ and MOBI need Pro. We have not run a hands-on comparison of both apps with the same library.",
+      "proof_title": "Guided comics on a phone",
+      "proof": "See Sutra's existing panel-reading demonstration. It shows Sutra's workflow and is not a side-by-side test.",
+      "sources": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
       "slug": "sutra-vs-panels",
       "title": "Sutra vs Panels | Ebooks, Guided Comics and Android Reading",
       "description": "Compare Sutra and Panels for books and comics, phone-friendly guided reading, personal libraries, privacy, platforms and one-time purchase options.",
@@ -302,6 +408,9 @@
     "K1": ["KOReader project README: platforms, formats, features and license", "https://github.com/koreader/koreader"],
     "K2": ["KOReader wiki: installation on Android devices", "https://github.com/koreader/koreader/wiki/Installation-on-Android-devices"],
     "Y1": ["KyBook 3 US App Store listing: formats, subscription and version history", "https://apps.apple.com/us/app/kybook-3-ebook-reader/id1348198785"],
+    "M1": ["Moon+ Reader Pro US Google Play listing: price, formats, features, sync and permissions", "https://play.google.com/store/apps/details?id=com.flyersoft.moonreaderp&hl=en_US&gl=US"],
+    "M2": ["Moon+ Reader (free) US Google Play listing: ads, Pro benefits and data safety", "https://play.google.com/store/apps/details?id=com.flyersoft.moonreader&hl=en_US&gl=US"],
+    "M3": ["Moon+ Reader official website: platform and feature list", "https://www.moondownload.com/"],
     "R1": ["Readest pricing, plan limits and FAQ", "https://readest.com/pricing"],
     "R2": ["Readest advanced settings: telemetry and Proofread rules (find-and-replace, including for read aloud)", "https://www.readest.com/docs/advanced"],
     "R3": ["Readest library and OPDS documentation", "https://readest.com/docs/library"],
