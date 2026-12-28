@@ -101,6 +101,13 @@ class ComparisonPublicationTests(unittest.TestCase):
                 self.assertLess(source.index('id="reader-fit"'), source.index('<table>'))
                 self.assertIn('not an overall ranking', source)
 
+    def test_moon_reader_faq_claims_link_to_their_sources(self):
+        source = (self.render() / 'sutra-vs-moon-reader.html').read_text()
+        faq = source[source.index('id="comparison-questions"'):source.index('id="sources"')]
+        for key, count in (('M1', 1), ('M2', 2), ('M3', 1)):
+            self.assertEqual(faq.count(f'href="#source-{key}"'), count)
+            self.assertIn(f'id="source-{key}"', source)
+
     def test_hub_item_list_has_contiguous_positions_and_rendered_links(self):
         out = self.render()
         source = (out / 'compare-readers.html').read_text()
@@ -108,7 +115,7 @@ class ComparisonPublicationTests(unittest.TestCase):
         parser.feed(source)
         graph = json.loads(parser.jsonld[0])['@graph']
         items = next(n for n in graph if n['@type'] == 'ItemList')['itemListElement']
-        self.assertEqual([item['position'] for item in items], [1, 2, 3, 4])
+        self.assertEqual([item['position'] for item in items], [1, 2, 3, 4, 5])
         for item in items:
             self.assertIn(item['url'].removeprefix(BASE + '/'), source)
 

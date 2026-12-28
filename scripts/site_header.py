@@ -35,7 +35,7 @@ GROUPS = [
         ("privacy.html", "Privacy", "privacy.html", False),
     ]),
 ]
-COMPARISONS = {"sutra-vs-readest.html", "sutra-vs-panels.html", "sutra-vs-koreader.html", "sutra-vs-kybook.html"}  # shown as "Compare readers" in the menu
+COMPARISONS = {"sutra-vs-readest.html", "sutra-vs-moon-reader.html", "sutra-vs-panels.html", "sutra-vs-koreader.html", "sutra-vs-kybook.html"}  # shown as "Compare readers" in the menu
 
 
 def render_header(current: str, ios_store: str, android_store: str) -> str:

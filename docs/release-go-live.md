@@ -34,6 +34,8 @@ included, then goes there. Empty means the normal listing. The build refuses any
 
 ## Every time
 
+0. Merge `origin/main` into this branch first. Recheck any page added since for Komga, CBR and Pro claims:
+   pages published before the release describe the older app versions.
 1. When the app release merges, `support-repo` publishes new privacy policies. Copy both word for word into
    `content/policies/` and update the hashes and dates in `content/policies/sources.json`.
 2. Build, run the checks and look at the pages, then merge with `--no-ff`.
