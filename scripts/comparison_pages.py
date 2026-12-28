@@ -26,10 +26,10 @@ QUESTIONS = {
         ('Does Readest require a subscription?', 'No. Readest has a free plan and optional one-time purchases as well as subscriptions. Compare the features you need rather than treating it as subscription-only.'),
         ('Does Sutra sync progress, highlights and notes across platforms?', '{{product.sync_status}} On iOS, iCloud also syncs reading position, bookmarks and highlights between your Apple devices.')],
     'sutra-vs-moon-reader': [
-        ('Is there a Moon+ Reader alternative without ads?', 'Yes. Sutra has no ads in its free app or in Pro. EPUB and PDF reading are free. The free Moon+ Reader listing on Google Play says it contains ads, and its Pro version removes them.'),
-        ('Is there a Moon+ Reader alternative for iPhone?', 'Moon+ Reader\'s official website describes it as an app for Android. Sutra reads EPUB and PDF for free on iPhone, iPad and Android.'),
-        ('Can I listen to books for free?', 'With Sutra, yes: Read Aloud is free for English EPUB on iOS and Android and runs on your device. DRM-free MOBI needs Pro. Moon+ Reader lists text-to-speech as a Pro benefit.'),
-        ('Can Sutra open everything Moon+ Reader opens?', 'No. Sutra opens EPUB, PDF, CBZ and DRM-free MOBI. Moon+ Reader also lists CBR, AZW3, DjVu, FB2, DOCX and other formats. {{product.cbr_status}}'),
+        ('Is there a Moon+ Reader alternative without ads?', 'Yes. Sutra has no ads in its free app or in Pro. EPUB and PDF reading are free. The free Moon+ Reader listing on Google Play says it contains ads, and its Pro version removes them [M2].'),
+        ('Is there a Moon+ Reader alternative for iPhone?', 'Moon+ Reader\'s official website describes it as an app for Android [M3]. Sutra reads EPUB and PDF for free on iPhone, iPad and Android.'),
+        ('Can I listen to books for free?', 'With Sutra, yes: Read Aloud is free for English EPUB on iOS and Android and runs on your device. DRM-free MOBI needs Pro. Moon+ Reader lists text-to-speech as a Pro benefit [M2].'),
+        ('Can Sutra open everything Moon+ Reader opens?', 'No. Sutra opens EPUB, PDF, CBZ and DRM-free MOBI. Moon+ Reader also lists CBR, AZW3, DjVu, FB2, DOCX and other formats [M1]. {{product.cbr_status}}'),
         ('Can I sync my place between Android and iPhone?', 'Yes, through a server you connect to Sutra on both. {{product.sync_status}}')],
     'sutra-vs-panels': [
         ('When is Sutra an alternative to Panels?', 'Consider Sutra when you want text ebooks and comics together, Android availability as well as iOS, and no app analytics. Panels may fit better if you need CBR today or an Apple-focused comic library with Mac reading.'),
@@ -146,7 +146,7 @@ def render_comparisons(out, preview=False):
             metadata += '<script type="application/ld+json">' + json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c') + '</script>'
         questions = [*QUESTIONS[slug], ('Does Sutra offer two-page reading on tablets?',
             '{{product.tablet_layout}} {{product.comic_spread_status}} Duo also has fold-aware layouts.')]
-        faq = ''.join('<details><summary>' + esc(q) + '</summary><p>' + esc(expand_facts(a)) + '</p></details>' for q,a in questions)
+        faq = ''.join('<details><summary>' + esc(q) + '</summary><p>' + cited(expand_facts(a)) + '</p></details>' for q,a in questions)
         tokens = {**page,'release_cadence':cadence,'search_heading':HEADINGS[slug],'benefits':benefits,'fit_summary':fit_summary,'heads':heads,'rows':rows,'sources':sources,'related':related,'faq':faq,'breadcrumbs':breadcrumbs,'metadata':metadata,
                   'robots':'noindex,nofollow' if preview else 'index,follow,max-image-preview:large',
                   'banner':'<div class="draft">Editorial preview &middot; Not published &middot; Sources reviewed ' + esc(page.get('reviewed', content['reviewed'])) + '</div>' if preview else '',
