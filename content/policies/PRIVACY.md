@@ -40,7 +40,9 @@ Questions about privacy or security can be sent privately to koustav.dasgupta.ap
 ## Third-Party Servers
 
 When you connect to a server or catalog (e.g., your Kavita/Calibre server, or
-Project Gutenberg), the App communicates directly with it. Those services
+Project Gutenberg), the App communicates directly with it. If you switch on *Sync highlights* for a Kavita library, the App also sends your
+highlights for that library's books to that Kavita server and reads yours from it;
+it is off by default and can be switched off at any time. Those services
 have their own privacy practices, which we do not control.
 
 ## Who Is Responsible
