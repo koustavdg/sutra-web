@@ -33,7 +33,12 @@
   "stores": {
     "ios": {
       "url": "https://apps.apple.com/ca/app/sutra-ebook-comic-reader/id6780096864",
-      "identity_verified_at": "2026-10-27"
+      "identity_verified_at": "2026-10-27",
+      "custom_product_pages": {
+        "comic-panel-reader": "",
+        "offline-tts-reader": "",
+        "self-hosted-reader": ""
+      }
     },
     "android": {
       "url": "https://play.google.com/store/apps/details?id=com.koustavdg.sutra",

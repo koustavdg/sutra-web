@@ -47,6 +47,7 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 
 ## Reading and Library Guides
 
+- [Self-Hosted Library Reader](https://sutra-reader.com/self-hosted-reader.html): Kavita, Komga, Calibre, OPDS and WebDAV connections, KOReader sync, and what is free or Pro.
 - [Kavita Reader Integration](https://sutra-reader.com/kavita-reader.html): Personal OPDS URL setup, paragraph-level EPUB position sync, and two-way EPUB highlights.
 - [Komga Reader Integration](https://sutra-reader.com/komga-reader.html): Free connection, what needs Pro, bare server addresses, progress sync by page or chapter, and activating Komga user Page Streaming permissions.
 - [Comic Panel Reader Mode](https://sutra-reader.com/comic-panel-reader.html): Regular EPUB and guided-comic reading in one app, supported formats, Panel Mode, right-to-left reading and detection limitations.

@@ -99,7 +99,7 @@ for (const platform of ['ios', 'android']) {
 
 const DEMOS = [
   ['read-aloud', 0, 'read-aloud-demo.mp4'], ['koreader-sync', 0, 'koreader-demo.mp4'], ['koreader-sync', 1, 'kavita-demo.mp4'],
-  ['kavita-reader', 0, 'kavita-demo.mp4'], ['komga-reader', 0, 'reading-demo-ios.mp4'], ['comic-panel-reader', 0, '05-comics-muted.mp4'],
+  ['kavita-reader', 0, 'kavita-demo.mp4'], ['komga-reader', 0, 'reading-demo-ios.mp4'], ['comic-panel-reader', 0, '05-comics-muted.mp4'], ['self-hosted-reader', 0, 'koreader-demo.mp4'],
   ...['compare-readers', 'sutra-vs-readest', 'sutra-vs-panels', 'sutra-vs-koreader', 'sutra-vs-kybook'].map(name => [name, 0, '05-comics-muted.mp4']),
 ];
 for (const [name, index, file] of DEMOS) {

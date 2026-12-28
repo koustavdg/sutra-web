@@ -1,0 +1,136 @@
+{
+ "slug": "self-hosted-reader",
+ "link_name": "Self-hosted library reader",
+ "eyebrow": "Self-hosted libraries",
+ "title": "Self-Hosted Ebook & Comic Reader for iPhone & Android | Sutra",
+ "description": "Read your own library on iPhone, iPad and Android. Connect Kavita, Komga, Calibre, OPDS or WebDAV for free, and sync your place with KOReader.",
+ "h1": "Read from your own server on iPhone, iPad and Android",
+ "intro": "Connect Sutra to Kavita, Komga, Calibre, an OPDS catalog or a WebDAV server, and read your DRM-free books and comics in one app. Every library connection is free, with no subscription. Komga is now free to connect too. {{product.availability_note}}",
+ "benefits": [
+  "Add your Kavita, Komga, Calibre, OPDS and WebDAV libraries to one app. All connections are free.",
+  "Keep your place in step with KOReader through a supported server or your own KOReader sync server.",
+  "Kavita, Komga and Calibre Content Server also share your reading position with their own web readers.",
+  "Download books to read them offline."
+ ],
+ "compatibility": [
+  [
+   "Kavita, Komga and Calibre connections",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "OPDS catalogs and WebDAV (read-only)",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "KOReader sync",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "EPUB and PDF reading",
+   "iOS · Free",
+   "Android · Free"
+  ],
+  [
+   "Full CBZ and CBR comics and DRM-free MOBI",
+   "iOS · Pro",
+   "Android · Pro"
+  ],
+  [
+   "Comic page streaming from Kavita and Komga",
+   "Pro · supported server endpoint required",
+   "Pro · supported server endpoint required"
+  ]
+ ],
+ "steps": [
+  "Make sure your device can reach the server, on your home network or through a VPN such as Tailscale.",
+  "In Sutra, choose Add Library and enter the server's address. Kavita uses your personal OPDS URL, which contains a private API key. Komga uses the bare server address.",
+  "Sign in if the server asks for it, then connect.",
+  "Open Edit Library to turn on KOReader sync, or position sync with Calibre."
+ ],
+ "limitations": [
+  "Sutra reads from a server you already run. It does not host books.",
+  "What syncs depends on the server. OPDS and WebDAV have no position sync of their own; use a separate KOReader sync server for those libraries.",
+  "WebDAV access is read-only. HTTPS is required by default.",
+  "DRM-protected files are not supported."
+ ],
+ "faq": [
+  {
+   "q": "Which self-hosted servers work with Sutra?",
+   "a": "Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, compatible OPDS catalogs and WebDAV servers such as Synology NAS and Nextcloud."
+  },
+  {
+   "q": "Is it free to connect my own server?",
+   "a": "Yes. Every library connection is free, and so is EPUB and PDF reading. Full CBZ and CBR comics and DRM-free MOBI need Sutra Pro, a one-time purchase per platform. Komga is now free to connect too. {{product.availability_note}}"
+  },
+  {
+   "q": "Can I keep my place between KOReader and Sutra?",
+   "a": "Yes. Turn on KOReader sync in Edit Library. It works through servers with KOReader sync built in, such as Calibre-Web-Automated, or through your own KOReader sync server. Sutra asks before it moves you."
+  },
+  {
+   "q": "Can I reach my home server when I am out?",
+   "a": "Yes, if your device can reach it, for example through a VPN such as Tailscale. Do not expose a server without a login directly to the internet. You can also download books before you leave."
+  },
+  {
+   "q": "Does Sutra send my library or passwords to its own servers?",
+   "a": "No. Sutra connects directly from your device to the server you add. There is no Sutra account."
+  }
+ ],
+ "image": "assets/koreader-sync/koreader-demo.mp4",
+ "poster": "assets/koreader-sync/koreader-demo-poster.jpg",
+ "captions": "assets/koreader-sync/koreader-demo.vtt",
+ "pricing_note": "Library connections and KOReader sync are free. A one-time Pro purchase adds full CBZ and CBR comics, DRM-free MOBI and comic page streaming.",
+ "image_alt": "A book moving between KOReader and Sutra at the same paragraph",
+ "proof_intro": "Stop reading on an e-reader with KOReader, then carry on at the same place in Sutra.",
+ "transcript": "A novel is read in KOReader on an e-reader. The same book is opened in Sutra on an iPhone, which says the reading position changed and offers Stay here or Resume there. Resuming opens the same paragraph, highlighted on both screens. Reading continues in Sutra, and when the book is reopened in KOReader it shows Progress has been synchronized and lands on the paragraph last read in Sutra. There is no sound.",
+ "help_url": "help.html#connect-a-server",
+ "related": [
+  "kavita-reader",
+  "komga-reader",
+  "calibre-reader",
+  "opds-reader",
+  "webdav-reader"
+ ],
+ "claim_ids": [
+  "kavita-catalog-ios",
+  "kavita-catalog-android",
+  "kavita-sync-ios",
+  "kavita-sync-android",
+  "kavita-stream-ios",
+  "kavita-stream-android",
+  "epub-pdf-ios",
+  "epub-pdf-android",
+  "cbz-full-ios",
+  "cbz-full-android",
+  "mobi-full-ios",
+  "mobi-full-android",
+  "drm-ios",
+  "drm-android",
+  "komga-catalog-ios",
+  "komga-catalog-android",
+  "komga-sync-ios",
+  "komga-sync-android",
+  "komga-stream-ios",
+  "komga-stream-android",
+  "cbz-preview-ios",
+  "cbz-preview-android",
+  "pro-purchase-ios",
+  "pro-purchase-android",
+  "cbr-ios",
+  "cbr-android",
+  "calibre-ios",
+  "calibre-android",
+  "calibre-web-ios",
+  "calibre-web-android",
+  "calibre-web-automated-ios",
+  "calibre-web-automated-android",
+  "opds-ios",
+  "opds-android",
+  "webdav-ios",
+  "webdav-android",
+  "offline-ios",
+  "offline-android"
+ ]
+}

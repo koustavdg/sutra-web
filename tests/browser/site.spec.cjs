@@ -12,6 +12,7 @@ const pages = [
   'mobi-reader.html',
   'webdav-reader.html',
   'private-reader.html',
+  'self-hosted-reader.html',
 ];
 
 test('mobile homepage keeps both hero images visible and offers playback if autoplay is blocked', async ({ page }) => {

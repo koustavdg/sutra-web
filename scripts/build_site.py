@@ -49,12 +49,28 @@ PUBLIC_ASSETS = [
     "assets/koreader-sync/android-settings.webp", "assets/koreader-sync/android-resume.webp",
 ]
 STORE_IOS = ""
+IOS_PAGES: dict[str, str] = {}  # page slug -> its App Store custom product page (empty: the normal listing)
 STORE_ANDROID = ""
 SITE_URL = "https://sutra-reader.com"
 
 
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
+
+
+def ios_store(page: str) -> str:
+    """The App Store link for one page: its custom product page once approved, otherwise the normal listing."""
+    return IOS_PAGES.get(page.removesuffix(".html")) or STORE_IOS
+
+
+def check_ios_pages(pages: dict[str, str], store: str) -> None:
+    """A custom product page is the app's own listing plus ?ppid=<id>; anything else would send readers to a wrong page."""
+    for slug, url in pages.items():
+        if url and not re.fullmatch(re.escape(store) + r"\?ppid=[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", url):
+            raise ValueError(f"{slug}: not a custom product page of the app: {url}")
+    used = [url for url in pages.values() if url]
+    if len(used) != len(set(used)):
+        raise ValueError("Two pages share one custom product page")
 
 
 def li(items: list[str]) -> str:
@@ -114,7 +130,7 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
         "proof_intro": esc(data["proof_intro"]), "pricing_note": esc(data["pricing_note"]),
         "transcript": transcript,
         "page_schema": json.dumps(graph, ensure_ascii=False).replace('<', '\\u003c'),
-        "ios_store": STORE_IOS, "android_store": STORE_ANDROID,
+        "ios_store": esc(ios_store(slug)), "android_store": STORE_ANDROID,
     }
     for key, value in substitutions.items():
         template = template.replace("{{" + key + "}}", value)
@@ -138,9 +154,11 @@ def main() -> None:
                and set(offer.get("platforms", [])) == {"ios", "android"}]
     if len(usd_pro) != 1 or not re.fullmatch(r"\d+\.\d{2}", usd_pro[0].get("amount", "")):
         raise ValueError("Expected one owner-verified USD Pro price for iOS and Android")
-    global STORE_IOS, STORE_ANDROID
+    global STORE_IOS, STORE_ANDROID, IOS_PAGES
     STORE_IOS = stores["ios"]["url"]
     STORE_ANDROID = stores["android"]["url"]
+    IOS_PAGES = stores["ios"]["custom_product_pages"]
+    check_ios_pages(IOS_PAGES, STORE_IOS)
     packs = json.loads((ROOT / "content/packs.json").read_text(encoding="utf-8"))
     packs = {k: v for k, v in packs.items() if not k.startswith("_")}
     packs_config = json.dumps(packs, ensure_ascii=False).replace("<", "\\u003c")
@@ -175,8 +193,10 @@ def main() -> None:
         if data["slug"] != path.stem:
             raise ValueError(f"Landing slug must match filename: {path}")
         page_data[data["slug"]] = data
-    if set(page_data) != {"kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader", "mobi-reader", "webdav-reader", "private-reader"}:
-        raise ValueError("Exactly the ten planned integration pages must be present")
+    if set(IOS_PAGES) - set(page_data):
+        raise ValueError(f"custom_product_pages names an unknown landing page: {sorted(set(IOS_PAGES) - set(page_data))}")
+    if set(page_data) != {"kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader", "mobi-reader", "webdav-reader", "private-reader", "self-hosted-reader"}:
+        raise ValueError("Exactly the eleven planned integration pages must be present")
     for data in page_data.values():
         (OUT / f'{data["slug"]}.html').write_text(render_page(data, template, page_data), encoding="utf-8")
 
@@ -187,7 +207,7 @@ def main() -> None:
         source = path.read_text(encoding="utf-8")
         if "{{site_header}}" not in source:
             raise ValueError(f"{path.name} has no {{{{site_header}}}} placeholder")
-        path.write_text(source.replace("{{site_header}}", render_header(path.name, STORE_IOS, STORE_ANDROID) + notice), encoding="utf-8")
+        path.write_text(source.replace("{{site_header}}", render_header(path.name, ios_store(path.name), STORE_ANDROID) + notice), encoding="utf-8")
 
     for path in OUT.glob('*.html'):
         source = path.read_text(encoding='utf-8').replace('{{home_entitlements}}', entitlement_rows())

@@ -26,6 +26,12 @@ When the second app is live: undo steps 2 to 5 (`site_notice` back to empty, `av
 "New in Sutra 3.0.0 for iOS and 1.8.0 for Android.", `new_features_status` to "Available now · iOS and Android")
 and follow "Both apps are live".
 
+## App Store custom product pages (koustavdg/sutra#1195)
+
+When Apple approves a custom product page, paste its URL (the store URL plus `?ppid=...`) into
+`stores.ios.custom_product_pages` in `content/product.json`. Every App Store link on that landing page, menu
+included, then goes there. Empty means the normal listing. The build refuses any other URL.
+
 ## Every time
 
 1. When the app release merges, `support-repo` publishes new privacy policies. Copy both word for word into
