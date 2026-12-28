@@ -11,7 +11,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://sutra-reader.com'
-HEADINGS = {'compare-readers': 'Compare Sutra, Readest and Panels', 'sutra-vs-readest': 'Sutra vs Readest', 'sutra-vs-panels': 'Sutra vs Panels', 'sutra-vs-koreader': 'Sutra vs KOReader', 'sutra-vs-kybook': 'Sutra vs KyBook 3'}
+HEADINGS = {'compare-readers': 'Compare Sutra, Readest and Panels', 'sutra-vs-readest': 'Sutra vs Readest', 'sutra-vs-moon-reader': 'Sutra vs Moon+ Reader', 'sutra-vs-panels': 'Sutra vs Panels', 'sutra-vs-koreader': 'Sutra vs KOReader', 'sutra-vs-kybook': 'Sutra vs KyBook 3'}
 QUESTIONS = {
     'compare-readers': [
         ('Can one app read regular EPUB ebooks and panel-by-panel CBZ comics?', 'Yes. Sutra reads regular text EPUB ebooks and guides you through detected CBZ comic panels on iOS and Android. EPUB and PDF reading are free; full CBZ and DRM-free MOBI reading require a one-time Pro purchase per platform. Panel detection is not guaranteed for every page layout.'),
@@ -25,6 +25,12 @@ QUESTIONS = {
         ('Does Readest read books aloud too?', 'Yes. According to its pricing page, Readest includes AI read aloud on its free plan, and its paid plans add unlimited hours and premium voices. Sutra\'s Read Aloud is free for English EPUB on iOS and Android and runs on your device. Both let you change how words are spoken: Sutra with Fix Pronunciations and shareable pronunciation packs, Readest with Proofread rules.'),
         ('Does Readest require a subscription?', 'No. Readest has a free plan and optional one-time purchases as well as subscriptions. Compare the features you need rather than treating it as subscription-only.'),
         ('Does Sutra sync progress, highlights and notes across platforms?', '{{product.sync_status}} On iOS, iCloud also syncs reading position, bookmarks and highlights between your Apple devices.')],
+    'sutra-vs-moon-reader': [
+        ('Is there a Moon+ Reader alternative without ads?', 'Yes. Sutra has no ads in its free app or in Pro. EPUB and PDF reading are free. The free Moon+ Reader listing on Google Play says it contains ads, and its Pro version removes them [M2].'),
+        ('Is there a Moon+ Reader alternative for iPhone?', 'Moon+ Reader\'s official website describes it as an app for Android [M3]. Sutra reads EPUB and PDF for free on iPhone, iPad and Android.'),
+        ('Can I listen to books for free?', 'With Sutra, yes: Read Aloud is free for English EPUB on iOS and Android and runs on your device. DRM-free MOBI needs Pro. Moon+ Reader lists text-to-speech as a Pro benefit [M2].'),
+        ('Can Sutra open everything Moon+ Reader opens?', 'No. Sutra opens EPUB, PDF, CBZ and DRM-free MOBI. Moon+ Reader also lists CBR, AZW3, DjVu, FB2, DOCX and other formats [M1]. {{product.cbr_status}}'),
+        ('Can I sync my place between Android and iPhone?', 'Yes, through a server you connect to Sutra on both. {{product.sync_status}}')],
     'sutra-vs-panels': [
         ('When is Sutra an alternative to Panels?', 'Consider Sutra when you want text ebooks and comics together, Android availability as well as iOS, and no app analytics. Panels may fit better if you need CBR today or an Apple-focused comic library with Mac reading.'),
         ('Does Panels read books aloud?', 'Panels\' App Store description does not list text to speech. It is built around comics and image-based ePUB rather than text ebooks. Sutra\'s Read Aloud is free for English EPUB on iOS and Android and runs on your device, with Fix Pronunciations for names it gets wrong.'),
@@ -140,7 +146,7 @@ def render_comparisons(out, preview=False):
             metadata += '<script type="application/ld+json">' + json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c') + '</script>'
         questions = [*QUESTIONS[slug], ('Does Sutra offer two-page reading on tablets?',
             '{{product.tablet_layout}} {{product.comic_spread_status}} Duo also has fold-aware layouts.')]
-        faq = ''.join('<details><summary>' + esc(q) + '</summary><p>' + esc(expand_facts(a)) + '</p></details>' for q,a in questions)
+        faq = ''.join('<details><summary>' + esc(q) + '</summary><p>' + cited(expand_facts(a)) + '</p></details>' for q,a in questions)
         tokens = {**page,'release_cadence':cadence,'search_heading':HEADINGS[slug],'benefits':benefits,'fit_summary':fit_summary,'heads':heads,'rows':rows,'sources':sources,'related':related,'faq':faq,'breadcrumbs':breadcrumbs,'metadata':metadata,
                   'robots':'noindex,nofollow' if preview else 'index,follow,max-image-preview:large',
                   'banner':'<div class="draft">Editorial preview &middot; Not published &middot; Sources reviewed ' + esc(page.get('reviewed', content['reviewed'])) + '</div>' if preview else '',
