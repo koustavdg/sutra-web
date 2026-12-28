@@ -28,8 +28,8 @@ and follow "Both apps are live".
 
 ## App Store custom product pages (koustavdg/sutra#1195)
 
-When Apple approves a custom product page, paste its URL (the store URL plus `?ppid=...`) into
-`stores.ios.custom_product_pages` in `content/product.json`. Every App Store link on that landing page, menu
+When Apple approves a custom product page, paste its URL (`https://apps.apple.com/...id6780096864?ppid=...`, any country) into
+`stores.ios.custom_product_pages` in `content/product.json`. Every App Store link on that page, menu
 included, then goes there. Empty means the normal listing. The build refuses any other URL.
 
 ## Every time

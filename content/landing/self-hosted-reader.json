@@ -87,6 +87,7 @@
  "transcript": "A novel is read in KOReader on an e-reader. The same book is opened in Sutra on an iPhone, which says the reading position changed and offers Stay here or Resume there. Resuming opens the same paragraph, highlighted on both screens. Reading continues in Sutra, and when the book is reopened in KOReader it shows Progress has been synchronized and lands on the paragraph last read in Sutra. There is no sound.",
  "help_url": "help.html#connect-a-server",
  "related": [
+  "koreader-sync",
   "kavita-reader",
   "komga-reader",
   "calibre-reader",

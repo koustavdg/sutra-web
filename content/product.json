@@ -37,7 +37,8 @@
       "custom_product_pages": {
         "comic-panel-reader": "",
         "offline-tts-reader": "",
-        "self-hosted-reader": ""
+        "self-hosted-reader": "",
+        "koreader-sync": ""
       }
     },
     "android": {

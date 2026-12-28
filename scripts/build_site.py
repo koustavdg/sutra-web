@@ -49,6 +49,7 @@ PUBLIC_ASSETS = [
     "assets/koreader-sync/android-settings.webp", "assets/koreader-sync/android-resume.webp",
 ]
 STORE_IOS = ""
+RELATED_PAGES = {"koreader-sync": "KOReader sync"}  # hand-written pages a landing page may list as related
 IOS_PAGES: dict[str, str] = {}  # page slug -> its App Store custom product page (empty: the normal listing)
 STORE_ANDROID = ""
 SITE_URL = "https://sutra-reader.com"
@@ -64,11 +65,12 @@ def ios_store(page: str) -> str:
 
 
 def check_ios_pages(pages: dict[str, str], store: str) -> None:
-    """A custom product page is the app's own listing plus ?ppid=<id>; anything else would send readers to a wrong page."""
+    """A custom product page is the app's listing (any country, name optional) plus ?ppid=<id>; anything else would send readers to a wrong page."""
+    listing = r"https://apps\.apple\.com/([a-z]{2}/)?app/([a-z0-9-]+/)?" + re.escape(store.rsplit("/", 1)[1])
     for slug, url in pages.items():
-        if url and not re.fullmatch(re.escape(store) + r"\?ppid=[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", url):
+        if url and not re.fullmatch(listing + r"\?ppid=[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", url):
             raise ValueError(f"{slug}: not a custom product page of the app: {url}")
-    used = [url for url in pages.values() if url]
+    used = [url.rsplit("=", 1)[1].lower() for url in pages.values() if url]
     if len(used) != len(set(used)):
         raise ValueError("Two pages share one custom product page")
 
@@ -116,7 +118,7 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
             {'@type': 'Question', 'name': item['q'], 'url': f'{url}#{anchor}',
              'acceptedAnswer': {'@type': 'Answer', 'text': item['a']}}
             for item, anchor in zip(data['faq'], faq_ids)]}]}
-    related = "".join(f'<li><a href="{esc(name)}.html">{esc(all_pages[name]["link_name"])}</a></li>'
+    related = "".join(f'<li><a href="{esc(name)}.html">{esc(all_pages[name]["link_name"] if name in all_pages else RELATED_PAGES[name])}</a></li>'
                       for name in data["related"])
     substitutions = {
         "title": esc(data["title"]), "description": esc(data["description"]),
@@ -168,7 +170,7 @@ def main() -> None:
     shutil.copy2(ROOT / "workers/packs/src/validate.js", OUT / "assets/packs-validate.js")
     for path in OUT.glob("*.html"):
         rendered = path.read_text(encoding="utf-8")
-        rendered = rendered.replace("{{ios_store}}", esc(STORE_IOS))
+        rendered = rendered.replace("{{ios_store}}", esc(ios_store(path.name)))
         rendered = rendered.replace("{{android_store}}", esc(STORE_ANDROID))
         rendered = rendered.replace("{{pro_price_usd}}", usd_pro[0]["amount"])
         rendered = rendered.replace("{{packs_config}}", packs_config).replace("{{packs_connect_src}}", packs_connect)
@@ -193,8 +195,8 @@ def main() -> None:
         if data["slug"] != path.stem:
             raise ValueError(f"Landing slug must match filename: {path}")
         page_data[data["slug"]] = data
-    if set(IOS_PAGES) - set(page_data):
-        raise ValueError(f"custom_product_pages names an unknown landing page: {sorted(set(IOS_PAGES) - set(page_data))}")
+    if unknown := {slug for slug in IOS_PAGES if slug not in page_data and not (OUT / f"{slug}.html").is_file()}:
+        raise ValueError(f"custom_product_pages names an unknown page: {sorted(unknown)}")
     if set(page_data) != {"kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader", "mobi-reader", "webdav-reader", "private-reader", "self-hosted-reader"}:
         raise ValueError("Exactly the eleven planned integration pages must be present")
     for data in page_data.values():

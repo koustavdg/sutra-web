@@ -35,6 +35,11 @@ class StoreLinks(unittest.TestCase):
 
     def test_a_wrong_or_shared_link_stops_the_build(self):
         build_site.check_ios_pages({"a": "", "b": PPID}, STORE)
+        tail = PPID.rsplit("/", 1)[1]
+        for good in ("https://apps.apple.com/us/app/sutra-ebook-comic-reader/" + tail, "https://apps.apple.com/app/" + tail):
+            build_site.check_ios_pages({"a": good}, STORE)
+            with self.assertRaises(ValueError):  # the same page under another country
+                build_site.check_ios_pages({"a": good, "b": PPID}, STORE)
         for bad in (STORE, "https://example.com/?ppid=1", PPID.replace("6780096864", "1"), PPID + "&x=1"):
             with self.assertRaises(ValueError, msg=bad):
                 build_site.check_ios_pages({"a": bad}, STORE)
