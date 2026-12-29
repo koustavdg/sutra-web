@@ -1,5 +1,7 @@
 """Deterministic publication enhancements; no network or browser dependencies."""
 import html
+import base64
+import hashlib
 import json
 import re
 import struct
@@ -148,7 +150,9 @@ class Images(HTMLParser):
         if variants and 'srcset' not in a:
             chosen = variants[min(1, len(variants) - 1)]['path']
             sizes = ('88px' if a.get('alt') == 'Sutra app icon' else '40px') if src == 'assets/app-icon.png' else (
-                '(max-width: 650px) 100vw, 550px' if 'iphone-duo' in src else '(max-width: 650px) 44vw, 240px')
+                '(max-width: 650px) 100vw, 550px' if 'iphone-duo' in src else
+                '(max-width: 650px) 44vw, 360px' if '/ipad-' in src else
+                '300px' if 'koreader-sync' in src else '(max-width: 650px) 44vw, 240px')
             updated = re.sub(r'\bsrc="[^"]*"', f'src="{chosen}"', raw)
             updated = re.sub(r'\s+(?:width|height)="[^"]*"', '', updated)
             width, height = image_size(ROOT / chosen)
@@ -209,6 +213,24 @@ def page_schema(source, name):
         return ''
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('<', '\\u003c')
     return f'<script type="application/ld+json">{data}</script>\n'
+
+
+# GitHub Pages cannot send headers, so each page carries its own policy. Inline scripts are allowed by hash only.
+CONNECT = {'feedback.html': ' https://api.github.com', 'privacy.html': ' https://raw.githubusercontent.com'}
+
+
+def add_csp(source, name):
+    if 'http-equiv="Content-Security-Policy"' in source:
+        return source
+    hashes = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'"
+                     for body in re.findall(r'<script>(.*?)</script>', source, re.S)})
+    policy = ("default-src 'self'; script-src " + ' '.join(["'self'", *hashes])
+              + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'" + CONNECT.get(name, '')
+              + "; object-src 'none'; base-uri 'none'; form-action 'none'")
+    source, count = re.subn(r'(<meta charset="[^"]+"\s*/?>)', lambda m: m[1] + f'\n<meta http-equiv="Content-Security-Policy" content="{policy}">', source, count=1, flags=re.I)
+    if not count:
+        raise ValueError(f'{name} has no charset meta to place the security policy after')
+    return source
 
 
 def enhance_page(source, name='index.html'):

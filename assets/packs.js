@@ -39,6 +39,8 @@ async function loadCatalog() {
   throw new Error("catalog unavailable");
 }
 
+// Apps before these versions refuse a version 2 pack (one that can hold phrases).
+const needsNewApp = (p) => p.format === 2;
 const names = (list) => list.length > 2 ? `${list.slice(0, 2).join(", ")} and ${list.length - 2} more` : list.join(" and ");
 // What the pack applies to. Packs have series, author and every-book scopes; there is no single-book scope.
 function appliesTo({ scopes, series, authors }) {
@@ -67,7 +69,7 @@ function card(p) {
     h("div", { class: "links" }, share),
     h("dl", {},
       h("dt", {}, "Scope"), h("dd", {}, scopeSummary(p) || "none"),
-      h("dt", {}, "Compatibility"), h("dd", {}, "Sutra for iOS 2.7.0 and Android 1.5.0 or later"),
+      h("dt", {}, "Compatibility"), h("dd", {}, needsNewApp(p) ? "Sutra 3.0 or later on iPhone and iPad, or 1.8 or later on Android" : "Sutra for iOS 2.7.0 and Android 1.5.0 or later"),
       h("dt", {}, "Updated"), h("dd", {}, dateFmt.format(new Date(p.updatedAt || p.submittedAt))),
       h("dt", {}, "File"), h("dd", {}, `${(p.fileSize / 1024).toFixed(1)} KB`),
       p.contributor ? [h("dt", {}, "Credit"), h("dd", {}, p.contributor)] : null,
@@ -77,7 +79,8 @@ function card(p) {
     h("p", {}, p.verified === true ? "Community pack. Sutra listened to its entries. " : "Community pack, not checked for pronunciation accuracy. ", h("a", { href: report, rel: "noopener" }, "Report this pack")));
   return h("li", { class: "card" + (fresh.has(p.id) ? " fresh" : ""), id: `pack-${p.id}`, tabindex: "-1" },
     h("div", { class: "name" }, h("h3", {}, p.title), p.description ? h("p", { class: "by" }, String(p.description)) : null),
-    h("div", { class: "applies" }, appliesTo(p).map((line) => h("p", { class: "for" }, line))),
+    h("div", { class: "applies" }, appliesTo(p).map((line) => h("p", { class: "for" }, line)),
+      needsNewApp(p) ? h("p", { class: "by" }, "Needs Sutra 3.0 on iPhone and iPad, or 1.8 on Android") : null),
     h("p", { class: "entries" }, plural(p.entryCount, "entry", "entries")),
     p.verified === true ? h("span", { class: "badge checked" }, "✓ Checked by Sutra")
       : h("span", { class: "badge" }, fresh.has(p.id) ? "New · unverified community pack" : "Unverified community pack"),

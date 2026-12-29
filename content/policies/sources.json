@@ -1,12 +1,12 @@
 {
   "PRIVACY.md": {
     "source": "https://raw.githubusercontent.com/koustavdg/sutra-support/main/PRIVACY.md",
-    "sha256": "432d99d05c3e0ed3eb1f9217d6d411aef6a3b6e6dd70b701b2341572ece85040",
-    "retrieved_on": "2026-12-09"
+    "sha256": "e19f1fb096321262eda54d99ac9231120a92372121265aca85a01007e251a0e6",
+    "retrieved_on": "2026-12-27"
   },
   "PRIVACY-ANDROID.md": {
     "source": "https://raw.githubusercontent.com/koustavdg/sutra-support/main/PRIVACY-ANDROID.md",
-    "sha256": "78e620c03746e0c76f6a0b36d93c5840f1c8840aafe59d02881e17d945d1625b",
-    "retrieved_on": "2026-12-09"
+    "sha256": "61cd38b2f6e03a5cc842eede7d3b4271576f02e641deb83d9cb66f8025b68fb3",
+    "retrieved_on": "2026-12-27"
   }
 }

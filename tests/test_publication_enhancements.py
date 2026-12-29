@@ -1,4 +1,5 @@
 import json
+import base64
 import hashlib
 import re
 import unittest
@@ -17,7 +18,7 @@ class PublicationEnhancementTests(unittest.TestCase):
             source = (ROOT / '_site' / (slug + '.html')).read_text()
             self.assertIn('Read Aloud with pronunciation fixes.', source)
             self.assertIn('Available now', source)
-            self.assertIn('In development &middot; not available yet', source)
+            self.assertIn('<h3>CBR comics.</h3>', source)
             self.assertNotIn('The planned workflow includes proper-noun', source)
             self.assertNotIn('final access rules will be documented at launch', source)
             self.assertIn('href="read-aloud.html"', source)
@@ -155,6 +156,21 @@ class PublicationEnhancementTests(unittest.TestCase):
         with patch('scripts.product_facts.product_values', return_value={**product_values(), 'pro_price_usd': '8.99'}):
             self.assertEqual(expand_facts(entitlement_rows()).count('$8.99 USD'), 1)
 
+    def test_no_page_still_says_komga_needs_pro_or_cbr_is_unsupported(self):
+        old = r"Komga (access |library access |libraries )?(currently )?(requires?|needs?) (Sutra )?Pro|CBR (archives )?(is|are|isn't) not supported|CBR isn't supported|Free Komga (connections|access) (is|are)"
+        for path in list((ROOT / '_site').glob('*.html')) + list((ROOT / '_site').glob('*.txt')):
+            self.assertIsNone(re.search(old, re.sub(r'<[^>]+>', '', path.read_text())), path.name)
+
+    def test_every_page_has_a_security_policy_covering_its_inline_scripts(self):
+        for path in (ROOT / '_site').glob('*.html'):
+            source = path.read_text()
+            policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', source)
+            self.assertIsNotNone(policy, path.name)
+            self.assertNotRegex(source, r'<[a-z][^>]*\son[a-z]+="', path.name)
+            for body in re.findall(r'<script>(.*?)</script>', source, re.S):
+                digest = base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
+                self.assertIn(digest, policy[1], path.name)
+
     def test_entitlement_cells_have_real_text(self):
         rows = expand_facts(entitlement_rows())
         self.assertIn('Included', rows)
@@ -165,8 +181,8 @@ class PublicationEnhancementTests(unittest.TestCase):
 
     def test_release_and_tablet_facts_are_shared_and_owner_confirmed(self):
         values = product_values()
-        self.assertEqual(values['ios_release'], '2.9.0')
-        self.assertEqual(values['android_release'], '1.7.0')
+        self.assertEqual(values['ios_release'], '3.0.0')
+        self.assertEqual(values['android_release'], '1.8.0')
         for name in ['index.html', 'help.html', 'llms.txt', 'llms-full.txt']:
             text = expand_facts((ROOT / name).read_text())
             self.assertIn(values['tablet_layout'], text)

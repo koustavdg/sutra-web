@@ -31,7 +31,7 @@ module.exports = defineConfig({
     { name: 'webkit-mobile', testMatch: crossBrowserSpec, use: { ...devices['iPhone 13'], browserName: 'webkit' } },
   ],
   webServer: {
-    command: `python3 scripts/build_site.py && python3 -m http.server ${port} --bind 127.0.0.1 --directory _site`,
+    command: `python3 scripts/build_site.py && python3 tests/serve.py ${port}`,
     url: `http://127.0.0.1:${port}/`,
     reuseExistingServer: false,
     timeout: 120_000,

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective October 2026. Updated December 2026 (who is responsible, how long data is kept, your rights, plain-HTTP servers and contact).
+Effective October 2026. Updated December 2026 (who is responsible, how long data is kept, your rights, plain-HTTP servers, moving to a new phone and contact).
 
 This policy covers the Sutra app for Android. In short: Sutra does not collect your
 reading data, track you, or run analytics.
@@ -19,9 +19,7 @@ The developer of Sutra does not collect your reading data. Sutra has no account 
   connect to, to authenticate your requests.
 - **Downloaded and imported books** — stored on your device for offline
   reading.
-- **No cloud backup** — Sutra opts out of Android's automatic backup and
-  device-to-device transfer, so this data does not leave your device unless you
-  export it yourself.
+- **No cloud backup** — Sutra opts out of Android's cloud backup, so this data is not uploaded to Google. If you move to a new phone with Android's phone-to-phone transfer (Android 12 or later), your library, books, settings and reading progress are copied to the new phone. Saved passwords, API keys and trusted certificates are not copied; you enter or accept them again there.
 
 ## Exporting Your Data
 
@@ -46,7 +44,9 @@ Questions about privacy or security can be sent privately to koustav.dasgupta.ap
 When you connect a server or catalog (for example your Kavita, Komga, Calibre,
 or WebDAV server, another OPDS catalog, Project Gutenberg, or Standard Ebooks),
 the app communicates directly with it. For Kavita and Komga, reading progress is
-sent to your own server. Those services have their own privacy practices, which
+sent to your own server. If you switch on Sync highlights for a Kavita library (it
+is off by default), your highlights for that library's books are also sent to that
+Kavita server and read from it. Those services have their own privacy practices, which
 we do not control.
 
 ## Purchases

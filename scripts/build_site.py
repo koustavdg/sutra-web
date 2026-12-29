@@ -12,7 +12,7 @@ from pathlib import Path
 from comparison_pages import render_comparisons
 from product_facts import expand_facts
 from site_header import render_header
-from site_enhancements import enhance_page, privacy_panels, entitlement_rows, responsive_media
+from site_enhancements import add_csp, enhance_page, privacy_panels, entitlement_rows, responsive_media
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
@@ -49,12 +49,30 @@ PUBLIC_ASSETS = [
     "assets/koreader-sync/android-settings.webp", "assets/koreader-sync/android-resume.webp",
 ]
 STORE_IOS = ""
+RELATED_PAGES = {"koreader-sync": "KOReader sync"}  # hand-written pages a landing page may list as related
+IOS_PAGES: dict[str, str] = {}  # page slug -> its App Store custom product page (empty: the normal listing)
 STORE_ANDROID = ""
 SITE_URL = "https://sutra-reader.com"
 
 
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
+
+
+def ios_store(page: str) -> str:
+    """The App Store link for one page: its custom product page once approved, otherwise the normal listing."""
+    return IOS_PAGES.get(page.removesuffix(".html")) or STORE_IOS
+
+
+def check_ios_pages(pages: dict[str, str], store: str) -> None:
+    """A custom product page is the app's listing (any country, name optional) plus ?ppid=<id>; anything else would send readers to a wrong page."""
+    listing = r"https://apps\.apple\.com/([a-z]{2}/)?app/([a-z0-9-]+/)?" + re.escape(store.rsplit("/", 1)[1])
+    for slug, url in pages.items():
+        if url and not re.fullmatch(listing + r"\?ppid=[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", url):
+            raise ValueError(f"{slug}: not a custom product page of the app: {url}")
+    used = [url.rsplit("=", 1)[1].lower() for url in pages.values() if url]
+    if len(used) != len(set(used)):
+        raise ValueError("Two pages share one custom product page")
 
 
 def li(items: list[str]) -> str:
@@ -100,7 +118,7 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
             {'@type': 'Question', 'name': item['q'], 'url': f'{url}#{anchor}',
              'acceptedAnswer': {'@type': 'Answer', 'text': item['a']}}
             for item, anchor in zip(data['faq'], faq_ids)]}]}
-    related = "".join(f'<li><a href="{esc(name)}.html">{esc(all_pages[name]["link_name"])}</a></li>'
+    related = "".join(f'<li><a href="{esc(name)}.html">{esc(all_pages[name]["link_name"] if name in all_pages else RELATED_PAGES[name])}</a></li>'
                       for name in data["related"])
     substitutions = {
         "title": esc(data["title"]), "description": esc(data["description"]),
@@ -114,7 +132,7 @@ def render_page(data: dict, template: str, all_pages: dict[str, dict]) -> str:
         "proof_intro": esc(data["proof_intro"]), "pricing_note": esc(data["pricing_note"]),
         "transcript": transcript,
         "page_schema": json.dumps(graph, ensure_ascii=False).replace('<', '\\u003c'),
-        "ios_store": STORE_IOS, "android_store": STORE_ANDROID,
+        "ios_store": esc(ios_store(slug)), "android_store": STORE_ANDROID,
     }
     for key, value in substitutions.items():
         template = template.replace("{{" + key + "}}", value)
@@ -138,9 +156,11 @@ def main() -> None:
                and set(offer.get("platforms", [])) == {"ios", "android"}]
     if len(usd_pro) != 1 or not re.fullmatch(r"\d+\.\d{2}", usd_pro[0].get("amount", "")):
         raise ValueError("Expected one owner-verified USD Pro price for iOS and Android")
-    global STORE_IOS, STORE_ANDROID
+    global STORE_IOS, STORE_ANDROID, IOS_PAGES
     STORE_IOS = stores["ios"]["url"]
     STORE_ANDROID = stores["android"]["url"]
+    IOS_PAGES = stores["ios"]["custom_product_pages"]
+    check_ios_pages(IOS_PAGES, STORE_IOS)
     packs = json.loads((ROOT / "content/packs.json").read_text(encoding="utf-8"))
     packs = {k: v for k, v in packs.items() if not k.startswith("_")}
     packs_config = json.dumps(packs, ensure_ascii=False).replace("<", "\\u003c")
@@ -150,7 +170,7 @@ def main() -> None:
     shutil.copy2(ROOT / "workers/packs/src/validate.js", OUT / "assets/packs-validate.js")
     for path in OUT.glob("*.html"):
         rendered = path.read_text(encoding="utf-8")
-        rendered = rendered.replace("{{ios_store}}", esc(STORE_IOS))
+        rendered = rendered.replace("{{ios_store}}", esc(ios_store(path.name)))
         rendered = rendered.replace("{{android_store}}", esc(STORE_ANDROID))
         rendered = rendered.replace("{{pro_price_usd}}", usd_pro[0]["amount"])
         rendered = rendered.replace("{{packs_config}}", packs_config).replace("{{packs_connect_src}}", packs_connect)
@@ -175,17 +195,21 @@ def main() -> None:
         if data["slug"] != path.stem:
             raise ValueError(f"Landing slug must match filename: {path}")
         page_data[data["slug"]] = data
-    if set(page_data) != {"kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader", "mobi-reader", "webdav-reader", "private-reader"}:
-        raise ValueError("Exactly the ten planned integration pages must be present")
+    if unknown := {slug for slug in IOS_PAGES if slug not in page_data and not (OUT / f"{slug}.html").is_file()}:
+        raise ValueError(f"custom_product_pages names an unknown page: {sorted(unknown)}")
+    if set(page_data) != {"kavita-reader", "komga-reader", "comic-panel-reader", "opds-reader", "calibre-reader", "offline-tts-reader", "eink-reader", "mobi-reader", "webdav-reader", "private-reader", "self-hosted-reader"}:
+        raise ValueError("Exactly the eleven planned integration pages must be present")
     for data in page_data.values():
         (OUT / f'{data["slug"]}.html').write_text(render_page(data, template, page_data), encoding="utf-8")
 
     comparison_slugs = render_comparisons(OUT)
+    notice = product["publication_facts"]["site_notice"]
+    notice = notice and f'\n<p class="site-notice" role="note" style="margin:0;padding:12px 20px;background:#efe8fb;color:#2b1b46;text-align:center;font:500 15px/1.5 Inter,sans-serif">{esc(notice)}</p>'
     for path in OUT.glob("*.html"):  # the one site header, rendered per page so it can mark the current page
         source = path.read_text(encoding="utf-8")
         if "{{site_header}}" not in source:
             raise ValueError(f"{path.name} has no {{{{site_header}}}} placeholder")
-        path.write_text(source.replace("{{site_header}}", render_header(path.name, STORE_IOS, STORE_ANDROID)), encoding="utf-8")
+        path.write_text(source.replace("{{site_header}}", render_header(path.name, ios_store(path.name), STORE_ANDROID) + notice), encoding="utf-8")
 
     for path in OUT.glob('*.html'):
         source = path.read_text(encoding='utf-8').replace('{{home_entitlements}}', entitlement_rows())
@@ -193,6 +217,8 @@ def main() -> None:
         source = expand_facts(source)
         source = source.replace('{{privacy_policies}}', privacy_panels())
         path.write_text(enhance_page(source, path.name), encoding='utf-8')
+    for path in OUT.glob('*.html'):  # last HTML step: the hashes must cover the final script text
+        path.write_text(add_csp(path.read_text(encoding='utf-8'), path.name), encoding='utf-8')
     for name in ('llms.txt', 'llms-full.txt'):
         path = OUT / name
         path.write_text(expand_facts(path.read_text()), encoding='utf-8')

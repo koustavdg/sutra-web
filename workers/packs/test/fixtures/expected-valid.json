@@ -41,6 +41,91 @@
   "skipped": [],
   "title": "My fixes"
  },
+ "mapped.sutrapack": {
+  "entries": [
+   {
+    "author": "Ursula Le Guin",
+    "phonemes": "ɡˈɛd",
+    "respelling": "GED",
+    "scope": "series",
+    "series": "Earthsea Quartet",
+    "word": "Ged",
+    "wordKey": "ged"
+   },
+   {
+    "author": "U. Le Guin",
+    "phonemes": "ʤˈɛd",
+    "respelling": "JED",
+    "scope": "series",
+    "series": "Earthsea Quartet",
+    "word": "Ged",
+    "wordKey": "ged"
+   },
+   {
+    "author": "Ursula Le Guin",
+    "phonemes": "ɡˈid",
+    "respelling": "GEED",
+    "scope": "author",
+    "word": "Ged",
+    "wordKey": "ged"
+   },
+   {
+    "author": "Ursula Le Guin",
+    "phonemes": "ɹˈɪptᵊn",
+    "respelling": "RIP-tun",
+    "scope": "author",
+    "word": "Ripton",
+    "wordKey": "ripton"
+   },
+   {
+    "phonemes": "ɡəzˈikə",
+    "respelling": "guh-ZEE-kuh",
+    "scope": "global",
+    "word": "Gazeka",
+    "wordKey": "gazeka"
+   }
+  ],
+  "ok": true,
+  "skipped": [],
+  "title": "Other names"
+ },
+ "phrases.sutrapack": {
+  "entries": [
+   {
+    "phonemes": "hˈɜɹkjul pwˈɑɹO",
+    "respelling": "HUR-kyool PWAH-roh",
+    "scope": "global",
+    "word": "Hercule Poirot",
+    "wordKey": "hercule poirot"
+   },
+   {
+    "phonemes": "pwˈɑɹO",
+    "respelling": "PWAH-roh",
+    "scope": "global",
+    "word": "Poirot",
+    "wordKey": "poirot"
+   },
+   {
+    "author": "Agatha Christie",
+    "phonemes": "kˈæt əmˈʌŋ ðə pˈɪʤənz",
+    "respelling": "KAT uh-MUNG ðuh PIJ-unz",
+    "scope": "author",
+    "word": "Cat Among the Pigeons",
+    "wordKey": "cat among the pigeons"
+   },
+   {
+    "author": "Agatha Christie",
+    "phonemes": "kˈɪŋz ˈæbət",
+    "respelling": "KINGZ AB-ut",
+    "scope": "author",
+    "word": "King’s Abbot",
+    "wordKey": "king's abbot"
+   }
+  ],
+  "ok": true,
+  "skipped": [],
+  "title": "Phrases"
+ },
  "series.sutrapack": {
   "entries": [
    {

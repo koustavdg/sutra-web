@@ -119,14 +119,14 @@
   }
   .version ul{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:8px 28px; }
   .version li{ font-size:14.5px; color:#E5DBF5; padding-left:16px; position:relative; }
-  .version li::before{ content:"—"; position:absolute; left:0; color:#9E86CC; }
+  .version li::before{ content:"—"; position:absolute; left:0; color:#C9B8E8; }
 
   .version-tagline{ color:#CBB9EA; font-size:15px; max-width:64ch; margin-bottom:22px; }
   .version-group{ margin-bottom:20px; }
   .version-group:last-child{ margin-bottom:0; }
   .group-label{
     display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
-    letter-spacing:0.08em; text-transform:uppercase; color:#9E86CC; margin-bottom:10px;
+    letter-spacing:0.08em; text-transform:uppercase; color:#C9B8E8; margin-bottom:10px;
   }
 
   .seg{ display:inline-flex; padding:3px; border-radius:99px; background:rgba(43,27,70,0.09); gap:2px; margin-top:22px; }
@@ -194,6 +194,40 @@
 <section class="releases">
   <div class="wrap">
     <div class="version-list">
+
+      <div class="version" data-p="ios">
+        <div><div class="version-num">3.0.0</div><span class="version-status">{{product.ios_release_date}}</span><span class="chip ios">iOS</span></div>
+        <ul>
+          <li><strong>A new panel engine.</strong> Panel Mode now finds panels with RF-DETR, a detection model that runs on your iPhone or iPad. In our tests, accuracy rose from 88% to 98% on Western comics and from 85% to 97% on manga. Stacked panels are read in the right order, and your pages never leave your device.</li>
+          <li><strong>CBR comics.</strong> Open CBR files just like CBZ: import them or download them from your server, with Panel Mode, two-page view and right-to-left reading. The full comic needs Sutra Pro, as with CBZ.</li>
+          <li><strong>Komga is now free.</strong> Connect your Komga server without Sutra Pro.</li>
+          <li><strong>A more natural voice.</strong> Read Aloud now speaks each sentence in the style that suits its length, and long sentences start playing sooner. There is nothing new to download.</li>
+          <li><strong>Slide through comics.</strong> In Panel Mode, drag left or right to slide to the next or previous panel. Panels now keep a small margin from the edges of the screen. With Disable Flip Animation on, whole pages slide too.</li>
+          <li><strong>Tours, one button at a time.</strong> New tips point at the button they are about, the first time you need it. See them all in Settings, under Quick Tour, where reading tours open the last book you read.</li>
+          <li><strong>Say whole names right.</strong> Fix Pronunciations now takes phrases, such as Hercule Poirot, as well as single words. Type one, or select it on the page and tap Say. <a href="packs.html">Pronunciation packs</a> can hold phrases too.</li>
+          <li><strong>Genres and tags.</strong> Filter your Library by the genres and tags your books have in Kavita, Komga or Calibre, or inside an imported EPUB, CBZ or CBR. Find them in Sort &amp; Filter, and in the details of each book.</li>
+          <li><strong>Your place from Kavita.</strong> Books you read in Kavita itself now show how far you are, in the Library and in Continue Reading, after a refresh. The newer place wins, whether it was made in Sutra or in Kavita.</li>
+          <li><strong>Start fresh.</strong> Reset the reading history of a book, a series or a whole library, from the book's details, Edit Series or Edit Library. Sutra forgets your place and the Finished mark; stats, bookmarks, highlights and notes stay. You choose whether your server forgets too.</li>
+          <li><strong>Fixes and polish.</strong> Page curls start sooner, comics open on their cover, some libraries refresh with less data, and changing the speed or voice while paused no longer leaves Read Aloud waiting. Importing a file or folder now tells you when it is done. Many smaller fixes too.</li>
+        </ul>
+      </div>
+
+      <div class="version" data-p="android">
+        <div><div class="version-num">1.8.0</div><span class="version-status">{{product.android_release_date}}</span><span class="chip and">Android</span></div>
+        <ul>
+          <li><strong>A new panel engine.</strong> Panel Mode now finds panels with RF-DETR, a detection model that runs on your phone or tablet. In our tests, accuracy rose from 86% to 98% on Western comics and from 49% to 97% on manga. Stacked panels are read in the right order, and your pages never leave your device.</li>
+          <li><strong>CBR comics.</strong> Open CBR files just like CBZ: import them or download them from your server, with Panel Mode, two-page view and right-to-left reading. The full comic needs Sutra Pro, as with CBZ.</li>
+          <li><strong>Komga is now free.</strong> Connect your Komga server without Sutra Pro.</li>
+          <li><strong>Libraries at home.</strong> A library on your home network now loads on Wi-Fi that Android marks as having no internet. A library that can't be reached no longer keeps refreshing.</li>
+          <li><strong>Slide through comics.</strong> In Panel Mode, drag left or right to slide to the next or previous panel. Panels now keep a small margin from the edges of the screen. With Disable Flip Animation on, two-page spreads now follow your finger too.</li>
+          <li><strong>Tours, one button at a time.</strong> New tips point at the button they are about, the first time you need it. See them all in Settings, under Quick Tour, where reading tours open the last book you read.</li>
+          <li><strong>Say whole names right.</strong> Fix Pronunciations now takes phrases, such as Hercule Poirot, as well as single words. Type one, or select it on the page and choose Fix Pronunciation. <a href="packs.html">Pronunciation packs</a> can hold phrases too.</li>
+          <li><strong>Genres and tags.</strong> Filter your Library by the genres and tags your books have in Kavita, Komga or Calibre, or inside an imported EPUB, CBZ or CBR. Find them in Sort &amp; Filter, and in the details of each book.</li>
+          <li><strong>Your place from Kavita.</strong> Books you read in Kavita itself now show how far you are, in the Library and in Continue Reading, after a refresh. The newer place wins, whether it was made in Sutra or in Kavita. Covers now show a bar for how much you have read.</li>
+          <li><strong>Start fresh.</strong> Reset the reading history of a book, a series or a whole library, from the book's details, Edit on a series or Edit on a library in Settings. Sutra forgets your place and the Finished mark; stats, bookmarks, highlights and notes stay. You choose whether your server forgets too.</li>
+          <li><strong>Fixes and polish.</strong> Fixed crashes with very large comic pages and after reading on Android 8, 9 and 10. Scanned PDFs no longer open as white pages, some libraries refresh with less data, and changing the speed or voice while paused no longer leaves Read Aloud waiting. Importing a file or folder now tells you when it is done. Many smaller fixes too.</li>
+        </ul>
+      </div>
 
       <div class="version" data-p="ios">
         <div><div class="version-num">2.9.0</div><span class="version-status">Dec 24, 2026</span><span class="chip ios">iOS</span></div>
