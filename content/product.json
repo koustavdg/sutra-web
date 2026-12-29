@@ -18,16 +18,16 @@
     "read_aloud_release": "Sutra 2.7.0 for iOS and Sutra 1.5.0 for Android",
     "panel_engine": "Panel Mode finds panels with RF-DETR, a detection model that runs on your device, for Western comics and manga. Your pages are never uploaded.",
     "availability_note": "New in Sutra 3.0.0 for iOS and 1.8.0 for Android.",
-    "ios_release_date": "Date to be set",
-    "android_release_date": "Date to be set",
-    "shared_release_date": "Date to be set",
+    "ios_release_date": "Dec 28, 2026",
+    "android_release_date": "Dec 28, 2026",
+    "shared_release_date": "Dec 28, 2026",
     "site_notice": "",
     "new_features_status": "Available now · iOS and Android"
   },
   "current_releases": {
     "ios": "3.0.0",
     "android": "1.8.0",
-    "verified_at": "2026-12-24",
+    "verified_at": "2026-12-28",
     "verified_by": "owner"
   },
   "stores": {
