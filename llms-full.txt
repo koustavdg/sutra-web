@@ -178,6 +178,7 @@ These are selected historical highlights, not a claim of complete feature parity
 - Privacy information: https://sutra-reader.com/privacy.html
 - Complete changelog: https://sutra-reader.com/changelog.html
 - Self-hosted libraries: https://sutra-reader.com/self-hosted-reader.html
+- Offline text to speech: https://sutra-reader.com/offline-tts-reader.html
 - Kavita: https://sutra-reader.com/kavita-reader.html
 - Komga: https://sutra-reader.com/komga-reader.html
 - Read Aloud: https://sutra-reader.com/read-aloud.html

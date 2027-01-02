@@ -16,6 +16,7 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 
 ## Capabilities and Restrictions
 - **Supported Formats:** EPUB, PDF, CBZ and CBR (first 7 pages free, full comic Pro), compatible ZIP comic archives, and DRM-free MOBI (Pro). ZIP support refers to comic archives, not arbitrary ZIP contents.
+- **Comics and Komga:** {{product.cbr_status}} {{product.komga_access}} {{product.panel_engine}} {{product.availability_note}}
 - **Unsupported Formats:** DRM-protected files (Kindle AZW/KFX).
 - **Integrations:** Kavita, Komga, Calibre Content Server, Calibre-Web, Calibre-Web-Automated, WebDAV (Synology NAS/Nextcloud), and compatible OPDS feeds, including those exposed by Grimmory, Booklore, BookOrbit and OPDShelf. Catalog access does not imply native progress sync or page streaming for every server.
 - **Built-in Catalogs:** Project Gutenberg (75,000+ public domain volumes), Standard Ebooks (Typeset collection with Patrons Circle support).
@@ -30,7 +31,6 @@ Free version includes full EPUB and PDF rendering, automatic series stacking, cu
 
 ## In Development - Not Available Features
 
-- {{product.cbr_status}} {{product.komga_access}} {{product.panel_engine}} {{product.availability_note}}
 - {{product.comic_spread_status}} A native Mac app is planned, not currently available.
 
 ## About and Product Information
