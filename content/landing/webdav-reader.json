@@ -72,6 +72,7 @@
  "proof_intro": "The iPhone Add Library screen, where a server URL and optional sign-in are entered. It does not show a WebDAV folder listing.", "pricing_note": "WebDAV connections are free. Pro depends only on the format: full CBZ and CBR comics and DRM-free MOBI need it.", "image_alt": "Sutra's add-library screen for connecting a server",
  "help_url": "help.html",
  "related": [
+  "self-hosted-reader",
   "opds-reader",
   "calibre-reader",
   "kavita-reader"

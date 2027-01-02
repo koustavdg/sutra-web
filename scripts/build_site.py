@@ -39,7 +39,7 @@ PUBLIC_ASSETS = [
     "assets/screenshots/android/hero-library.webp", "assets/captions/panel-reading-en.vtt",
     "assets/demos/reading-demo-ios.mp4", "assets/demos/reading-demo-ios.jpg",
     "assets/demos/reading-demo-ios.vtt",
-    "assets/read-aloud/read-aloud-demo.mp4", "assets/read-aloud/read-aloud-demo-poster.jpg",
+    "assets/read-aloud/read-aloud-demo.mp4", "assets/read-aloud/read-aloud-demo-poster.jpg", "assets/read-aloud/read-aloud-demo.vtt",
     "assets/read-aloud/reader.webp", "assets/read-aloud/player.webp", "assets/read-aloud/voices.webp",
     "assets/read-aloud/fix-name.webp", "assets/read-aloud/promo.webp",
     "assets/koreader-sync/koreader-demo.mp4", "assets/koreader-sync/koreader-demo-poster.jpg", "assets/koreader-sync/koreader-demo.vtt",

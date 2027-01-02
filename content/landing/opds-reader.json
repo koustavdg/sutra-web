@@ -38,6 +38,6 @@
   "image": "assets/screenshots/02-connect-landing.jpg",
   "proof_intro": "Add Library on iPhone: Project Gutenberg is listed as a public catalog, and your own catalog goes under Your Server with its URL and an optional sign-in.", "pricing_note": "Browsing OPDS catalogs is free. The file you open decides whether Pro applies: not for EPUB or PDF, yes for full CBZ and CBR comics and DRM-free MOBI.", "image_alt": "Sutra's add-library screen for connecting a catalog",
   "help_url": "help.html#opds",
-  "related": ["kavita-reader", "calibre-reader", "komga-reader"],
+  "related": ["self-hosted-reader", "kavita-reader", "calibre-reader", "komga-reader"],
   "claim_ids": ["opds-ios", "opds-android", "epub-pdf-ios", "epub-pdf-android", "cbz-full-ios", "cbz-full-android", "mobi-full-ios", "mobi-full-android", "cbr-ios", "cbr-android", "drm-ios", "drm-android"]
 }

@@ -41,6 +41,6 @@
   "image": "assets/screenshots/02-connect-landing.jpg",
   "proof_intro": "The Add Library screen on iPhone. For Calibre or Calibre-Web, the server address is enough: Sutra finds the /opds feed itself.", "pricing_note": "Connecting a Calibre-family catalog and reading its EPUB and PDF books is free. Pro is needed only for full CBZ and CBR comics and DRM-free MOBI.", "image_alt": "Sutra's add-library screen for connecting a Calibre-family server",
   "help_url": "help.html#calibre",
-  "related": ["opds-reader", "kavita-reader", "komga-reader"],
+  "related": ["self-hosted-reader", "opds-reader", "kavita-reader", "komga-reader"],
   "claim_ids": ["calibre-ios", "calibre-android", "calibre-web-ios", "calibre-web-android", "calibre-web-automated-ios", "calibre-web-automated-android", "epub-pdf-ios", "epub-pdf-android", "cbz-full-ios", "cbz-full-android", "mobi-full-ios", "mobi-full-android", "drm-ios", "drm-android", "cbr-ios", "cbr-android"]
 }

@@ -43,6 +43,6 @@
   "proof_intro": "Read an EPUB in Kavita's web reader, carry on in Sutra, then go back. Each one opens at the paragraph where you stopped. EPUB position sync with Kavita is free.",
   "transcript": "A novel is read in Kavita's web reader. The same book is opened in Sutra on an iPhone, which says the reading position changed and offers Stay here or Resume there. Resuming opens the same paragraph, highlighted on both screens. Reading continues in Sutra, and when the book is reopened in Kavita it lands on the paragraph last read in Sutra. There is no sound.",
   "help_url": "help.html#kavita",
-  "related": ["komga-reader", "opds-reader", "calibre-reader"],
+  "related": ["self-hosted-reader", "komga-reader", "opds-reader", "calibre-reader"],
   "claim_ids": ["kavita-catalog-ios", "kavita-catalog-android", "kavita-sync-ios", "kavita-sync-android", "kavita-stream-ios", "kavita-stream-android", "epub-pdf-ios", "epub-pdf-android", "cbz-full-ios", "cbz-full-android", "mobi-full-ios", "mobi-full-android", "drm-ios", "drm-android"]
 }

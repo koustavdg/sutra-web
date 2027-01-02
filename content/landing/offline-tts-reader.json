@@ -73,8 +73,11 @@
    "a": "Yes for DRM-free MOBI, which requires Sutra Pro. English EPUB is free."
   }
  ],
- "image": "assets/read-aloud/reader.webp",
- "proof_intro": "An EPUB being read aloud: the spoken sentence is highlighted, and the Listening player at the bottom has skip, pause and close controls.", "pricing_note": "Read Aloud is free for EPUB. Only DRM-free MOBI narration needs the one-time Pro purchase.", "image_alt": "Sutra reading an EPUB aloud, with the current sentence highlighted and a Listening player at the bottom",
+ "image": "assets/read-aloud/read-aloud-demo.mp4",
+ "poster": "assets/read-aloud/read-aloud-demo-poster.jpg",
+ "captions": "assets/read-aloud/read-aloud-demo.vtt",
+ "transcript": "Read Aloud reads the opening of Dracula: the title, Chapter 1, Jonathan Harker's Journal, Kept in shorthand. The voice is then changed to Adam, who reads 'of the Carpathian mountains; one of the wildest and least known portions of Europe.' Last, on the Fix a Name screen, two suggested pronunciations of Klausenburgh are played in the sentence 'came after nightfall to Klausenburgh.'",
+ "proof_intro": "A screen recording of Read Aloud narrating an EPUB in Sutra on iPhone, with the spoken sentence highlighted. It starts muted, so turn on the sound to hear the voice.", "pricing_note": "Read Aloud is free for EPUB. Only DRM-free MOBI narration needs the one-time Pro purchase.", "image_alt": "Read Aloud narrating an EPUB in Sutra on iPhone, with the spoken sentence highlighted on the page",
  "help_url": "help.html#read-aloud",
  "related": [
   "comic-panel-reader",
