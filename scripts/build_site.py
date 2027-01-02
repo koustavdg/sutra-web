@@ -216,6 +216,9 @@ def main() -> None:
         source = source.replace('{{responsive_images}}', json.dumps(responsive_media()))
         source = expand_facts(source)
         source = source.replace('{{privacy_policies}}', privacy_panels())
+        if path.name != 'privacy.html':  # Safari's own "get the app" banner on iPhone and iPad
+            app_id = STORE_IOS.rstrip('/').rsplit('/id', 1)[-1]
+            source = source.replace('</head>', f'<meta name="apple-itunes-app" content="app-id={app_id}">\n</head>', 1)
         path.write_text(enhance_page(source, path.name), encoding='utf-8')
     for path in OUT.glob('*.html'):  # last HTML step: the hashes must cover the final script text
         path.write_text(add_csp(path.read_text(encoding='utf-8'), path.name), encoding='utf-8')

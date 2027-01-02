@@ -114,6 +114,9 @@ def check(site: Path) -> None:
                 errors.append(f"{path.name}: meta description is {len(parser.description_text[0])} characters; keep it between 25 and 160")
         if parser.h1 != 1:
             errors.append(f"{path.name}: expected exactly one H1, found {parser.h1}")
+        banners = path.read_text(encoding="utf-8").count('<meta name="apple-itunes-app" content="app-id=6780096864">')
+        if banners != (0 if path.name == "privacy.html" else 1):
+            errors.append(f"{path.name}: unexpected number of Smart App Banner tags: {banners}")
         if parser.noindex:
             errors.append(f"{path.name}: unintended noindex directive")
         expected = BASE + ("/" if path.name == "index.html" else "/" + path.name)
